@@ -6,12 +6,12 @@
 import { fileURLToPath } from "node:url";
 import { openDb, getProjectRecords, resetAndSeed } from "@scopecatch/core";
 import { selectSections } from "../../src/contract.ts";
-import { claudeCli, recording, replay } from "../../src/gateway.ts";
+import { providerFromEnv, recording, replay } from "../../src/gateway.ts";
 import { RETRIEVAL_CASES } from "./cases.ts";
 
 const RECORDINGS = fileURLToPath(new URL("../../recordings/retrieval", import.meta.url));
 const live = process.argv.includes("--live");
-const provider = live ? recording(claudeCli, RECORDINGS) : replay(RECORDINGS);
+const provider = live ? recording(providerFromEnv(), RECORDINGS) : replay(RECORDINGS);
 
 const { db, close } = await openDb();
 await resetAndSeed(db);

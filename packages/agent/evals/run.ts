@@ -11,7 +11,7 @@ import { eq } from "drizzle-orm";
 import { addSitePhoto, draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
 import { recordedEmbedder } from "./embeddings.ts";
 import { reviewBilling } from "../src/agent.ts";
-import { claudeCli, DEFAULT_MODEL, recording, recordMissing, replay, type ModelRequest, type Provider } from "../src/gateway.ts";
+import { DEFAULT_MODEL, providerFromEnv, recording, recordMissing, replay, type ModelRequest, type Provider } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
 import { score } from "./score.ts";
 
@@ -51,8 +51,8 @@ async function main() {
   const cases = CASES.filter((c) => !only || c.id === only);
   if (cases.length === 0) throw new Error(`No case is called "${only}".`);
   const model = process.env.SCOPECATCH_MODEL ?? DEFAULT_MODEL;
-  const provider = live ? recording(claudeCli, RECORDINGS)
-    : fillIn ? recordMissing(claudeCli, RECORDINGS)
+  const provider = live ? recording(providerFromEnv(), RECORDINGS)
+    : fillIn ? recordMissing(providerFromEnv(), RECORDINGS)
     : replay(RECORDINGS);
   console.log(live || fillIn ? `${live ? "Live run" : "Filling in missing replies"} on ${model}` : `Replaying saved replies from ${model}. No model is being called.`);
   console.log(`Past jobs: ${memory ? "on" : "off"}`);

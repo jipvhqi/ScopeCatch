@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 import { eq } from "drizzle-orm";
 import { loadActor, openDb, proposeDelay, resetAndSeed, schema } from "@scopecatch/core";
 import { reviewSchedule, type ScheduleResult } from "../../src/agent.ts";
-import { claudeCli, DEFAULT_MODEL, recording, replay } from "../../src/gateway.ts";
+import { providerFromEnv, DEFAULT_MODEL, recording, replay } from "../../src/gateway.ts";
 import { SCHEDULE_CASES, type ScheduleCase } from "./cases.ts";
 
 const RECORDINGS = fileURLToPath(new URL("../../recordings/schedule", import.meta.url));
 const live = process.argv.includes("--live");
-const provider = live ? recording(claudeCli, RECORDINGS) : replay(RECORDINGS);
+const provider = live ? recording(providerFromEnv(), RECORDINGS) : replay(RECORDINGS);
 const model = process.env.SCOPECATCH_MODEL ?? DEFAULT_MODEL;
 
 function score(testCase: ScheduleCase, result: ScheduleResult): string[] {

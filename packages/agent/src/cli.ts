@@ -1,7 +1,7 @@
 /** npm run agent -- proj_maple */
 import { localDb } from "@scopecatch/core";
 import { reviewProject } from "./agent.ts";
-import { claudeCli } from "./gateway.ts";
+import { providerFromEnv } from "./gateway.ts";
 
 const projectId = process.argv[2];
 if (!projectId) {
@@ -9,12 +9,12 @@ if (!projectId) {
   process.exit(1);
 }
 const model = process.env.SCOPECATCH_MODEL;
-console.log(`Reviewing ${projectId}. This calls Claude and counts against your plan's limits.\n`);
+console.log(`Reviewing ${projectId}. This calls Claude, on your plan or your API key.\n`);
 const { runId, billing, schedule } = await reviewProject({
   withDb: localDb(),
   userId: process.env.SCOPECATCH_USER ?? "user_pm",
   projectId,
-  provider: claudeCli,
+  provider: providerFromEnv(),
   ...(model && { model }),
 }).catch((error: Error): never => {
   console.error(`The review failed: ${error.message}\nIf it got as far as starting, the run is listed in the web app: npm run web`);

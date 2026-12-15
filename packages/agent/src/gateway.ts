@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
+import { claudeApi } from "./api.ts";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
 
@@ -133,6 +134,18 @@ export const withRetry = (provider: Provider): Provider => async (request) => {
 };
 
 export const claudeCli = withRetry(callCli);
+
+/**
+ * Uses the developer's own Claude login unless SCOPECATCH_PROVIDER=api. A key
+ * lying around in the environment isn't enough, so nobody is billed by surprise.
+ */
+export function providerFromEnv(env = process.env): Provider {
+  const choice = env.SCOPECATCH_PROVIDER ?? "cli";
+  if (choice === "cli") return claudeCli;
+  if (choice !== "api") throw new Error("SCOPECATCH_PROVIDER must be cli or api.");
+  if (!env.ANTHROPIC_API_KEY) throw new Error("SCOPECATCH_PROVIDER=api needs ANTHROPIC_API_KEY.");
+  return withRetry(claudeApi(env.ANTHROPIC_API_KEY));
+}
 
 /** Any change to the model, prompt, records, photos or schema gives a different key. */
 const keyOf = ({ images, ...request }: ModelRequest) =>

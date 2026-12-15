@@ -1,0 +1,77 @@
+# There is no Service or Ingress on purpose. The app has no login yet, so it
+# listens only inside its own pod, and kubectl port-forward is the only way in.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scopecatch
+spec:
+  # The database is files on one disk, so there can be only one copy, and the
+  # old one must stop before the new one starts.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: scopecatch
+  template:
+    metadata:
+      labels:
+        app: scopecatch
+    spec:
+      automountServiceAccountToken: false
+      # On shutdown, a run in progress may finish: 5 minutes, plus a last call and its retry.
+      terminationGracePeriodSeconds: 510
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: scopecatch:dev
+          env:
+            - name: SCOPECATCH_USER
+              value: user_pm
+            - name: SCOPECATCH_DAILY_LIMIT_USD
+              value: "5"
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scopecatch
+                  key: anthropic-api-key
+          # These run inside the pod because the app doesn't listen outside it.
+          startupProbe:
+            exec:
+              command: &check [node, -e, "fetch('http://127.0.0.1:4317/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            exec:
+              command: *check
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data
+        - name: tmp
+          emptyDir: {}

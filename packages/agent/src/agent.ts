@@ -8,7 +8,7 @@ import { selectSections } from "./contract.ts";
 import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
 import { findDelays } from "./schedule.ts";
 
-export { claudeCli } from "./gateway.ts";
+export { providerFromEnv } from "./gateway.ts";
 
 /** A run stops rather than silently skipping photos beyond this. */
 const MAX_PHOTOS = 20;

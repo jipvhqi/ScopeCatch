@@ -1,0 +1,10 @@
+# eksctl create cluster -f deploy/aws/cluster.yaml
+# This starts charges that continue until the cluster is deleted.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: scopecatch
+  region: ap-northeast-1
+# AWS chooses, starts and patches the servers, and provides the disk driver.
+autoModeConfig:
+  enabled: true

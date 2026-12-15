@@ -1,0 +1,10 @@
+# Holds the database. Deleting this claim can delete the data with it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi

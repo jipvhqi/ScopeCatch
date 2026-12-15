@@ -6,7 +6,7 @@
  * Results are saved after every run, so an interrupted comparison can continue.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { claudeCli, type ModelRequest } from "../src/gateway.ts";
+import { providerFromEnv, type ModelRequest } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
 import { runCase } from "./run.ts";
 
@@ -59,7 +59,7 @@ async function runMissing() {
       const { version, repeat, testCase } = next;
       const { model, effort } = VERSIONS[version];
       try {
-        const { result, problems } = await runCase(testCase, claudeCli, model, true, effort);
+        const { result, problems } = await runCase(testCase, providerFromEnv(), model, true, effort);
         results.push({
           version, caseId: testCase.id, repeat, problems, questions: result.review.questions.length,
           costUsd: result.usage.listCostUsd, latencyMs: result.usage.latencyMs,

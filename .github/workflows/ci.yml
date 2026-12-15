@@ -27,3 +27,36 @@ jobs:
       - run: npm run eval:schedule
       - run: npm run eval:contract
       - run: npm run eval:memory
+
+  # Builds the container and runs it on a throwaway Kubernetes cluster. No model is called.
+  deploy-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t scopecatch:dev .
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: scopecatch
+      - run: kind load docker-image scopecatch:dev --name scopecatch
+      - name: Deploy
+        run: |
+          kubectl apply -f deploy/k8s/namespace.yaml
+          kubectl -n scopecatch create secret generic scopecatch --from-literal=anthropic-api-key=not-a-real-key
+          kubectl apply -k deploy/k8s
+          kubectl -n scopecatch rollout status deployment/scopecatch --timeout=180s
+      - name: Load demo data and read it back
+        run: |
+          kubectl -n scopecatch exec deploy/scopecatch -- node packages/core/scripts/seed.ts
+          kubectl -n scopecatch port-forward deploy/scopecatch 4317 &
+          sleep 3
+          curl -fsS http://127.0.0.1:4317/api/change-orders | grep -q proj_maple
+      - name: Data survives a restart
+        run: |
+          kubectl -n scopecatch delete pod -l app=scopecatch
+          kubectl -n scopecatch rollout status deployment/scopecatch --timeout=180s
+          kubectl -n scopecatch exec deploy/scopecatch -- node packages/core/scripts/seed.ts | grep -q 'already has data'
+      - name: The AWS version renders
+        run: kubectl kustomize deploy/aws | grep -q encrypted-gp3
+      - if: failure()
+        run: kubectl -n scopecatch describe pods; kubectl -n scopecatch logs deploy/scopecatch --tail=100
