@@ -11,6 +11,8 @@
     "db:reset": "npm run db:reset -w @scopecatch/core",
     "demo": "npm run demo -w @scopecatch/core",
     "review": "npm run review -w @scopecatch/core --",
+    "agent": "npm start -w @scopecatch/agent --",
+    "eval": "npm run eval -w @scopecatch/agent --",
     "mcp": "npm start -w @scopecatch/mcp"
   }
 }

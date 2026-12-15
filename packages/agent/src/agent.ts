@@ -1,0 +1,107 @@
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
+import type { WithDb } from "@scopecatch/core";
+import { createServer } from "@scopecatch/mcp";
+import { DEFAULT_MODEL, generate, type ModelReply, type Provider } from "./gateway.ts";
+import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
+
+/** How many times the model may correct a draft that the server refused. */
+const MAX_CORRECTIONS = 2;
+
+export interface DraftedChangeOrder {
+  id: string;
+  total: string;
+  schedule_impact_days: number | null;
+  lines: { code: string | null; description: string; quantity: number; unit: string; price: string }[];
+}
+
+export interface AgentResult {
+  review: Review;
+  /** The saved draft, or null when nothing was billable. */
+  changeOrder: DraftedChangeOrder | null;
+  /** Reasons the server refused earlier drafts in this run. */
+  refusals: string[];
+  usage: ModelReply["usage"];
+}
+
+/**
+ * Reviews one project and saves a draft change order if one is needed.
+ *
+ * Code decides the steps; the model makes one judgment. The steps never vary,
+ * so letting the model choose its own tool calls would add cost and ways to
+ * fail without adding ability.
+ */
+export async function reviewProject(options: {
+  withDb: WithDb;
+  userId: string;
+  projectId: string;
+  provider: Provider;
+  model?: string;
+}): Promise<AgentResult> {
+  const { withDb, userId, projectId, provider, model = DEFAULT_MODEL } = options;
+  // Goes through MCP like any other client, so it gets the same permissions,
+  // checks and audit log, and no private route to the data.
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+  const server = createServer(withDb, userId);
+  await server.connect(serverSide);
+  const client = new Client({ name: "scopecatch-agent", version: "0.1.0" });
+  await client.connect(clientSide);
+
+  try {
+    const records = await gatherRecords(client, projectId);
+    const usage = { inputTokens: 0, outputTokens: 0, listCostUsd: 0, latencyMs: 0 };
+    const refusals: string[] = [];
+    let prompt = records;
+    for (;;) {
+      const reply = await generate(provider, { model, effort: "medium", system: SYSTEM, prompt }, reviewSchema);
+      for (const key of Object.keys(usage) as (keyof typeof usage)[]) usage[key] += reply.usage[key];
+      const review = reply.output;
+      if (!review.change_order) return { review, changeOrder: null, refusals, usage };
+
+      const draft = await callTool(client, "draft_change_order", { project_id: projectId, ...review.change_order });
+      if (draft.ok) return { review, changeOrder: JSON.parse(draft.text) as DraftedChangeOrder, refusals, usage };
+
+      refusals.push(draft.text);
+      if (refusals.length > MAX_CORRECTIONS) {
+        throw new Error(`The server refused every draft. Last reason: ${draft.text}`);
+      }
+      prompt = `${records}\n\n<refused_review>\n${JSON.stringify(review)}\n</refused_review>\n\nThe server refused that change order: ${draft.text}\nReturn the full review again with the problem fixed.`;
+    }
+  } finally {
+    await client.close();
+    await server.close();
+  }
+}
+
+async function callTool(client: Client, name: string, args: Record<string, unknown>) {
+  const result = await client.callTool({ name, arguments: args });
+  const first = result.content[0];
+  return { ok: !result.isError, text: first?.type === "text" ? first.text : "" };
+}
+
+async function gatherRecords(client: Client, projectId: string): Promise<string> {
+  const read = async (name: string, args: Record<string, unknown>) => {
+    const { ok, text } = await callTool(client, name, args);
+    if (!ok) throw new Error(`${name}: ${text}`);
+    return JSON.parse(text);
+  };
+  const scope = await read("get_signed_scope", { project_id: projectId });
+  const notes = await read("list_site_notes", { project_id: projectId });
+  const orders: { id: string }[] = await read("list_change_orders", { project_id: projectId });
+  const catalog: Record<string, unknown>[] = await read("search_cost_catalog", {});
+  const existing = [];
+  for (const { id } of orders) {
+    const { internal: _, ...order } = await read("get_change_order", { change_order_id: id });
+    existing.push(order);
+  }
+  // Internal costs aren't needed to judge scope, so the model never sees them.
+  const codes = catalog.map(({ internal_unit_cost: _, ...item }) => item);
+
+  const section = (tag: string, value: unknown) => `<${tag}>\n${JSON.stringify(value, null, 1)}\n</${tag}>`;
+  return [
+    section("cost_catalog", codes),
+    section("signed_scope", scope),
+    section("existing_change_orders", existing),
+    section("site_notes", notes),
+    "Review this project.",
+  ].join("\n\n");
+}

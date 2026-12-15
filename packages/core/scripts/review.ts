@@ -41,7 +41,8 @@ async function review(id: string) {
     console.log(`  ${line.description}, ${line.quantityMilli / 1000} ${line.unit}: ${formatCents(line.priceCents)}`);
     for (const c of line.citations) console.log(`      "${c.quote}" (${c.id})`);
   }
-  console.log(`\n  Tax ${formatCents(order.taxCents)}, total ${formatCents(order.totalCents)}, schedule +${order.scheduleImpactDays} work days`);
+  const schedule = order.scheduleImpactDays === null ? "NOT ESTIMATED" : `+${order.scheduleImpactDays} work days`;
+  console.log(`\n  Tax ${formatCents(order.taxCents)}, total ${formatCents(order.totalCents)}, schedule ${schedule}`);
   console.log(`  Revision ${order.revision}, ${order.status}\n`);
   const choices = { draft: ["approve", "reject"], approved: ["reopen"] }[order.status as string];
   if (!choices) return;

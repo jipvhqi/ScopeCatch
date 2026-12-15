@@ -195,7 +195,8 @@ export const changeOrders = pgTable(
     title: text().notNull(),
     reason: text().notNull(),
     status: changeOrderStatus().notNull().default("draft"),
-    scheduleImpactDays: integer("schedule_impact_days").notNull().default(0),
+    /** Null means nobody has estimated it, which is different from no impact. */
+    scheduleImpactDays: integer("schedule_impact_days"),
     createdAt: createdAt(),
     approvedBy: text("approved_by").references(() => users.id),
     approvedAt: timestamp("approved_at", { withTimezone: true }),

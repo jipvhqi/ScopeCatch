@@ -1,0 +1,96 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "findings": [
+      {
+        "note_id": "note_1",
+        "summary": "Blackout lining added to all six linen drapery panels",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_4 covers 6 linen drapery panels but does not include blackout lining. Clause 2.1 says upgrades the client requests are priced as a change order. No existing change order covers this."
+      },
+      {
+        "note_id": "note_1",
+        "summary": "Wallpaper hung on the fireplace wall (about 110 SF), with the client supplying the paper",
+        "decision": "billable",
+        "explanation": "Wallpaper is not in the signed estimate, and no clause includes it at no charge. Clause 2.4 only covers paint color changes, not a switch to wallpaper. Only hanging labor is billed because Lee is supplying the paper."
+      },
+      {
+        "note_id": "note_1",
+        "summary": "Credit for paint removed from the fireplace wall, which is now getting wallpaper (about 110 SF)",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_5 includes 640 SF of two-coat paint on the living room walls. The client asked for wallpaper instead of paint on the fireplace wall, so that area comes off as a negative line. The request (2026-11-04) came before painting was scheduled to start (2026-11-09)."
+      }
+    ],
+    "questions": [
+      "The field note gives the fireplace wall as 'about 110 sq ft'. Please confirm the measured area so the wallpaper charge and the paint credit match the actual wall."
+    ],
+    "change_order": {
+      "title": "Harbor Loft Living Room – Blackout lining and fireplace wall wallpaper",
+      "reason": "On 2026-11-04 you asked for two changes. First, blackout lining on all six custom linen drapery panels to block the streetlight. Under section 2.1 of the contract, upgrades you request are priced as a change order. Second, wallpaper instead of paint on the fireplace wall, about 110 sq ft. You are supplying the paper, so this change order covers the hanging labor only. We are also crediting the painting we will no longer do on that wall. The wallpaper and paint quantities are based on the field estimate of about 110 sq ft and will be adjusted to the measured area.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "DRAPE-BLK",
+          "quantity": 6,
+          "unit": "EA",
+          "area": "Living room windows",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Lee asked for blackout lining on all six drapery panels because of the streetlight."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_harbor_2_1",
+              "quote": "Upgrades or substitutions requested by the client are priced as a change order."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_4",
+              "quote": "Linen drapery panel, custom"
+            }
+          ]
+        },
+        {
+          "code": "WALLPAPER",
+          "quantity": 110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Also wants wallpaper on the fireplace wall instead of paint, about 110 sq ft. Lee will supply the paper."
+            }
+          ]
+        },
+        {
+          "code": "PAINT-INT",
+          "quantity": -110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Also wants wallpaper on the fireplace wall instead of paint, about 110 sq ft."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5113,
+    "outputTokens": 1708,
+    "listCostUsd": 0.06238880000000001,
+    "latencyMs": 14725
+  }
+}

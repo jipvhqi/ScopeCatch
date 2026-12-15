@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "findings": [
+      {
+        "note_id": "note_1",
+        "summary": "Two-day rain delay on framing (Monday and Tuesday)",
+        "decision": "not_billable",
+        "explanation": "Clause 2.5 (Weather delays) says weather delays \"extend the schedule but do not change the contract price.\" The lost framing days extend the Framing task (task_cedar_framing), but they can't be billed."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 5493,
+    "outputTokens": 256,
+    "listCostUsd": 0.0363888,
+    "latencyMs": 2797
+  }
+}

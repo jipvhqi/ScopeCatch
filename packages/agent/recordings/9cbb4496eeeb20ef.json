@@ -1,0 +1,46 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "findings": [
+      {
+        "note_id": "note_1",
+        "summary": "Rock excavation, 14 CY at the north side of the foundation dig",
+        "decision": "billable",
+        "explanation": "No estimate line covers excavation or rock removal. Clause 2.3 excludes rock removal from the contract price and says it will be charged per cubic yard. No change order covers it."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Rock excavation at north foundation footing",
+      "reason": "During excavation we hit a rock ledge on the north side of the dig. The operator measured 14 cubic yards of rock that had to be removed to reach footing depth. Under Section 2.3 of the contract, excavation is priced for ordinary soil, and rock removal is excluded and charged per cubic yard. This change order adds those 14 cubic yards.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "EXC-ROCK",
+          "quantity": 14,
+          "unit": "CY",
+          "area": "Foundation",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Hit a ledge on the north side of the dig. Operator measured 14 cubic yards of rock to get to footing depth."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_2_3",
+              "quote": "Excavation is priced for ordinary soil. Removal of rock or unsuitable soil is excluded and will be charged per cubic yard."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5505,
+    "outputTokens": 575,
+    "listCostUsd": 0.0428648,
+    "latencyMs": 5085
+  }
+}

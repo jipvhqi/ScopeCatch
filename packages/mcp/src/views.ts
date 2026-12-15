@@ -18,7 +18,7 @@ export const changeOrderView = z.object({
   status: z.string(),
   title: z.string(),
   reason: z.string(),
-  schedule_impact_days: z.number().int(),
+  schedule_impact_days: z.number().int().nullable(),
   lines: z.array(z.object({
     code: z.string().nullable(),
     description: z.string(),

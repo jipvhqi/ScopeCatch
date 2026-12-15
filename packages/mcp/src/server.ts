@@ -21,7 +21,8 @@ const changeOrderId = z.string().describe("Change order ID, such as co_maple_1")
 const draftFields = {
   title: z.string().min(1).max(120),
   reason: z.string().min(1).max(1000).describe("Plain explanation the client will read"),
-  schedule_impact_days: z.number().int().min(0).max(365).describe("Added work days, 0 if none"),
+  schedule_impact_days: z.number().int().min(0).max(365).nullable()
+    .describe("Added work days. Use null if the records don't say; 0 means a known zero."),
   lines: z.array(z.object({
     code: z.string().describe("Cost code from search_cost_catalog"),
     quantity: z.number().describe("Amount in the catalog's unit. Negative for a credit."),

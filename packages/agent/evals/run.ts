@@ -1,0 +1,68 @@
+/**
+ *   npm run eval                     replay saved model replies, free and offline
+ *   npm run eval -- --live           call the model again and save its replies
+ *   npm run eval -- --live <case>    one case only
+ */
+import { fileURLToPath } from "node:url";
+import { eq } from "drizzle-orm";
+import { draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
+import { reviewProject } from "../src/agent.ts";
+import { claudeCli, DEFAULT_MODEL, recording, replay, type Provider } from "../src/gateway.ts";
+import { CASES, type EvalCase } from "./cases.ts";
+import { score } from "./score.ts";
+
+const RECORDINGS = fileURLToPath(new URL("../recordings", import.meta.url));
+const CONCURRENCY = 3;
+
+export async function runCase(testCase: EvalCase, provider: Provider, model = DEFAULT_MODEL) {
+  const { db, close } = await openDb(); // a fresh in-memory database per case
+  try {
+    await resetAndSeed(db);
+    const { projectId, notes, existing } = testCase;
+    await db.delete(schema.siteNotes).where(eq(schema.siteNotes.projectId, projectId));
+    await db.insert(schema.siteNotes).values(notes.map((body, i) => ({
+      id: `note_${i + 1}`, projectId, authorId: "user_field", notedOn: "2026-11-04", body,
+    })));
+    if (existing) await draftChangeOrder(db, await loadActor(db, "user_pm", "agent"), projectId, existing);
+    const result = await reviewProject({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model });
+    return { result, problems: score(testCase, result) };
+  } finally {
+    await close();
+  }
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const live = args.includes("--live");
+  const only = args.find((arg) => !arg.startsWith("--"));
+  const cases = CASES.filter((c) => !only || c.id === only);
+  if (cases.length === 0) throw new Error(`No case is called "${only}".`);
+  const model = process.env.SCOPECATCH_MODEL ?? DEFAULT_MODEL;
+  const provider = live ? recording(claudeCli, RECORDINGS) : replay(RECORDINGS);
+  console.log(live ? `Live run on ${model}` : `Replaying saved replies from ${model}. No model is being called.`);
+
+  const total = { passed: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0 };
+  const queue = [...cases];
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      try {
+        const { result, problems } = await runCase(next, provider, model);
+        const { usage, refusals } = result;
+        const corrected = refusals.length ? `, ${refusals.length} corrected` : "";
+        console.log(`${problems.length ? "FAIL" : "pass"}  ${next.id.padEnd(28)} ${(usage.latencyMs / 1000).toFixed(1)}s${corrected}`);
+        for (const problem of problems) console.log(`        ${problem}`);
+        if (problems.length === 0) total.passed++;
+        total.inputTokens += usage.inputTokens;
+        total.outputTokens += usage.outputTokens;
+        total.listCostUsd += usage.listCostUsd;
+      } catch (error) {
+        console.log(`FAIL  ${next.id.padEnd(28)} ${(error as Error).message}`);
+      }
+    }
+  }));
+  console.log(`\n${total.passed} of ${cases.length} passed. ${total.inputTokens} input and ${total.outputTokens} output tokens.`);
+  console.log(`Equivalent API list price: $${total.listCostUsd.toFixed(2)}${live ? "" : " when recorded"}.`);
+  if (total.passed < cases.length) process.exitCode = 1;
+}
+
+if (import.meta.main) await main();

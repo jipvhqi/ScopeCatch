@@ -1,0 +1,138 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "findings": [
+      {
+        "note_id": "note_1",
+        "summary": "Remove and replace about 32 SF of rotted subfloor at the old toilet and along the tub wall",
+        "decision": "billable",
+        "explanation": "The signed estimate has no subfloor work. Clause 3.4 says the estimate assumes a sound subfloor and that rot found after demolition 'will be priced as a change order.' Billed as SUBFLR-LAB and SUBFLR-PLY at the 32 SF stated in the note."
+      },
+      {
+        "note_id": "note_1",
+        "summary": "Client-requested electric heated tile floor, about 45 SF, with its own thermostat",
+        "decision": "billable",
+        "explanation": "No estimate line covers floor heating, and clause 3.1 excludes work that isn't listed. Billed as HEAT-MAT and HEAT-LAB at 45 SF plus 1 HEAT-STAT. Under clause 5.2, the client must approve this in writing before the work starts."
+      },
+      {
+        "note_id": "note_1",
+        "summary": "New dedicated circuit for the floor heating",
+        "decision": "billable",
+        "explanation": "The electrician says the heated floor needs its own circuit. The estimate only includes recessed lights (est_maple_v1_8) and no new circuit, so 1 ELEC-CIRC is added."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "CO-1: Subfloor rot repair and heated tile floor – Primary bath",
+      "reason": "After demolition we found rotted subfloor around the old toilet and along the tub wall. About 32 square feet has to be removed and replaced before tile can go down. Section 3.4 of your contract says the estimate assumes a sound subfloor and that rot found after demolition is priced as a change order. You also asked us to add electric heated tile to the open floor area, about 45 square feet, with its own thermostat. Our electrician says it needs a new dedicated circuit. None of this is in the signed estimate. Under Section 5.2, we need your written approval of this change order before we start the work.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "SUBFLR-LAB",
+          "quantity": 32,
+          "unit": "SF",
+          "area": "Primary bath floor",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted around the old toilet and along the tub wall, about 32 sq ft needs to come out."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "Repair of rot, mold, or structural damage found after demolition is not included and will be priced as a change order."
+            }
+          ]
+        },
+        {
+          "code": "SUBFLR-PLY",
+          "quantity": 32,
+          "unit": "SF",
+          "area": "Primary bath floor",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted around the old toilet and along the tub wall, about 32 sq ft needs to come out."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "The estimate assumes sound framing and subfloor."
+            }
+          ]
+        },
+        {
+          "code": "HEAT-MAT",
+          "quantity": 45,
+          "unit": "SF",
+          "area": "Primary bath floor",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana stopped by and wants heated tile on the open floor area, roughly 45 sq ft, with its own thermostat."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Work not listed is excluded."
+            }
+          ]
+        },
+        {
+          "code": "HEAT-LAB",
+          "quantity": 45,
+          "unit": "SF",
+          "area": "Primary bath floor",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana stopped by and wants heated tile on the open floor area, roughly 45 sq ft, with its own thermostat."
+            }
+          ]
+        },
+        {
+          "code": "HEAT-STAT",
+          "quantity": 1,
+          "unit": "EA",
+          "area": "Primary bath",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "with its own thermostat"
+            }
+          ]
+        },
+        {
+          "code": "ELEC-CIRC",
+          "quantity": 1,
+          "unit": "EA",
+          "area": "Primary bath",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Electrician says it needs a new dedicated circuit."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_5_2",
+              "quote": "Changes to scope, price, or schedule require a written change order approved by the client before the work begins."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5704,
+    "outputTokens": 2008,
+    "listCostUsd": 0.041308399999999995,
+    "latencyMs": 16101
+  }
+}

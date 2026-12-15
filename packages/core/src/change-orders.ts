@@ -11,7 +11,7 @@ import { getProject, getProjectRecords, getSignedEstimate, listCatalog } from ".
 export interface ChangeOrderDraft {
   title: string;
   reason: string;
-  scheduleImpactDays: number;
+  scheduleImpactDays: number | null;
   lines: {
     code: string;
     quantity: number;
