@@ -18,6 +18,7 @@ const { review, changeOrder, refusals, usage } = await reviewProject({
   ...(model && { model }),
 });
 
+for (const p of review.photo_observations) console.log(`[${p.photo_id}] ${p.shows}`);
 for (const f of review.findings) console.log(`[${f.decision}] ${f.summary}\n    ${f.explanation}`);
 for (const question of review.questions) console.log(`[question] ${question}`);
 for (const reason of refusals) console.log(`[corrected] ${reason}`);

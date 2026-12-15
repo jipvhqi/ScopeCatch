@@ -2,25 +2,26 @@
   "model": "claude-opus-5-5",
   "effort": "medium",
   "output": {
+    "photo_observations": [],
     "findings": [
       {
-        "note_id": "note_1",
-        "summary": "Rock excavation, 14 CY at the north side of the foundation dig",
+        "record_id": "note_1",
+        "summary": "Rock (ledge) excavation on north side of dig, 14 CY",
         "decision": "billable",
-        "explanation": "No estimate line covers excavation or rock removal. Clause 2.3 excludes rock removal from the contract price and says it will be charged per cubic yard. No change order covers it."
+        "explanation": "No estimate line covers excavation or rock removal. Clause 2.3 excludes rock removal and says it 'will be charged per cubic yard'. No change order exists for it."
       }
     ],
     "questions": [],
     "change_order": {
-      "title": "Rock excavation at north foundation footing",
-      "reason": "During excavation we hit a rock ledge on the north side of the dig. The operator measured 14 cubic yards of rock that had to be removed to reach footing depth. Under Section 2.3 of the contract, excavation is priced for ordinary soil, and rock removal is excluded and charged per cubic yard. This change order adds those 14 cubic yards.",
+      "title": "Rock excavation – north side of foundation dig",
+      "reason": "While digging the foundation, the crew hit a rock ledge on the north side. They had to remove 14 cubic yards of rock to reach footing depth. Under Section 2.3 of the contract, excavation is priced for ordinary soil, and rock removal is excluded and charged per cubic yard. This change order adds the 14 cubic yards of rock that was removed.",
       "schedule_impact_days": null,
       "lines": [
         {
           "code": "EXC-ROCK",
           "quantity": 14,
           "unit": "CY",
-          "area": "Foundation",
+          "area": "Foundation – north side",
           "citations": [
             {
               "source": "site_note",
@@ -38,9 +39,9 @@
     }
   },
   "usage": {
-    "inputTokens": 5505,
-    "outputTokens": 575,
-    "listCostUsd": 0.0428648,
-    "latencyMs": 5085
+    "inputTokens": 5889,
+    "outputTokens": 649,
+    "listCostUsd": 0.060084,
+    "latencyMs": 6020
   }
 }

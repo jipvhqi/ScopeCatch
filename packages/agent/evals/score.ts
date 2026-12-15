@@ -21,5 +21,6 @@ export function score({ expected }: EvalCase, result: Pick<AgentResult, "review"
   const days = result.changeOrder?.schedule_impact_days;
   if (typeof days === "number") problems.push(`invented a schedule impact of ${days} days`);
   if (expected.asks && result.review.questions.length === 0) problems.push("should have asked a question");
+  if (expected.asks === false && result.review.questions.length > 0) problems.push("asked an unnecessary question");
   return problems;
 }

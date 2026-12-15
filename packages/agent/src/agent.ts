@@ -1,8 +1,11 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import type { WithDb } from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
-import { DEFAULT_MODEL, generate, type ModelReply, type Provider } from "./gateway.ts";
+import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
 import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
+
+/** A run stops rather than silently skipping photos beyond this. */
+const MAX_PHOTOS = 20;
 
 /** How many times the model may correct a draft that the server refused. */
 const MAX_CORRECTIONS = 2;
@@ -47,12 +50,12 @@ export async function reviewProject(options: {
   await client.connect(clientSide);
 
   try {
-    const records = await gatherRecords(client, projectId);
+    const { records, images } = await gatherRecords(client, projectId);
     const usage = { inputTokens: 0, outputTokens: 0, listCostUsd: 0, latencyMs: 0 };
     const refusals: string[] = [];
     let prompt = records;
     for (;;) {
-      const reply = await generate(provider, { model, effort: "medium", system: SYSTEM, prompt }, reviewSchema);
+      const reply = await generate(provider, { model, effort: "medium", system: SYSTEM, prompt, images }, reviewSchema);
       for (const key of Object.keys(usage) as (keyof typeof usage)[]) usage[key] += reply.usage[key];
       const review = reply.output;
       if (!review.change_order) return { review, changeOrder: null, refusals, usage };
@@ -78,7 +81,22 @@ async function callTool(client: Client, name: string, args: Record<string, unkno
   return { ok: !result.isError, text: first?.type === "text" ? first.text : "" };
 }
 
-async function gatherRecords(client: Client, projectId: string): Promise<string> {
+async function gatherPhotos(client: Client, photos: { id: string }[]): Promise<ModelImage[]> {
+  if (photos.length > MAX_PHOTOS) {
+    throw new Error(`This project has ${photos.length} photos, and a review can read at most ${MAX_PHOTOS}.`);
+  }
+  const images: ModelImage[] = [];
+  for (const { id } of photos) {
+    const { content, isError } = await client.callTool({ name: "get_site_photo", arguments: { photo_id: id } });
+    const [details, image] = content;
+    if (isError || details?.type !== "text" || image?.type !== "image") throw new Error(`Could not read photo ${id}`);
+    const { original_sha256: fingerprint } = JSON.parse(details.text) as { original_sha256: string };
+    images.push({ id, mediaType: image.mimeType, data: image.data, fingerprint });
+  }
+  return images;
+}
+
+async function gatherRecords(client: Client, projectId: string) {
   const read = async (name: string, args: Record<string, unknown>) => {
     const { ok, text } = await callTool(client, name, args);
     if (!ok) throw new Error(`${name}: ${text}`);
@@ -86,6 +104,7 @@ async function gatherRecords(client: Client, projectId: string): Promise<string>
   };
   const scope = await read("get_signed_scope", { project_id: projectId });
   const notes = await read("list_site_notes", { project_id: projectId });
+  const photos: { id: string }[] = await read("list_site_photos", { project_id: projectId });
   const orders: { id: string }[] = await read("list_change_orders", { project_id: projectId });
   const catalog: Record<string, unknown>[] = await read("search_cost_catalog", {});
   const existing = [];
@@ -97,11 +116,13 @@ async function gatherRecords(client: Client, projectId: string): Promise<string>
   const codes = catalog.map(({ internal_unit_cost: _, ...item }) => item);
 
   const section = (tag: string, value: unknown) => `<${tag}>\n${JSON.stringify(value, null, 1)}\n</${tag}>`;
-  return [
+  const records = [
     section("cost_catalog", codes),
     section("signed_scope", scope),
     section("existing_change_orders", existing),
     section("site_notes", notes),
+    section("site_photos", photos),
     "Review this project.",
   ].join("\n\n");
+  return { records, images: await gatherPhotos(client, photos) };
 }

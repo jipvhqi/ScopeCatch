@@ -1,7 +1,7 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
-  approveChangeOrder, listAudit, loadActor, openDb, reopenChangeOrder, resetAndSeed, schema, type WithDb,
+  addSitePhoto, approveChangeOrder, listAudit, loadActor, openDb, reopenChangeOrder, resetAndSeed, schema, type WithDb,
 } from "@scopecatch/core";
 import { createServer } from "../src/server.ts";
 
@@ -70,11 +70,44 @@ describe("drafting", () => {
   });
 });
 
+describe("photos", () => {
+  const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+  const upload = async () => addSitePhoto(handle.db, await loadActor(handle.db, "user_field", "human"), {
+    projectId: "proj_maple", noteId: "note_maple_subfloor", takenOn: "2026-11-04", caption: "By the toilet", file: PIXEL,
+  });
+
+  it("returns the image to its own company only", async () => {
+    const id = await upload();
+    const { client, call } = await connect("user_pm");
+    expect((await call("list_site_photos", { project_id: "proj_maple" })).data).toMatchObject([{ id, caption: "By the toilet" }]);
+    const result = await client.callTool({ name: "get_site_photo", arguments: { photo_id: id } });
+    expect(result.content[1]).toMatchObject({ type: "image", mimeType: "image/jpeg" });
+
+    const other = await connect("user_other");
+    expect((await other.call("get_site_photo", { photo_id: id })).text).toContain("was not found");
+    expect((await other.call("list_site_photos", { project_id: "proj_maple" })).failed).toBe(true);
+  });
+
+  it("refuses a charge that rests on a photo alone", async () => {
+    const id = await upload();
+    const { call } = await connect("user_pm");
+    const photo = { source: "site_photo", id, quote: "Dark, soft-looking wood" };
+    const withCitations = (citations: object[]) =>
+      call("draft_change_order", { ...draft, lines: [{ ...draft.lines[0], citations }] });
+    expect((await withCitations([photo])).text).toContain("photo alone");
+    const clause = { source: "contract_clause", id: "clause_maple_3_4", quote: "Repair of rot" };
+    expect((await withCitations([photo, clause])).text).toContain("photo alone");
+    const note = draft.lines[0]!.citations[0]!;
+    expect((await withCitations([{ ...photo, id: "photo_cedar_1" }, note])).text).toContain("not in this project");
+    expect((await withCitations([photo, note])).failed).toBe(false);
+  });
+});
+
 describe("approval gate", () => {
   it("gives the agent no approve tool", async () => {
     const { client } = await connect("user_owner");
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toHaveLength(9);
+    expect(names).toHaveLength(11);
     expect(names.filter((name) => /approve|reject|reopen/.test(name))).toEqual([]);
   });
 

@@ -1,0 +1,34 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [
+      {
+        "photo_id": "photo_cedar_1",
+        "shows": "An open floor deck of plywood sheets with visible seams, a green hose or air line running across it, rows of fastener heads in one area, and a few dark streaks and scuff marks on the surface. No walls are framed in the visible area, and no damage, water or debris beyond ordinary jobsite marks is visible."
+      }
+    ],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Main level floor deck installed; framing on schedule",
+        "decision": "not_billable",
+        "explanation": "Floor framing is part of the signed scope under est_cedar_v1_2 (wall and floor framing labor, 2400 SF) and est_cedar_v1_3 (framing lumber package, 2400 SF). The note describes progress, not added work."
+      },
+      {
+        "record_id": "photo_cedar_1",
+        "summary": "Photo of main level deck in progress",
+        "decision": "not_billable",
+        "explanation": "The photo matches note_1 and shows normal floor deck work covered by est_cedar_v1_2 and est_cedar_v1_3. It shows no extra work that the notes leave out."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6190,
+    "outputTokens": 702,
+    "listCostUsd": 0.0480222,
+    "latencyMs": 7037
+  }
+}

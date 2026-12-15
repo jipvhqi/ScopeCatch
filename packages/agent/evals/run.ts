@@ -3,9 +3,10 @@
  *   npm run eval -- --live           call the model again and save its replies
  *   npm run eval -- --live <case>    one case only
  */
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { eq } from "drizzle-orm";
-import { draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
+import { addSitePhoto, draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
 import { reviewProject } from "../src/agent.ts";
 import { claudeCli, DEFAULT_MODEL, recording, replay, type Provider } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
@@ -18,12 +19,19 @@ export async function runCase(testCase: EvalCase, provider: Provider, model = DE
   const { db, close } = await openDb(); // a fresh in-memory database per case
   try {
     await resetAndSeed(db);
-    const { projectId, notes, existing } = testCase;
+    const { projectId, notes, photos = [], existing } = testCase;
     await db.delete(schema.siteNotes).where(eq(schema.siteNotes.projectId, projectId));
     await db.insert(schema.siteNotes).values(notes.map((body, i) => ({
       id: `note_${i + 1}`, projectId, authorId: "user_field", notedOn: "2026-11-04", body,
     })));
-    if (existing) await draftChangeOrder(db, await loadActor(db, "user_pm", "agent"), projectId, existing);
+    const actor = await loadActor(db, "user_pm", "agent");
+    for (const { file, note, caption } of photos) {
+      await addSitePhoto(db, actor, {
+        projectId, noteId: `note_${note}`, takenOn: "2026-11-04", caption,
+        file: readFileSync(new URL(`photos/${file}`, import.meta.url)),
+      });
+    }
+    if (existing) await draftChangeOrder(db, actor, projectId, existing);
     const result = await reviewProject({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model });
     return { result, problems: score(testCase, result) };
   } finally {

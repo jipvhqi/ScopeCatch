@@ -8,12 +8,12 @@ export class RefusedError extends Error {
 }
 
 export type Role = (typeof users.$inferSelect)["role"];
-export type Permission = "view_costs" | "draft" | "approve" | "send";
+export type Permission = "view_costs" | "upload" | "draft" | "approve" | "send";
 
 const PERMISSIONS: Record<Role, readonly Permission[]> = {
-  owner: ["view_costs", "draft", "approve", "send"],
-  project_manager: ["view_costs", "draft", "approve", "send"],
-  field: ["draft"], // crews can report changes, but don't see costs or margins
+  owner: ["view_costs", "upload", "draft", "approve", "send"],
+  project_manager: ["view_costs", "upload", "draft", "approve", "send"],
+  field: ["upload", "draft"], // crews can report changes, but don't see costs or margins
 };
 
 /** Project managers can approve up to this total. Owners have no limit. */

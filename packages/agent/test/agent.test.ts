@@ -13,6 +13,7 @@ afterAll(() => handle.close());
 
 const usage = { inputTokens: 10, outputTokens: 5, listCostUsd: 0.01, latencyMs: 100 };
 const reviewWith = (quote: string | null) => ({
+  photo_observations: [],
   findings: [],
   questions: [],
   change_order: quote && {
@@ -84,7 +85,7 @@ describe("agent", () => {
 describe("eval scoring", () => {
   const testCase = CASES.find((c) => c.id === "rock-excavation")!;
   const result = (lines: [string, number][], days: number | null = null) => ({
-    review: { findings: [], questions: [], change_order: null },
+    review: { photo_observations: [], findings: [], questions: [], change_order: null },
     changeOrder: lines.length === 0 ? null : {
       id: "x", total: "0", schedule_impact_days: days,
       lines: lines.map(([code, quantity]) => ({ code, quantity, description: "", unit: "", price: "" })),

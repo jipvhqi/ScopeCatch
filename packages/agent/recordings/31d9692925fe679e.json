@@ -2,27 +2,28 @@
   "model": "claude-opus-5-5",
   "effort": "medium",
   "output": {
+    "photo_observations": [],
     "findings": [
       {
-        "note_id": "note_1",
+        "record_id": "note_1",
         "summary": "Add two windows in the great room, same size as the others",
         "decision": "billable",
-        "explanation": "The signed estimate covers 18 windows (est_cedar_v1_5, est_cedar_v1_6). Clause 4.1 requires a change order for owner-requested added openings, and no existing change order covers these windows."
+        "explanation": "The signed estimate covers 18 windows (est_cedar_v1_5 and est_cedar_v1_6). Clause 4.1 says owner-requested added openings require a change order, and no change order covers this yet."
       },
       {
-        "note_id": "note_1",
-        "summary": "Delete one window in the garage (credit)",
+        "record_id": "note_1",
+        "summary": "Delete one garage window, before windows were ordered",
         "decision": "billable",
-        "explanation": "This removes one of the 18 windows in est_cedar_v1_5 and est_cedar_v1_6. Clause 4.1 requires a change order for removed openings. Clause 4.3 credits work removed before materials are ordered, and the note says the windows have not been ordered yet."
+        "explanation": "This is a credit against est_cedar_v1_5 and est_cedar_v1_6. Clause 4.1 requires a change order for removed openings. Clause 4.3 credits work the owner removes before materials are ordered, and the note says \"Windows have not been ordered yet.\""
       }
     ],
     "questions": [
-      "Do the two new great-room openings and the deleted garage opening change the framing (headers, rough openings, infill) or drywall quantities? If so, give the square footage so it can be added. The records don't state any, so none is billed.",
-      "Does this window change add any time to the schedule? No added days are recorded, so the schedule impact is blank."
+      "Do the two new great room openings or the deleted garage opening change the framing (for example headers or infill) or the drywall quantities? If they do, please give the square footage. The note doesn't say, so nothing has been added for it.",
+      "Do the window changes affect the schedule? The note gives no added time, so the schedule impact is left blank."
     ],
     "change_order": {
-      "title": "Window changes: two added in the great room, one removed from the garage",
-      "reason": "During the framing walkthrough on 2026-11-04, you asked for two more windows in the great room, the same size as the others, and for one garage window to be removed. Under Section 4.1 of the contract, owner-requested changes to the approved plans, including added or removed openings, require a change order. This change order adds the two great-room windows and their installation. It also credits the garage window and its installation. Under Section 4.3, that window is credited at cost plus markup because it was removed before the windows were ordered.",
+      "title": "Window revisions: add two great room windows, delete one garage window",
+      "reason": "During the framing walk-through on November 4, you asked for two more windows in the great room, the same size as the others, and asked us to remove one window from the garage. Your contract (section 4.1) says added or removed openings need a change order. The windows had not been ordered yet, so section 4.3 gives you a credit for the garage window you removed. This change order adds two windows with installation and credits one window with installation.",
       "schedule_impact_days": null,
       "lines": [
         {
@@ -37,14 +38,14 @@
               "quote": "They want two more windows in the great room, same size as the others"
             },
             {
-              "source": "estimate_line",
-              "id": "est_cedar_v1_5",
-              "quote": "Vinyl double-hung window"
-            },
-            {
               "source": "contract_clause",
               "id": "clause_cedar_4_1",
               "quote": "Owner-requested changes to the approved plans, including added or removed openings, require a change order."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_cedar_v1_5",
+              "quote": "Vinyl double-hung window"
             }
           ]
         },
@@ -60,14 +61,14 @@
               "quote": "They want two more windows in the great room, same size as the others"
             },
             {
-              "source": "estimate_line",
-              "id": "est_cedar_v1_6",
-              "quote": "Window installation labor"
-            },
-            {
               "source": "contract_clause",
               "id": "clause_cedar_4_1",
               "quote": "Owner-requested changes to the approved plans, including added or removed openings, require a change order."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_cedar_v1_6",
+              "quote": "Window installation labor"
             }
           ]
         },
@@ -86,6 +87,11 @@
               "source": "contract_clause",
               "id": "clause_cedar_4_3",
               "quote": "Work removed by the owner before materials are ordered is credited at cost plus markup."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_cedar_v1_5",
+              "quote": "Vinyl double-hung window"
             }
           ]
         },
@@ -104,6 +110,11 @@
               "source": "contract_clause",
               "id": "clause_cedar_4_3",
               "quote": "Work removed by the owner before materials are ordered is credited at cost plus markup."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_cedar_v1_6",
+              "quote": "Window installation labor"
             }
           ]
         }
@@ -111,9 +122,9 @@
     }
   },
   "usage": {
-    "inputTokens": 5516,
-    "outputTokens": 1600,
-    "listCostUsd": 0.0634528,
-    "latencyMs": 13248
+    "inputTokens": 5900,
+    "outputTokens": 1691,
+    "listCostUsd": 0.0654822,
+    "latencyMs": 14500
   }
 }

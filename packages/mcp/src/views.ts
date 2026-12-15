@@ -6,9 +6,9 @@ export const dollars = (cents: number) =>
   `${cents < 0 ? "-" : ""}${Math.floor(Math.abs(cents) / 100)}.${String(Math.abs(cents) % 100).padStart(2, "0")}`;
 
 export const citation = z.object({
-  source: z.enum(["site_note", "contract_clause", "estimate_line"]),
+  source: z.enum(["site_note", "site_photo", "contract_clause", "estimate_line"]),
   id: z.string().describe("ID of the record being quoted"),
-  quote: z.string().min(1).describe("Words copied exactly from that record"),
+  quote: z.string().min(1).describe("Words copied exactly from that record. For a photo, what it shows."),
 });
 
 export const changeOrderView = z.object({

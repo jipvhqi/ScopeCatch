@@ -2,7 +2,7 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 3 of 7. The pricing engine, MCP server and a first agent work, with 10 eval cases.
+> **Status:** step 4 of 7, in progress. The agent reads site notes and photos. Routing, retrieval and memory come next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -33,6 +33,16 @@ npm run review -- co_cedar_1    # you approve or reject it
 This runs through the Claude Code command line with your own login, so it needs no API key but counts against your
 plan's limits. Set `SCOPECATCH_MODEL` to try another model.
 
+### Add site photos
+
+```sh
+npm run photo -- proj_maple ~/Desktop/rot.jpg --note note_maple_subfloor --caption "By the old toilet"
+npm run review -- photo_maple_1     # saves a copy you can open
+```
+
+JPEG, PNG or WebP. Photos are resized and stripped of location data before they are stored, and the original isn't
+kept. `npm run db:reset` deletes uploaded photos. Reviewing a project sends its photos to Claude.
+
 ## Evals
 
 ```sh
@@ -42,11 +52,12 @@ npm run eval -- --live          # calls the model again and saves the new replie
 
 | Date | Model | Passed | Tokens in / out | Equivalent API list price |
 |---|---|---|---|---|
-| 2026-12-16 | claude-opus-5-5, medium effort | 10 of 10 | 55,495 / 10,386 | $0.49 |
+| 2026-12-16 | claude-opus-5-5, medium effort | 14 of 14 | 86,392 / 13,712 | $0.78 |
 
 Each case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
-invented. Read this result for what it is: one run, on 10 cases written by the same author as the prompt and the sample
-data. It shows that the agent works, not how often it would be right on real jobs. Step 6 adds harder cases and
+invented. Read this result for what it is: one run, on 14 cases written by the same author as the prompt and the sample
+data. Four cases use photos: two real public-domain pictures and two drawn whiteboards
+([sources](packages/agent/evals/photos/SOURCES.md)). It shows that the agent works, not how often it would be right on real jobs. Step 6 adds harder cases and
 repeated runs. Replay checks the code around the model; only a live run tests the model.
 
 ## Use it from Claude Code
@@ -76,6 +87,10 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 - **Code decides the steps; the model makes one judgment.** The steps never vary, so letting the model pick its own tool
   calls would add cost and ways to fail. If the server refuses a draft, the model sees why and may correct it twice.
 - **The agent is an ordinary MCP client.** It has the same permissions, checks and audit trail as Claude Code.
+- **A photo can raise a question, but can't justify a charge alone.** The server can check a quote, but not what a model
+  says it saw. So a line citing a photo must also quote a site note, quantities never come from photos, and the review
+  command labels photo descriptions as the AI's own. The server enforces the first rule; the second is only an
+  instruction to the model, covered by an eval case.
 - **Unknown isn't zero.** If the records don't state added time, the schedule impact is "not estimated", not "0 days".
 - **Internal costs never reach the agent's model.** It sees cost codes and client prices, not costs or markup.
 - **Model providers are swappable.** Each is one function. Today there are two: the Claude command line and saved replies.
@@ -104,7 +119,7 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 1. [x] Data model, seed projects, pricing engine, tests
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
-4. [ ] Routing, retrieval, photos, memory
+4. [ ] Photos (done), routing, retrieval, memory
 5. [ ] Web app: upload, review and approve, trace viewer
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

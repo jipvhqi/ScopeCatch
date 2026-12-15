@@ -1,0 +1,29 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Skim coat to level floor out about 1/8 inch near door before tile",
+        "decision": "not_billable",
+        "explanation": "Clause 3.6 (Floor preparation) says tile installation includes patching and leveling up to 1/4 inch at no added cost. The note says the floor was 'out about 1/8 inch', which is within that limit."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Tile delivery confirmed",
+        "decision": "not_billable",
+        "explanation": "This is delivery of tile that is already in the signed estimate: porcelain floor tile (est_maple_v1_3) and ceramic wall tile (est_maple_v1_4). It is not extra work."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6031,
+    "outputTokens": 502,
+    "listCostUsd": 0.05828,
+    "latencyMs": 4741
+  }
+}

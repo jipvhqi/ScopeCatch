@@ -11,11 +11,21 @@ import { z } from "zod";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
 
+export interface ModelImage {
+  id: string;
+  mediaType: string;
+  /** Base64. */
+  data: string;
+  /** Identifies the picture even if resizing it gives slightly different bytes on another computer. */
+  fingerprint: string;
+}
+
 export interface ModelRequest {
   model: string;
   effort: "low" | "medium" | "high";
   system: string;
   prompt: string;
+  images: ModelImage[];
   /** JSON Schema for the answer. */
   schema: Record<string, unknown>;
 }
@@ -64,7 +74,14 @@ export const claudeCli: Provider = async (request) => {
   const args = [
     "--print", "--model", request.model, "--effort", request.effort,
     "--system-prompt", request.system, "--json-schema", JSON.stringify(schema),
-    "--output-format", "json", "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+    "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+  ];
+  const content = [
+    ...request.images.flatMap(({ id, mediaType, data }) => [
+      { type: "text", text: `Site photo ${id}:` },
+      { type: "image", source: { type: "base64", media_type: mediaType, data } },
+    ]),
+    { type: "text", text: request.prompt },
   ];
   // Drop the parent session's settings, and any API key, so runs are repeatable
   // and are never billed to an API account by surprise.
@@ -78,9 +95,11 @@ export const claudeCli: Provider = async (request) => {
     child.on("error", reject);
     child.on("close", (code) =>
       out ? resolve(out) : reject(new Error(`claude exited with ${code ?? "a timeout"}: ${err.slice(0, 500)}`)));
-    child.stdin.end(request.prompt);
+    child.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user", content } })}\n`);
   });
-  const result = cliResult.parse(JSON.parse(stdout));
+  const last = stdout.trim().split("\n").map((line) => JSON.parse(line)).findLast((event) => event.type === "result");
+  if (!last) throw new Error("claude ended without a result");
+  const result = cliResult.parse(last);
   if (result.is_error || result.structured_output === undefined) {
     throw new Error(`Model call failed: ${result.result ?? "no structured output"}`);
   }
@@ -96,9 +115,11 @@ export const claudeCli: Provider = async (request) => {
   };
 };
 
-/** Any change to the model, prompt, records or schema gives a different key. */
-const keyOf = (request: ModelRequest) =>
-  createHash("sha256").update(JSON.stringify(request)).digest("hex").slice(0, 16);
+/** Any change to the model, prompt, records, photos or schema gives a different key. */
+const keyOf = ({ images, ...request }: ModelRequest) =>
+  createHash("sha256")
+    .update(JSON.stringify({ ...request, images: images.map(({ id, fingerprint }) => [id, fingerprint]) }))
+    .digest("hex").slice(0, 16);
 
 /** Saves every reply, so the same run can be replayed without a model. */
 export const recording = (provider: Provider, folder: string): Provider => async (request) => {

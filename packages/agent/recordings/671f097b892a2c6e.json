@@ -1,0 +1,31 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [
+      {
+        "photo_id": "photo_cedar_1",
+        "shows": "A whiteboard with handwritten text: \"EAST SIDE DIG\", \"Rock removed: 9 CY\", \"Footing depth OK\". The photo doesn't show any excavation, rock or site conditions, only the whiteboard."
+      }
+    ],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Rock removal on the east side",
+        "decision": "needs_information",
+        "explanation": "Rock removal isn't in the signed estimate, and clause_cedar_2_3 says \"Removal of rock or unsuitable soil is excluded and will be charged per cubic yard,\" so this work is billable once the amount is confirmed. No change order covers it. The note doesn't state an amount and points to the whiteboard instead. The whiteboard in photo_cedar_1 reads \"Rock removed: 9 CY\", but a quantity can't be taken from a photo, so it needs written confirmation before it can be billed under EXC-ROCK (CY)."
+      }
+    ],
+    "questions": [
+      "How many cubic yards of rock were removed on the east side? Please confirm in a site note or measurement record. The whiteboard in photo_cedar_1 appears to read \"Rock removed: 9 CY\", but that can't be used as the billing quantity unless someone confirms it in writing.",
+      "Note_1 says \"Hit more rock\", which suggests rock was found earlier too. No record of that earlier removal exists and no change order covers it. Was earlier rock removed, and if so, how many cubic yards and where?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6865,
+    "outputTokens": 954,
+    "listCostUsd": 0.0584622,
+    "latencyMs": 8475
+  }
+}

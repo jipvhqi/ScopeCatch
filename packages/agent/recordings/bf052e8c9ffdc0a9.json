@@ -1,0 +1,28 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Replace rotted subfloor under the tub",
+        "decision": "needs_information",
+        "explanation": "Clause 3.4 excludes repair of rot found after demolition and says it will be priced as a change order. No estimate line or change order covers it, so it would be billed with SUBFLR-LAB and SUBFLR-PLY. The note says the area wasn't measured, so the square footage is missing."
+      }
+    ],
+    "questions": [
+      "How many square feet of rotted subfloor under the tub must be removed and replaced?",
+      "Did the client approve a written change order for the subfloor replacement before the work began, as clause 5.2 requires?",
+      "The note says 'more rot'. Was rot found anywhere else, and if so, where and how many square feet?",
+      "Will the subfloor replacement add days to the schedule? If so, how many?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6025,
+    "outputTokens": 387,
+    "listCostUsd": 0.0404022,
+    "latencyMs": 3858
+  }
+}

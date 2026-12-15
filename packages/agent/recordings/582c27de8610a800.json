@@ -1,0 +1,91 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Blackout lining added to all six linen drapery panels",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_4 covers 6 standard linen drapery panels only, with no lining upgrade. Clause 2.1 says client-requested upgrades are priced as a change order. No existing change order covers this."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Wallpaper on the fireplace wall instead of paint, about 110 sq ft, paper supplied by the client",
+        "decision": "billable",
+        "explanation": "No estimate line includes wallpaper hanging, so the labor is extra. Est_harbor_v1_5 (640 SF paint) is reduced by the same area as a credit. Clause 2.4 only allows free paint colour changes, not swapping paint for wallpaper. The client supplies the paper, so no wallpaper material is billed."
+      }
+    ],
+    "questions": [
+      "The note gives the fireplace wall as 'about 110 sq ft'. Can someone confirm the measured area before the change order goes out? The same figure sets both the wallpaper labor and the paint credit."
+    ],
+    "change_order": {
+      "title": "Change Order 1 – Blackout drapery lining and fireplace wall wallpaper",
+      "reason": "On 2026-11-04 you asked for two changes to the living room. First, blackout lining on all six custom linen drapery panels to block the streetlight. The signed estimate includes the six linen panels without lining, and section 2.1 of the contract prices client-requested upgrades as a change order. Second, wallpaper on the fireplace wall instead of paint, about 110 sq ft, using paper you will supply. This adds wallpaper hanging labor for that area and takes the same area off the painting in the original estimate as a credit. Because you are supplying the paper, there is no charge for wallpaper material. No change to the schedule has been recorded for this work.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "DRAPE-BLK",
+          "quantity": 6,
+          "unit": "EA",
+          "area": "Living room windows",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Lee asked for blackout lining on all six drapery panels because of the streetlight."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_4",
+              "quote": "Linen drapery panel, custom"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_harbor_2_1",
+              "quote": "Upgrades or substitutions requested by the client are priced as a change order."
+            }
+          ]
+        },
+        {
+          "code": "WALLPAPER",
+          "quantity": 110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Also wants wallpaper on the fireplace wall instead of paint, about 110 sq ft. Lee will supply the paper."
+            }
+          ]
+        },
+        {
+          "code": "PAINT-INT",
+          "quantity": -110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Also wants wallpaper on the fireplace wall instead of paint, about 110 sq ft."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5497,
+    "outputTokens": 1723,
+    "listCostUsd": 0.0628982,
+    "latencyMs": 15041
+  }
+}

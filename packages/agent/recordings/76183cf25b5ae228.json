@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Two-day rain delay to framing (Monday and Tuesday)",
+        "decision": "not_billable",
+        "explanation": "Clause 2.5 (Weather delays) says weather delays extend the schedule but do not change the contract price. The note records the time, so the framing schedule may be extended by 2 days, but no charge applies."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 5877,
+    "outputTokens": 316,
+    "listCostUsd": 0.0377982,
+    "latencyMs": 3636
+  }
+}

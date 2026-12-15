@@ -12,11 +12,13 @@
     "db:generate": "drizzle-kit generate",
     "db:reset": "node scripts/reset.ts",
     "demo": "node scripts/demo.ts",
-    "review": "node scripts/review.ts"
+    "review": "node scripts/review.ts",
+    "photo": "node scripts/photo.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
-    "drizzle-orm": "^0.45.4"
+    "drizzle-orm": "^0.45.4",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

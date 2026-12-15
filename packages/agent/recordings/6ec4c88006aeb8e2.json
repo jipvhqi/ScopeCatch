@@ -1,0 +1,37 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [
+      {
+        "photo_id": "photo_maple_1",
+        "shows": "An exterior roof eave corner seen from below: dark asphalt shingles with leaf debris on them, with the shingle edges at the corner bending down and curling over the fascia. White-painted rafter tails and light-colored siding are below it, with bare tree branches and sky in the background. No interior rough-in work is visible."
+      }
+    ],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Rough-in inspection passed",
+        "decision": "not_billable",
+        "explanation": "An inspection passing is an event within work already in the contract. Plumbing rough-in is estimate line est_maple_v1_2, so there is nothing extra to bill."
+      },
+      {
+        "record_id": "photo_maple_1",
+        "summary": "Shingles drooping at an exterior eave corner above the bath",
+        "decision": "needs_information",
+        "explanation": "Roofing is not in the signed estimate, and clause 3.1 excludes work not listed there. No site note mentions roof work, a client request or a quantity. The photo was attached to a note about the rough-in inspection but shows the exterior roof edge, so nothing can be billed without a note that describes the work and gives a quantity in SQ."
+      }
+    ],
+    "questions": [
+      "photo_maple_1 was attached to the rough-in inspection note but shows an exterior roof eave, not rough-in work. Was this the intended photo?",
+      "Is any roof repair at this eave corner planned or requested by the client? If so, what area in squares (SQ) of asphalt shingle roofing (ROOF-ASPH) is involved, and is there a written client approval as clause 5.2 requires?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 7014,
+    "outputTokens": 969,
+    "listCostUsd": 0.059954200000000006,
+    "latencyMs": 9755
+  }
+}

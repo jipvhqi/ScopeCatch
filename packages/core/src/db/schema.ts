@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   date,
   index,
   integer,
@@ -177,9 +178,32 @@ export const siteNotes = pgTable(
   (t) => [index("site_notes_project_idx").on(t.projectId)],
 );
 
-/** Why a change order line exists: the record it came from and the exact words. */
+const bytea = customType<{ data: Uint8Array }>({ dataType: () => "bytea" });
+
+/** Cleaned-up copies only: resized, re-encoded, and with location data removed. */
+export const sitePhotos = pgTable(
+  "site_photos",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    noteId: text("note_id").references(() => siteNotes.id),
+    uploadedBy: text("uploaded_by").notNull().references(() => users.id),
+    takenOn: date("taken_on").notNull(),
+    caption: text().notNull(),
+    mediaType: text("media_type").notNull(),
+    data: bytea().notNull(),
+    /** Hash of the file as uploaded. Spots duplicates and identifies the image in eval recordings. */
+    originalSha256: text("original_sha256").notNull(),
+  },
+  (t) => [uniqueIndex("site_photos_original_uq").on(t.projectId, t.originalSha256)],
+);
+
+/**
+ * Why a change order line exists. For written records `quote` is checked word
+ * for word. For photos it is the model's description, which can't be checked.
+ */
 export interface Citation {
-  source: "site_note" | "estimate_line" | "contract_clause";
+  source: "site_note" | "site_photo" | "estimate_line" | "contract_clause";
   id: string;
   quote: string;
 }

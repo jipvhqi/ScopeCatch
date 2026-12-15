@@ -4,11 +4,15 @@
  *
  *   npm run review                       list change orders
  *   npm run review -- co_maple_1         read one, then approve, reject or reopen it
+ *   npm run review -- photo_maple_1      save a photo where you can open it
  *   npm run review -- audit              show recent activity
  */
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import {
-  approveChangeOrder, formatCents, getChangeOrder, listAudit, listChangeOrders, loadActor, localDb,
+  approveChangeOrder, formatCents, getChangeOrder, getSitePhoto, listAudit, listChangeOrders, loadActor, localDb,
   RefusedError, rejectChangeOrder, reopenChangeOrder,
 } from "../src/index.ts";
 
@@ -32,6 +36,14 @@ async function audit() {
   }
 }
 
+async function photo(id: string) {
+  const found = await withDb(async (db) => getSitePhoto(db, (await loadActor(db, userId, "human")).orgId, id));
+  if (!found) throw new RefusedError(`Photo "${id}" was not found.`);
+  const file = join(tmpdir(), `${found.id}.jpg`);
+  writeFileSync(file, found.data);
+  console.log(`${found.takenOn}  ${found.caption}\n${file}`);
+}
+
 async function review(id: string) {
   const order = await withDb(async (db) => getChangeOrder(db, (await loadActor(db, userId, "human")).orgId, id));
   if (!order) throw new RefusedError(`Change order "${id}" was not found.`);
@@ -39,7 +51,11 @@ async function review(id: string) {
   console.log(`\n${order.projectName}: ${order.title}\n${order.reason}\n`);
   for (const line of order.lines) {
     console.log(`  ${line.description}, ${line.quantityMilli / 1000} ${line.unit}: ${formatCents(line.priceCents)}`);
-    for (const c of line.citations) console.log(`      "${c.quote}" (${c.id})`);
+    for (const c of line.citations) {
+      console.log(c.source === "site_photo"
+        ? `      AI's description of ${c.id}, check it yourself: ${c.quote}`
+        : `      "${c.quote}" (${c.id})`);
+    }
   }
   const schedule = order.scheduleImpactDays === null ? "NOT ESTIMATED" : `+${order.scheduleImpactDays} work days`;
   console.log(`\n  Tax ${formatCents(order.taxCents)}, total ${formatCents(order.totalCents)}, schedule ${schedule}`);
@@ -66,6 +82,7 @@ async function review(id: string) {
 try {
   if (!command) await list();
   else if (command === "audit") await audit();
+  else if (command.startsWith("photo_")) await photo(command);
   else await review(command);
 } catch (error) {
   if (!(error instanceof RefusedError)) throw error;

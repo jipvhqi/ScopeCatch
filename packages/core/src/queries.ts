@@ -1,7 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { DbLike } from "./db/client.ts";
 import {
-  contractClauses, costItems, estimateLines, estimates, projects, scheduleTasks, siteNotes,
+  contractClauses, costItems, estimateLines, estimates, projects, scheduleTasks, siteNotes, sitePhotos,
 } from "./db/schema.ts";
 import { priceDocument } from "./pricing.ts";
 
@@ -40,7 +40,7 @@ export async function getSignedEstimate(db: DbLike, orgId: string, projectId: st
   return { ...estimate, ...priceDocument(lines, project) };
 }
 
-/** Contract clauses, schedule and site notes, or null if the project isn't this company's. */
+/** Contract clauses, schedule, site notes and photo details (without image data), or null if the project isn't this company's. */
 export async function getProjectRecords(db: DbLike, orgId: string, projectId: string) {
   if (!(await getProject(db, orgId, projectId))) return null;
   return {
@@ -50,5 +50,9 @@ export async function getProjectRecords(db: DbLike, orgId: string, projectId: st
       .where(eq(scheduleTasks.projectId, projectId)).orderBy(asc(scheduleTasks.startsOn)),
     notes: await db.select().from(siteNotes)
       .where(eq(siteNotes.projectId, projectId)).orderBy(asc(siteNotes.notedOn)),
+    photos: await db
+      .select({ id: sitePhotos.id, noteId: sitePhotos.noteId, takenOn: sitePhotos.takenOn, caption: sitePhotos.caption })
+      .from(sitePhotos)
+      .where(eq(sitePhotos.projectId, projectId)).orderBy(asc(sitePhotos.takenOn), asc(sitePhotos.id)),
   };
 }

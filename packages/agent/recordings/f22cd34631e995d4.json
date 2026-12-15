@@ -2,30 +2,31 @@
   "model": "claude-opus-5-5",
   "effort": "medium",
   "output": {
+    "photo_observations": [],
     "findings": [
       {
-        "note_id": "note_1",
-        "summary": "Remove and replace about 32 SF of rotted subfloor at the old toilet and along the tub wall",
+        "record_id": "note_1",
+        "summary": "Remove and replace rotted subfloor, about 32 SF",
         "decision": "billable",
-        "explanation": "The signed estimate has no subfloor work. Clause 3.4 says the estimate assumes a sound subfloor and that rot found after demolition 'will be priced as a change order.' Billed as SUBFLR-LAB and SUBFLR-PLY at the 32 SF stated in the note."
+        "explanation": "Clause 3.4 says the estimate assumes a sound subfloor and that rot repair found after demolition will be priced as a change order. No estimate line covers subfloor work."
       },
       {
-        "note_id": "note_1",
-        "summary": "Client-requested electric heated tile floor, about 45 SF, with its own thermostat",
+        "record_id": "note_1",
+        "summary": "Client-requested electric floor heating, roughly 45 SF, with its own thermostat",
         "decision": "billable",
-        "explanation": "No estimate line covers floor heating, and clause 3.1 excludes work that isn't listed. Billed as HEAT-MAT and HEAT-LAB at 45 SF plus 1 HEAT-STAT. Under clause 5.2, the client must approve this in writing before the work starts."
+        "explanation": "Requested by Dana and not part of any estimate line. Lines est_maple_v1_3 and est_maple_v1_5 cover only the tile and tile setting. Clause 3.1 excludes work not listed, and there are no existing change orders."
       },
       {
-        "note_id": "note_1",
+        "record_id": "note_1",
         "summary": "New dedicated circuit for the floor heating",
         "decision": "billable",
-        "explanation": "The electrician says the heated floor needs its own circuit. The estimate only includes recessed lights (est_maple_v1_8) and no new circuit, so 1 ELEC-CIRC is added."
+        "explanation": "The electrician says the heating needs a new dedicated circuit. The only electrical work in the estimate is 4 recessed lights (est_maple_v1_8), so the circuit is excluded under clause 3.1."
       }
     ],
     "questions": [],
     "change_order": {
-      "title": "CO-1: Subfloor rot repair and heated tile floor – Primary bath",
-      "reason": "After demolition we found rotted subfloor around the old toilet and along the tub wall. About 32 square feet has to be removed and replaced before tile can go down. Section 3.4 of your contract says the estimate assumes a sound subfloor and that rot found after demolition is priced as a change order. You also asked us to add electric heated tile to the open floor area, about 45 square feet, with its own thermostat. Our electrician says it needs a new dedicated circuit. None of this is in the signed estimate. Under Section 5.2, we need your written approval of this change order before we start the work.",
+      "title": "Change Order 1 – Subfloor rot repair and heated floor",
+      "reason": "Demolition exposed rotted subfloor around the old toilet and along the tub wall, about 32 sq ft. The contract assumes a sound subfloor and says rot repair found after demolition is priced separately (Section 3.4). You also asked for heated tile on the open floor area, roughly 45 sq ft, with its own thermostat. The electrician says the heating needs a new dedicated circuit. The floor heating, thermostat and circuit are not in the signed estimate (Section 3.1). Under Section 5.2 we need your written approval of this change order before this work begins.",
       "schedule_impact_days": null,
       "lines": [
         {
@@ -68,7 +69,7 @@
           "code": "HEAT-MAT",
           "quantity": 45,
           "unit": "SF",
-          "area": "Primary bath floor",
+          "area": "Primary bath floor (open area)",
           "citations": [
             {
               "source": "site_note",
@@ -78,7 +79,7 @@
             {
               "source": "contract_clause",
               "id": "clause_maple_3_1",
-              "quote": "Work not listed is excluded."
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
             }
           ]
         },
@@ -86,7 +87,7 @@
           "code": "HEAT-LAB",
           "quantity": 45,
           "unit": "SF",
-          "area": "Primary bath floor",
+          "area": "Primary bath floor (open area)",
           "citations": [
             {
               "source": "site_note",
@@ -104,7 +105,7 @@
             {
               "source": "site_note",
               "id": "note_1",
-              "quote": "with its own thermostat"
+              "quote": "Dana stopped by and wants heated tile on the open floor area, roughly 45 sq ft, with its own thermostat."
             }
           ]
         },
@@ -121,8 +122,8 @@
             },
             {
               "source": "contract_clause",
-              "id": "clause_maple_5_2",
-              "quote": "Changes to scope, price, or schedule require a written change order approved by the client before the work begins."
+              "id": "clause_maple_3_1",
+              "quote": "Work not listed is excluded."
             }
           ]
         }
@@ -130,9 +131,9 @@
     }
   },
   "usage": {
-    "inputTokens": 5704,
-    "outputTokens": 2008,
-    "listCostUsd": 0.041308399999999995,
-    "latencyMs": 16101
+    "inputTokens": 6088,
+    "outputTokens": 2043,
+    "listCostUsd": 0.0740262,
+    "latencyMs": 16662
   }
 }
