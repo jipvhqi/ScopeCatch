@@ -5,6 +5,7 @@ export * from "./auth.ts";
 export * from "./audit.ts";
 export * from "./change-orders.ts";
 export * from "./photos.ts";
+export * from "./quotes.ts";
 export * from "./schedule.ts";
 export * from "./delays.ts";
 export * from "./embed.ts";

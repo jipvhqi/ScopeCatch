@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { RefusedError, type Actor } from "./auth.ts";
 import type { Db, DbLike } from "./db/client.ts";
 import { auditLog } from "./db/schema.ts";
@@ -36,6 +36,9 @@ export async function audited<T>(
   }
 }
 
-export function listAudit(db: DbLike, orgId: string, limit = 50) {
-  return db.select().from(auditLog).where(eq(auditLog.orgId, orgId)).orderBy(desc(auditLog.id)).limit(limit);
+/** Newest first. Give a `target` to see one record's history. */
+export function listAudit(db: DbLike, orgId: string, limit = 50, target?: string) {
+  return db.select().from(auditLog)
+    .where(and(eq(auditLog.orgId, orgId), target ? eq(auditLog.target, target) : undefined))
+    .orderBy(desc(auditLog.id)).limit(limit);
 }

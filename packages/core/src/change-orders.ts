@@ -84,18 +84,21 @@ export function reviseChangeOrder(db: Db, actor: Actor, id: string, revision: nu
   });
 }
 
+/** Says why a total is too large for this person to approve, or null if it isn't. */
+export function overApprovalLimit(actor: Actor, totalCents: number): string | null {
+  // Compare the absolute value: a large credit needs the owner as much as a large charge.
+  if (actor.role !== "project_manager" || Math.abs(totalCents) <= PM_APPROVAL_LIMIT_CENTS) return null;
+  return `${formatCents(totalCents)} is over the project manager limit of ${formatCents(PM_APPROVAL_LIMIT_CENTS)}. An owner must approve it.`;
+}
+
 /** `revision` is the one the person actually read, so a later edit can't slip through. */
 export function approveChangeOrder(db: Db, actor: Actor, id: string, revision: number) {
   return audited(db, actor, "change_order.approve", id, async (tx) => {
     requirePermission(actor, "approve");
     const current = await mustGet(tx, actor.orgId, id);
     requireDraftAt(current, revision);
-    // Compare the absolute value: a large credit needs the owner as much as a large charge.
-    if (actor.role === "project_manager" && Math.abs(current.totalCents) > PM_APPROVAL_LIMIT_CENTS) {
-      throw new RefusedError(
-        `${formatCents(current.totalCents)} is over the project manager limit of ${formatCents(PM_APPROVAL_LIMIT_CENTS)}. An owner must approve it.`,
-      );
-    }
+    const overLimit = overApprovalLimit(actor, current.totalCents);
+    if (overLimit) throw new RefusedError(overLimit);
     await tx.update(changeOrders)
       .set({ status: "approved", approvedBy: actor.userId, approvedAt: new Date() })
       .where(eq(changeOrders.id, id));
@@ -172,7 +175,7 @@ async function mustGet(tx: DbLike, orgId: string, id: string): Promise<ChangeOrd
 
 function requireDraftAt(order: ChangeOrder, revision: number): void {
   if (order.status !== "draft") {
-    const hint = order.status === "approved" ? " A person can reopen it in the review command." : "";
+    const hint = order.status === "approved" ? " A person can reopen it." : "";
     throw new RefusedError(`${order.id} is ${order.status}, so it is locked.${hint}`);
   }
   requireRevision(order, revision);

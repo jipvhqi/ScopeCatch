@@ -1,7 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { DbLike } from "./db/client.ts";
 import {
-  contractClauses, costItems, estimateLines, estimates, projects, scheduleTasks, siteNotes, sitePhotos,
+  contractClauses, costItems, estimateLines, estimates, projects, scheduleTasks, siteNotes, sitePhotos, users,
 } from "./db/schema.ts";
 import { priceDocument } from "./pricing.ts";
 
@@ -17,6 +17,10 @@ export async function getProject(db: DbLike, orgId: string, projectId: string) {
 
 export function listProjects(db: DbLike, orgId: string) {
   return db.select().from(projects).where(eq(projects.orgId, orgId)).orderBy(asc(projects.name));
+}
+
+export function listPeople(db: DbLike, orgId: string) {
+  return db.select().from(users).where(eq(users.orgId, orgId));
 }
 
 export function listCatalog(db: DbLike, orgId: string) {

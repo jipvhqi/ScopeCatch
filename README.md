@@ -2,7 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 4 of 7 done. The agent reads notes, photos, long contracts and past jobs. The web app comes next.
+> **Status:** step 5 of 7, in progress. The agent works, and you can review its drafts in a web app. Photo upload and a
+> view of each agent run come next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -27,8 +28,11 @@ npm run db:reset   # erases and reloads the local demo database in .data/
 ```sh
 npm run db:reset
 npm run agent -- proj_cedar     # calls Claude, then saves a draft
-npm run review -- co_cedar_1    # you approve or reject it
+npm run web                     # review it at http://127.0.0.1:4317
 ```
+
+The review screen puts each charge beside the records the agent quoted, with the quoted words highlighted. You can
+approve, reject or reopen there, or with `npm run review -- co_cedar_1` in the terminal.
 
 This runs through the Claude Code command line with your own login, so it needs no API key but counts against your
 plan's limits. Set `SCOPECATCH_MODEL` to try another model.
@@ -133,6 +137,14 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 - **Approval covers one exact revision.** If a draft changes after someone reads it, their approval is refused.
   Approved change orders are locked. To correct one before it is sent, a person reopens it with a reason, and it
   needs approval again.
+- **Nobody can approve a version they haven't read.** If the agent revises a draft while someone has it open, the approval
+  is refused and the Approve button is replaced until they open the new version.
+- **The review screen shows whole records, not just quotes.** A highlighted quote can be real and still misleading, and
+  the sentence after it is often what shows that. Photo descriptions are labeled as the AI's own.
+- **The web API acts as a person, so it is closed to other sites.** It listens on this computer only, refuses requests
+  from other origins or host names, and can't be framed. The server fixes who the user is; a request can't choose.
+- **React and a small Hono server, not a full-stack framework.** The server runs the same core library as the other
+  commands, without a bundler in between. The screen only displays rules; the core library enforces them.
 - **Every line needs evidence.** Citations must quote a record from the same project word for word. This proves the
   quote is real, not that it justifies the line, so a person still reviews it.
 - **Changes and audit entries commit together.** Refused attempts are logged too, and a trigger blocks edits to the log.
@@ -143,9 +155,11 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 
 - **Accepted change orders don't move the schedule yet.** Their schedule impact is recorded, but dates move only when a
   site note reports lost time and someone applies that delay.
+- **The agent's questions aren't in the web app yet.** They appear only when the agent runs. Delays are still decided in
+  the terminal. Sending is done through MCP.
 - **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
 - **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
-  agent with terminal access, could run the review command or open the database. Hosting the server separately
+  agent with terminal access, could run the review command, call the web app or open the database. Hosting the server separately
   from the agent closes that gap.
 
 ## Roadmap
@@ -154,6 +168,6 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
 4. [x] Photos, contract retrieval, schedule specialist, memory of past jobs
-5. [ ] Web app: upload, review and approve, trace viewer
+5. [ ] Web app: review and approve (done), upload, trace viewer
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo
