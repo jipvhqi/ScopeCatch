@@ -2,8 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 5 of 7, in progress. The agent works, and you can review its drafts in a web app. Photo upload and a
-> view of each agent run come next.
+> **Status:** step 5 of 7, in progress. The agent works, and a web app shows its drafts, questions and every step it
+> took. Photo upload comes next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -46,6 +46,9 @@ npm run review -- delay_cedar_1     # shows which dates would move, then asks
 
 The billing specialist also sees how similar past jobs went, so it can ask about things that were missed before. The
 first run downloads a small search model (about 33 MB) into `.data/models`. After that, the search runs offline.
+
+Each run is saved, including failed ones. Its page shows what the agent decided and asked, how long each step took, what
+it cost at API list prices, and the exact text each model call was given.
 
 ### Add site photos
 
@@ -141,6 +144,10 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
   is refused and the Approve button is replaced until they open the new version.
 - **The review screen shows whole records, not just quotes.** A highlighted quote can be real and still misleading, and
   the sentence after it is often what shows that. Photo descriptions are labeled as the AI's own.
+- **Every run leaves a record.** It is saved before work starts, so a crash still shows up as "Not finished". The program
+  writes it, not the model, which has no tool to read or change its own history.
+- **Run records hold prompts and answers, but not tool results.** Some tool results include internal costs, which field
+  crews may not see. Whatever the model was given is already in its prompt.
 - **The web API acts as a person, so it is closed to other sites.** It listens on this computer only, refuses requests
   from other origins or host names, and can't be framed. The server fixes who the user is; a request can't choose.
 - **React and a small Hono server, not a full-stack framework.** The server runs the same core library as the other
@@ -155,8 +162,12 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 
 - **Accepted change orders don't move the schedule yet.** Their schedule impact is recorded, but dates move only when a
   site note reports lost time and someone applies that delay.
-- **The agent's questions aren't in the web app yet.** They appear only when the agent runs. Delays are still decided in
-  the terminal. Sending is done through MCP.
+- **Questions can be read in the web app, but not answered there.** Add a site note and run the agent again. Delays are
+  still decided in the terminal, and sending is done through MCP.
+- **Run records are kept forever.** They contain copies of site notes and contract text, so a real product would need a
+  retention period, and a way to delete them with the project.
+- **Costs are recorded, not limited.** Nothing stops a run for spending too much yet. Failed calls report no cost, and the
+  run page says so.
 - **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
 - **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
   agent with terminal access, could run the review command, call the web app or open the database. Hosting the server separately
@@ -168,6 +179,6 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
 4. [x] Photos, contract retrieval, schedule specialist, memory of past jobs
-5. [ ] Web app: review and approve (done), upload, trace viewer
+5. [ ] Web app: review and approve (done), agent run view (done), photo upload
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

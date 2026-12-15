@@ -1,5 +1,5 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
-import type { Embedder, WithDb } from "@scopecatch/core";
+import { finishRun, loadActor, startRun, type Embedder, type RunStep, type WithDb } from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
 import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
 import { selectSections } from "./contract.ts";
@@ -48,31 +48,82 @@ interface RunOptions {
   memory?: boolean;
   /** Turns text into vectors for searching past jobs. Defaults to a model on this computer. */
   embed?: Embedder;
+  /** Receives every model and tool call as it finishes. */
+  onStep?: OnStep;
 }
+
+type OnStep = (step: Omit<RunStep, "specialist" | "startedMs"> & { startedAt: number }) => void;
+/** The only thing the agent needs from its MCP client. */
+type Tools = Pick<Client, "callTool">;
 
 /**
  * Runs both specialists at once. They answer different questions about the same
  * notes: a rain delay moves the finish date but isn't billable, and new work can
  * be billable without causing a delay. If the schedule specialist fails, the
  * billing result is still returned, along with the error.
+ *
+ * Every run is saved, including failed ones. This program writes that record
+ * directly: the model has no tool for it, so it can't edit its own history.
  */
-export async function reviewProject(options: RunOptions): Promise<{
+export async function reviewProject(options: Omit<RunOptions, "onStep">): Promise<{
+  runId: string;
   billing: BillingResult;
   schedule: ScheduleResult | { error: string };
 }> {
-  const [billing, schedule] = await Promise.allSettled([reviewBilling(options), reviewSchedule(options)]);
+  const { withDb, userId, projectId } = options;
+  const runId = await withDb(async (db) => startRun(db, await loadActor(db, userId, "agent"), projectId));
+  const began = Date.now();
+  const steps: RunStep[] = [];
+  const recordFor = (specialist: RunStep["specialist"]): OnStep => ({ startedAt, ...step }) =>
+    steps.push({ ...step, specialist, startedMs: startedAt - began });
+
+  const [billing, schedule] = await Promise.allSettled([
+    reviewBilling({ ...options, onStep: recordFor("billing") }),
+    reviewSchedule({ ...options, onStep: recordFor("schedule") }),
+  ]);
+  const errors = [billing, schedule].flatMap((r, i) =>
+    (r.status === "rejected" ? [`${["Billing", "Schedule"][i]}: ${(r.reason as Error).message}`] : []));
+  try {
+    await withDb((db) => finishRun(db, runId, {
+      status: errors.length > 0 ? "failed" : "succeeded",
+      error: errors.join("\n") || null,
+      changeOrderId: billing.status === "fulfilled" ? billing.value.changeOrder?.id ?? null : null,
+      outcome: {
+        ...(billing.status === "fulfilled" && { billing: billingOutcome(billing.value) }),
+        ...(schedule.status === "fulfilled" && { schedule: scheduleOutcome(schedule.value) }),
+      },
+      steps,
+    }));
+  } catch (error) {
+    // The drafts are already saved, so losing the record mustn't hide them.
+    console.error(`This run could not be recorded: ${(error as Error).message}`);
+  }
   if (billing.status === "rejected") throw billing.reason;
   return {
+    runId,
     billing: billing.value,
     schedule: schedule.status === "fulfilled" ? schedule.value : { error: String(schedule.reason) },
   };
 }
 
+const billingOutcome = ({ review, refusals }: BillingResult) => ({
+  photos: review.photo_observations.map((p) => ({ id: p.photo_id, shows: p.shows })),
+  findings: review.findings.map(({ record_id, ...finding }) => ({ recordId: record_id, ...finding })),
+  questions: review.questions,
+  refusals,
+});
+
+const scheduleOutcome = ({ proposed, questions, refusals }: ScheduleResult) => ({
+  delays: proposed.map(({ taskId: _, ...delay }) => delay),
+  questions,
+  refusals,
+});
+
 /** Finds lost work days and saves each as a proposal. Code works out what moves. */
 export async function reviewSchedule(options: RunOptions): Promise<ScheduleResult> {
-  const { provider, projectId, model = DEFAULT_MODEL } = options;
+  const { projectId, model = DEFAULT_MODEL } = options;
   return withClient(options, async (client) => {
-    const { metered, usage } = meter(provider);
+    const { metered, usage } = meter(options);
     const schedule = await read(client, "get_schedule", { project_id: projectId });
     const notes = await read(client, "list_site_notes", { project_id: projectId });
     const found = await findDelays(metered, model, [
@@ -108,9 +159,9 @@ export async function reviewBilling(options: RunOptions & {
   /** "contents" treats the contract as too long to send whole. Used to test that path. */
   contract?: "auto" | "contents";
 }): Promise<BillingResult> {
-  const { projectId, provider, model = DEFAULT_MODEL, contract = "auto", memory = true } = options;
+  const { projectId, model = DEFAULT_MODEL, contract = "auto", memory = true } = options;
   return withClient(options, async (client) => {
-    const { metered, usage } = meter(provider);
+    const { metered, usage } = meter(options);
     const { records, images } = await gatherRecords(client, projectId, metered, contract, memory);
     const refusals: string[] = [];
     let prompt = records;
@@ -135,22 +186,65 @@ export async function reviewBilling(options: RunOptions & {
  * Connects through MCP like any other client, so the agent gets the same
  * permissions, checks and audit log, and no private route to the data.
  */
-async function withClient<T>({ withDb, userId, embed }: RunOptions, work: (client: Client) => Promise<T>): Promise<T> {
+async function withClient<T>({ withDb, userId, embed, onStep }: RunOptions, work: (client: Tools) => Promise<T>): Promise<T> {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   const server = createServer(withDb, userId, embed);
   await server.connect(serverSide);
   const client = new Client({ name: "scopecatch-agent", version: "0.1.0" });
   await client.connect(clientSide);
   try {
-    return await work(client);
+    return await work(onStep ? tracedTools(client, onStep) : client);
   } finally {
     await client.close();
     await server.close();
   }
 }
 
+function tracedTools(client: Client, onStep: OnStep): Tools {
+  return {
+    callTool: async (params, ...rest) => {
+      const startedAt = Date.now();
+      const step = (error: string | null) => onStep({
+        kind: "tool", name: params.name, input: params.arguments ?? {}, startedAt, durationMs: Date.now() - startedAt, error,
+      });
+      try {
+        const result = await client.callTool(params, ...rest);
+        const first = result.content[0];
+        step(result.isError ? (first?.type === "text" ? first.text : "failed") : null);
+        return result;
+      } catch (error) {
+        step((error as Error).message);
+        throw error;
+      }
+    },
+  };
+}
+
+function tracedModel(provider: Provider, onStep: OnStep): Provider {
+  return async (request) => {
+    const startedAt = Date.now();
+    const { model, effort, system, prompt, images } = request;
+    const base = { kind: "model" as const, name: model, startedAt, input: { effort, system, prompt, photos: images.map((i) => i.id) } };
+    try {
+      const reply = await provider(request);
+      onStep({
+        ...base,
+        input: { ...base.input, ...(reply.retriedAfter && { retriedAfter: reply.retriedAfter }) },
+        durationMs: Date.now() - startedAt, error: null, output: reply.output,
+        inputTokens: reply.usage.inputTokens, outputTokens: reply.usage.outputTokens,
+        listCostMicros: Math.round(reply.usage.listCostUsd * 1_000_000),
+      });
+      return reply;
+    } catch (error) {
+      onStep({ ...base, durationMs: Date.now() - startedAt, error: (error as Error).message });
+      throw error;
+    }
+  };
+}
+
 /** Adds up the usage of every call made through the returned provider. */
-function meter(provider: Provider): { metered: Provider; usage: Usage } {
+function meter({ provider: bare, onStep }: RunOptions): { metered: Provider; usage: Usage } {
+  const provider = onStep ? tracedModel(bare, onStep) : bare;
   const usage: Usage = { inputTokens: 0, outputTokens: 0, listCostUsd: 0, latencyMs: 0 };
   return {
     usage,
@@ -164,19 +258,19 @@ function meter(provider: Provider): { metered: Provider; usage: Usage } {
 
 const section = (tag: string, value: unknown) => `<${tag}>\n${JSON.stringify(value, null, 1)}\n</${tag}>`;
 
-async function callTool(client: Client, name: string, args: Record<string, unknown>) {
+async function callTool(client: Tools, name: string, args: Record<string, unknown>) {
   const result = await client.callTool({ name, arguments: args });
   const first = result.content[0];
   return { ok: !result.isError, text: first?.type === "text" ? first.text : "" };
 }
 
-async function read(client: Client, name: string, args: Record<string, unknown>) {
+async function read(client: Tools, name: string, args: Record<string, unknown>) {
   const { ok, text } = await callTool(client, name, args);
   if (!ok) throw new Error(`${name}: ${text}`);
   return JSON.parse(text);
 }
 
-async function gatherPhotos(client: Client, photos: { id: string }[]): Promise<ModelImage[]> {
+async function gatherPhotos(client: Tools, photos: { id: string }[]): Promise<ModelImage[]> {
   if (photos.length > MAX_PHOTOS) {
     throw new Error(`This project has ${photos.length} photos, and a review can read at most ${MAX_PHOTOS}.`);
   }
@@ -192,7 +286,7 @@ async function gatherPhotos(client: Client, photos: { id: string }[]): Promise<M
 }
 
 /** Searches once per note, so one note's situation doesn't blur another's. */
-async function gatherPastJobs(client: Client, notes: { body: string }[]): Promise<string[]> {
+async function gatherPastJobs(client: Tools, notes: { body: string }[]): Promise<string[]> {
   const found = new Map<string, unknown>();
   for (const { body } of notes) {
     // Job names stay behind: they identify other clients, and the model writes to this one.
@@ -206,7 +300,7 @@ async function gatherPastJobs(client: Client, notes: { body: string }[]): Promis
 }
 
 async function gatherRecords(
-  client: Client, projectId: string, provider: Provider, contract: "auto" | "contents", memory: boolean,
+  client: Tools, projectId: string, provider: Provider, contract: "auto" | "contents", memory: boolean,
 ) {
   const scope = await read(client, "get_signed_scope", { project_id: projectId, contract });
   const notes = await read(client, "list_site_notes", { project_id: projectId });

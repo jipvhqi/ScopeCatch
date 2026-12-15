@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
-  approveChangeOrder, listAudit, listChangeOrders, loadActor, openDb, rejectChangeOrder, resetAndSeed, searchPastJobs,
+  approveChangeOrder, getRun, getRunFor, listAudit, listChangeOrders, loadActor, openDb, rejectChangeOrder, resetAndSeed, searchPastJobs,
   sendChangeOrder, type Embedder, type WithDb,
 } from "@scopecatch/core";
 import { HISTORY } from "../../core/src/seed/history.ts";
@@ -122,6 +122,41 @@ describe("memory", () => {
     await approveChangeOrder(handle.db, person, "co_maple_1", 1);
     await sendChangeOrder(handle.db, person, "co_maple_1");
     expect((await search("Subfloor repair. Rot was found."))[0]).toMatchObject({ id: "past_co_maple_1", outcome: "billed" });
+  });
+});
+
+describe("run records", () => {
+  const review = (provider: Provider) =>
+    reviewProject({ withDb, userId: "user_pm", projectId: "proj_maple", memory: false, provider });
+  const noDelays = { delays: [], questions: ["Did demo finish on time?"] };
+  const isSchedule = (r: ModelRequest) => r.prompt.includes("<recorded_delays>");
+
+  it("saves the conclusions and every call, and links them to the change order", async () => {
+    const { runId } = await review(async (r) =>
+      ({ output: isSchedule(r) ? noDelays : { ...reviewWith(REAL), questions: ["Which tile?"] }, usage }));
+    expect((await getRunFor(handle.db, "org_alder", "co_maple_1"))?.id).toBe(runId);
+    const saved = (await getRun(handle.db, "org_alder", runId))!;
+    expect(saved).toMatchObject({ status: "succeeded", error: null, outcome: {
+      billing: { questions: ["Which tile?"] }, schedule: { questions: ["Did demo finish on time?"] },
+    } });
+    const model = saved.steps.filter((s) => s.kind === "model");
+    expect(model.map((s) => s.specialist).sort()).toEqual(["billing", "schedule"]);
+    expect(model[0]).toMatchObject({ inputTokens: 10, outputTokens: 5, listCostMicros: 10_000 });
+    expect(saved.steps.map((s) => s.name)).toContain("draft_change_order");
+    expect(await getRun(handle.db, "org_other", runId)).toBeNull();
+  });
+
+  it("never stores internal costs", async () => {
+    const { runId } = await review(async (r) => ({ output: isSchedule(r) ? noDelays : reviewWith(REAL), usage }));
+    expect(JSON.stringify(await getRun(handle.db, "org_alder", runId))).not.toMatch(/internal|unit_cost|markup/i);
+  });
+
+  it("keeps the record of a failed run, with the refusals that led to it", async () => {
+    await expect(review(async (r) => ({ output: isSchedule(r) ? noDelays : reviewWith("never said"), usage })))
+      .rejects.toThrow(/refused every draft/);
+    const saved = (await getRun(handle.db, "org_alder", "run_maple_1"))!;
+    expect(saved).toMatchObject({ status: "failed", changeOrderId: null, error: expect.stringContaining("Billing: ") });
+    expect(saved.steps.filter((s) => s.error?.includes("Quote it exactly"))).toHaveLength(3);
   });
 });
 

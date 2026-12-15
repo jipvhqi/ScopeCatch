@@ -33,6 +33,8 @@ export interface ModelRequest {
 export interface ModelReply {
   output: unknown;
   usage: { inputTokens: number; outputTokens: number; listCostUsd: number; latencyMs: number };
+  /** Why a first attempt failed, if this answer came from a retry. */
+  retriedAfter?: string;
 }
 
 export type Provider = (request: ModelRequest) => Promise<ModelReply>;
@@ -53,7 +55,7 @@ const CLI_TIMEOUT_MS = 90_000;
 const cliResult = z.object({
   is_error: z.boolean(),
   result: z.string().optional(),
-  structured_output: z.unknown(),
+  structured_output: z.unknown().optional(), // missing when the call failed
   duration_ms: z.number(),
   total_cost_usd: z.number(),
   usage: z.object({
@@ -126,7 +128,7 @@ export const withRetry = (provider: Provider): Provider => async (request) => {
     return await provider(request);
   } catch (error) {
     console.error(`Model call failed, trying once more: ${(error as Error).message}`);
-    return provider(request);
+    return { ...(await provider(request)), retriedAfter: (error as Error).message };
   }
 };
 

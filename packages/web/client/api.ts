@@ -1,4 +1,4 @@
-import type { QueueResponse, Review } from "../server/app.ts";
+import type { QueueResponse, Review, RunView } from "../server/app.ts";
 
 async function request<T>(path: string, body?: object): Promise<T> {
   let response: Response;
@@ -19,5 +19,6 @@ const path = (id: string) => `change-orders/${encodeURIComponent(id)}`;
 
 export const getQueue = () => request<QueueResponse>("change-orders");
 export const getReview = (id: string) => request<Review>(path(id));
+export const getRunView = (id: string) => request<RunView>(`runs/${encodeURIComponent(id)}`);
 export const decide = (id: string, decision: Decision, revision: number, reason: string) =>
   request<Review>(`${path(id)}/${decision}`, { revision, reason });

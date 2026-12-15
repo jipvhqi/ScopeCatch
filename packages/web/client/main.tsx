@@ -2,8 +2,10 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { QueueItem, QueueResponse, Review } from "../server/app.ts";
+import type { QueueItem, QueueResponse, Review, RunItem } from "../server/app.ts";
 import { decide, getQueue, getReview, type Decision } from "./api.ts";
+import { moment } from "./format.ts";
+import { RUN_STATUS, RunPage } from "./RunPage.tsx";
 import { ReviewSheet } from "./ReviewSheet.tsx";
 
 const ROLES = { owner: "Owner", project_manager: "Project manager", field: "Field crew" };
@@ -11,11 +13,12 @@ export const STATUS: Record<QueueItem["status"], string> = {
   draft: "Needs review", approved: "Approved", sent: "Sent", accepted: "Accepted", declined: "Declined", void: "Rejected",
 };
 
-const selectedId = () => decodeURIComponent(location.hash.slice(2)) || null;
+/** "#/co_maple_1" opens a change order and "#/runs/run_maple_1" opens an agent run. */
+const route = () => decodeURIComponent(location.hash.slice(2)) || null;
 
 function App() {
   const [queue, setQueue] = useState<QueueResponse | null>(null);
-  const [id, setId] = useState(selectedId);
+  const [id, setId] = useState(route);
   const [review, setReview] = useState<Review | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -27,20 +30,25 @@ function App() {
   const loadQueue = useCallback(() => getQueue().then(setQueue, fail), []);
   useEffect(() => { void loadQueue(); }, [loadQueue]);
   useEffect(() => {
-    const onHash = () => setId(selectedId());
+    const onHash = () => {
+      setId(route());
+      main.current?.scrollIntoView(); // on a phone the list sits above the page that was picked
+    };
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
 
   const waiting = queue?.orders.filter((o) => o.status === "draft") ?? [];
   const decided = queue?.orders.filter((o) => o.status !== "draft") ?? [];
-  const openId = id ?? waiting[0]?.id ?? decided[0]?.id ?? null;
+  const runId = id?.startsWith("runs/") ? id.slice("runs/".length) : null;
+  const openId = runId ? null : id ?? waiting[0]?.id ?? decided[0]?.id ?? null;
 
   useEffect(() => {
-    if (!openId) return;
     let current = true; // ignore a slow reply after someone has moved on to another one
     setReview(null);
     setError(null);
+    main.current?.scrollTo(0, 0);
+    if (!openId) return;
     setUnread(false);
     getReview(openId).then((r) => current && setReview(r), (e) => current && fail(e));
     return () => { current = false; };
@@ -82,15 +90,17 @@ function App() {
           {queue && <p>{queue.me.name}, {ROLES[queue.me.role].toLowerCase()}</p>}
         </header>
         {queue && (
-          <nav aria-label="Change orders">
+          <nav aria-label="Change orders and agent runs">
             <QueueSection title="Needs review" orders={waiting} openId={openId} empty="Nothing is waiting for you." />
             {decided.length > 0 && <QueueSection title="Decided" orders={decided} openId={openId} />}
+            {queue.runs.length > 0 && <RunSection runs={queue.runs} openId={runId} />}
           </nav>
         )}
       </aside>
       <main ref={main}>
         {error && <p className="alert" role="alert">{error}</p>}
-        {review ? <ReviewSheet key={`${review.id}:${review.revision}:${review.status}`} review={review} busy={busy} unread={unread}
+        {runId ? <RunPage id={runId} />
+          : review ? <ReviewSheet key={`${review.id}:${review.revision}:${review.status}`} review={review} busy={busy} unread={unread}
             onDecide={onDecide} onReadLatest={onReadLatest} />
           : queue && !openId ? <Empty />
           : !error && <p className="quiet">Loading…</p>}
@@ -118,6 +128,25 @@ function QueueSection({ title, orders, openId, empty }: { title: string; orders:
     </section>
   );
 }
+
+const RunSection = ({ runs, openId }: { runs: RunItem[]; openId: string | null }) => (
+  <section>
+    <h2>Agent runs</h2>
+    <ul>
+      {runs.map((r) => (
+        <li key={r.id}>
+          <a href={`#/runs/${r.id}`} aria-current={r.id === openId ? "page" : undefined}>
+            <span className="queue-project">{r.project}</span>
+            <span className="queue-foot">
+              <b>{moment.format(new Date(r.startedAt))}</b>
+              {r.status !== "succeeded" && <span className={`status ${r.status}`}>{RUN_STATUS[r.status]}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 const Empty = () => (
   <div className="empty">

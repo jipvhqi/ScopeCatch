@@ -1,9 +1,8 @@
 import { useState } from "react";
 import type { Evidence, Piece, Review } from "../server/app.ts";
 import type { Decision } from "./api.ts";
+import { day, moment } from "./format.ts";
 
-const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const moment = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" });
 const VERBS: Record<string, string> = {
   draft: "Drafted", revise: "Revised", approve: "Approved", reject: "Rejected", reopen: "Reopened", send: "Sent",
 };
@@ -18,15 +17,26 @@ interface Props {
 
 export function ReviewSheet(props: Props) {
   const { review } = props;
-  const { groups, internal, scheduleImpactDays: days } = review;
+  const { groups, internal, run, scheduleImpactDays: days } = review;
   return (
     <article>
       <header className="sheet-head">
         <p>{review.project} for {review.client}</p>
         <h2>{review.title}</h2>
-        <p className="meta">Change order {review.number}, revision {review.revision}</p>
+        <p className="meta">
+          Change order {review.number}, revision {review.revision}
+          {run && <>, drafted by <a href={`#/runs/${run.id}`}>this agent run</a></>}
+        </p>
         <p className="reason">{review.reason}</p>
       </header>
+
+      {run && run.questions.length > 0 && (
+        <section className="questions">
+          <h3>Questions from the agent</h3>
+          {run.revisedSince && <p className="quiet">Asked about revision 1. Later changes may have answered them.</p>}
+          <ul className="plain-list">{run.questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
+        </section>
+      )}
 
       <div className="columns" aria-hidden="true"><span>Charge</span><span>What the agent based it on</span></div>
       {groups.map(({ charges, evidence }) => (
@@ -154,11 +164,15 @@ function Decide({ review, busy, unread, onDecide, onReadLatest }: Props) {
     );
   }
   const blocked = approve ?? reopen;
+  const asked = review.run?.questions.length ?? 0;
   const missingDays = approve === null && review.scheduleImpactDays === null;
   return (
     <div className="decide">
       <p className={blocked ? "warn" : "quiet"}>
         {missingDays && <span className="warn">Nobody has estimated the added work days. </span>}
+        {approve === null && asked > 0 && !review.run!.revisedSince && (
+          <span className="warn">The agent asked {asked === 1 ? "a question" : `${asked} questions`} above. </span>
+        )}
         {blocked ?? (approve === null ? "Approving doesn't send it to the client." : "Approved and locked. It hasn't been sent.")}
       </p>
       <div className="buttons">

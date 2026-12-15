@@ -40,9 +40,9 @@ nav a[aria-current] { background: var(--sheet); box-shadow: inset 3px 0 var(--ac
 .queue-foot { display: flex; justify-content: space-between; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .queue-foot b { font-weight: 500; }
 .status { color: var(--quiet); }
-.status.draft { color: var(--warn); font-weight: 600; }
-.status.approved, .status.accepted { color: var(--good); }
-.status.declined, .status.void { color: var(--danger); }
+.status.draft, .status.needs_information, .status.running { color: var(--warn); font-weight: 600; }
+.status.approved, .status.accepted, .status.billable { color: var(--good); }
+.status.declined, .status.void, .status.failed { color: var(--danger); }
 
 main { overflow-y: auto; padding: 1.5rem; }
 main > * { max-width: 72rem; margin-inline: auto; }
@@ -82,13 +82,15 @@ dt { color: var(--quiet); }
 .total dt { color: inherit; }
 dd.warn { font-weight: 600; }
 
-.history h3 { font-size: 1rem; margin-bottom: .5rem; }
+h3 { font-size: 1rem; margin-bottom: .5rem; }
+a { color: var(--accent); }
 .history ol { display: grid; gap: .375rem; font-size: .875rem; }
 .history li { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; }
 .history time { color: var(--quiet); font-variant-numeric: tabular-nums; }
 .history q { display: block; color: var(--quiet); }
 
 .decide { position: sticky; bottom: -1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: var(--sheet); border-top: 2px solid var(--ink); border-radius: 0 0 6px 6px; padding-block: 1rem; }
+.decide:not(.asking) > p { flex: 1 1 18rem; }
 .decide.asking { display: grid; justify-content: stretch; gap: .5rem; }
 .decide label { font-weight: 600; }
 .buttons { display: flex; gap: .75rem; justify-content: end; flex-wrap: wrap; }
@@ -100,7 +102,41 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-variant-numeric: tabular-nums; }
 button.danger { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
 
+.lines { white-space: pre-line; }
+.plain-list { display: grid; gap: .5rem; max-width: 70ch; list-style: disc; padding-left: 1.125rem; }
+.figures { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; border-block: 1px solid var(--line); }
+.figures > div { display: block; }
+.figures dt { font-size: .875rem; }
+.figures dd { font-weight: 600; }
+.findings { display: grid; gap: .875rem; }
+.findings li { display: grid; grid-template-columns: 10rem minmax(0, 70ch); gap: 1rem; }
+.findings .status { font-weight: 600; }
+
+/* One emphasis color for model calls and a neutral for tools. Each row is named and timed, so color is never the only cue. */
+.timeline { border-top: 1px solid var(--line); }
+.timeline h4 { font-size: .875rem; font-weight: 650; padding: .875rem 0 .25rem; }
+.step { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 4rem; gap: 1rem; align-items: center; padding: .25rem 0; font-size: .875rem; }
+summary.step { cursor: pointer; border-radius: 4px; }
+summary.step:hover { background: var(--ground); }
+summary::-webkit-details-marker { display: none; }
+.step-name { overflow-wrap: anywhere; }
+.step.model .step-name { font-weight: 600; }
+.step-time { text-align: right; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: .75rem; }
+.bar { position: absolute; top: .1875rem; height: .375rem; min-width: 3px; border-radius: 2px; background: var(--quiet); }
+.model .bar { top: 0; height: .75rem; border-radius: 3px; background: var(--accent); }
+.bar.bad { background: var(--danger); }
+.axis { color: var(--quiet); padding-top: .75rem; }
+.axis .track { height: 1.25rem; border-bottom: 1px solid var(--line); }
+.axis i { position: absolute; font-style: normal; font-size: .75rem; padding-left: .25rem; border-left: 1px solid var(--line); }
+.step-detail { display: grid; gap: .75rem; padding: .5rem 0 1rem 1rem; border-left: 2px solid var(--line); }
+h5 { font-size: .8125rem; font-weight: 600; margin-bottom: .25rem; }
+.step-detail pre { max-height: 22rem; overflow: auto; padding: .75rem; background: var(--ground); border-radius: 4px; font: .8125rem/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 @media (max-width: 60rem) {
+  .findings li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step { grid-template-columns: minmax(0, 1fr) 4rem; gap: .25rem 1rem; }
+  .step .track { grid-row: 2; grid-column: 1 / -1; }
   html, body, #root, .app { height: auto; }
   .app { grid-template-columns: minmax(0, 1fr); }
   aside { border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }

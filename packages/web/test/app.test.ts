@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { draftChangeOrder, loadActor, openDb, resetAndSeed, reviseChangeOrder, type WithDb } from "@scopecatch/core";
-import { createApp, type QueueResponse, type Review } from "../server/app.ts";
+import {
+  draftChangeOrder, finishRun, loadActor, openDb, resetAndSeed, reviseChangeOrder, startRun, type WithDb,
+} from "@scopecatch/core";
+import { createApp, type QueueResponse, type Review, type RunView } from "../server/app.ts";
 import { mark } from "../server/views.ts";
 
 let handle: Awaited<ReturnType<typeof openDb>>;
@@ -64,6 +66,40 @@ describe("reading", () => {
     const { get } = browser("user_other");
     expect(((await (await get("change-orders")).json()) as QueueResponse).orders).toEqual([]);
     expect((await get("change-orders/co_maple_1")).status).toBe(404);
+  });
+});
+
+describe("agent runs", () => {
+  beforeEach(async () => {
+    const id = await startRun(handle.db, await agent(), "proj_maple");
+    const call = { specialist: "billing" as const, kind: "model" as const, name: "some-model", input: {}, durationMs: 4000 };
+    await finishRun(handle.db, id, {
+      status: "succeeded", error: null, changeOrderId: "co_maple_1",
+      outcome: { billing: { photos: [], findings: [], questions: ["Which tile?"], refusals: [] } },
+      steps: [
+        { ...call, startedMs: 1000, error: null, output: {}, inputTokens: 9000, outputTokens: 500, listCostMicros: 53_400 },
+        { ...call, startedMs: 0, durationMs: 900, error: "stalled" },
+      ],
+    });
+  });
+
+  it("shows the agent's questions on the change order it drafted", async () => {
+    const { review } = browser("user_pm");
+    expect((await review()).run).toEqual({ id: "run_maple_1", questions: ["Which tile?"], revisedSince: false });
+    await reviseChangeOrder(handle.db, await agent(), "co_maple_1", 1, draft(40));
+    expect((await review()).run!.revisedSince).toBe(true);
+  });
+
+  it("totals time and cost, and says when a cost is unknown", async () => {
+    const run = (await (await browser("user_pm").get("runs/run_maple_1")).json()) as RunView;
+    expect(run).toMatchObject({ totalMs: 5000, modelCalls: 2, inputTokens: 9000, cost: "$0.053", callsWithoutCost: 1 });
+    expect(run.steps.map((s) => s.startedMs)).toEqual([0, 1000]);
+  });
+
+  it("hides runs from other companies", async () => {
+    const { get } = browser("user_other");
+    expect((await get("runs/run_maple_1")).status).toBe(404);
+    expect(((await (await get("change-orders")).json()) as QueueResponse).runs).toEqual([]);
   });
 });
 

@@ -276,6 +276,73 @@ export const scheduleDelays = pgTable(
   ],
 );
 
+export const runStatus = pgEnum("run_status", ["running", "succeeded", "failed"]);
+export const runSpecialist = pgEnum("run_specialist", ["billing", "schedule"]);
+export const stepKind = pgEnum("step_kind", ["model", "tool"]);
+
+/** What an agent run concluded. Parts are missing if that specialist failed. */
+export interface RunOutcome {
+  billing?: {
+    photos: { id: string; shows: string }[];
+    findings: { recordId: string; summary: string; decision: "billable" | "not_billable" | "needs_information"; explanation: string }[];
+    questions: string[];
+    /** Why the server refused earlier drafts. */
+    refusals: string[];
+  };
+  schedule?: {
+    delays: { id: string; cause: string; addedWorkDays: number; finishIfApplied: string }[];
+    questions: string[];
+    refusals: string[];
+  };
+}
+
+/** One review of one project by the agent. */
+export const agentRuns = pgTable(
+  "agent_runs",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    userId: text("user_id").notNull().references(() => users.id),
+    /** Stays "running" if the program is stopped partway. */
+    status: runStatus().notNull().default("running"),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    changeOrderId: text("change_order_id").references(() => changeOrders.id),
+    error: text(),
+    outcome: jsonb().$type<RunOutcome>().notNull().default({}),
+  },
+  (t) => [index("agent_runs_project_idx").on(t.projectId), index("agent_runs_change_order_idx").on(t.changeOrderId)],
+);
+
+/**
+ * One model call or tool call. Tool results are not kept: some hold internal
+ * costs, and whatever the model was shown is already in its prompt.
+ */
+export const agentSteps = pgTable(
+  "agent_steps",
+  {
+    runId: text("run_id").notNull().references(() => agentRuns.id),
+    position: integer().notNull(),
+    specialist: runSpecialist().notNull(),
+    kind: stepKind().notNull(),
+    /** The tool's name, or the model's ID. */
+    name: text().notNull(),
+    /** Milliseconds after the run began. */
+    startedMs: integer("started_ms").notNull(),
+    durationMs: integer("duration_ms").notNull(),
+    error: text(),
+    /** What was sent: tool arguments, or the model's instructions, prompt and photo IDs. */
+    input: jsonb().$type<Record<string, unknown>>().notNull(),
+    /** The model's answer. Null for tools and failed calls. */
+    output: jsonb().$type<unknown>(),
+    inputTokens: integer("input_tokens"),
+    outputTokens: integer("output_tokens"),
+    /** Millionths of a dollar at API list prices. */
+    listCostMicros: integer("list_cost_micros"),
+  },
+  (t) => [primaryKey({ columns: [t.runId, t.position] })],
+);
+
 export const pastJobOutcome = pgEnum("past_job_outcome", ["billed", "not_billed", "declined"]);
 
 /** What happened before in similar situations. Added to whenever a change order is sent or rejected. */

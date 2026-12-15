@@ -1,5 +1,5 @@
 import {
-  can, findQuote, formatCents, getChangeOrder, getProject, getProjectRecords, getSignedEstimate, listAudit, listChangeOrders,
+  can, findQuote, formatCents, getChangeOrder, getProject, getProjectRecords, getRunFor, getSignedEstimate, listAudit, listChangeOrders,
   listPeople, overApprovalLimit, type Actor, type ChangeOrder, type Db,
 } from "@scopecatch/core";
 
@@ -40,6 +40,8 @@ export interface Review extends QueueItem {
   tax: string;
   internal?: { cost: string; markup: string };
   actions: Actions;
+  /** The agent run that drafted this, and what it asked. Null if it was drafted another way. */
+  run: { id: string; questions: string[]; revisedSince: boolean } | null;
   history: { at: string; who: string; byAgent: boolean; action: string; refused: boolean; reason: string | null }[];
 }
 
@@ -57,6 +59,7 @@ export async function reviewView(db: Db, actor: Actor, id: string): Promise<Revi
   if (!order) return null;
   const project = (await getProject(db, actor.orgId, order.projectId))!;
   const people = await listPeople(db, actor.orgId);
+  const run = await getRunFor(db, actor.orgId, id);
   const nameOf = (userId: string) => people.find((p) => p.id === userId)?.name ?? userId;
 
   return {
@@ -72,6 +75,11 @@ export async function reviewView(db: Db, actor: Actor, id: string): Promise<Revi
       internal: { cost: formatCents(order.costCents), markup: formatCents(order.markupCents) },
     }),
     actions: actionsFor(actor, order),
+    run: run && {
+      id: run.id,
+      questions: [...run.outcome.billing?.questions ?? [], ...run.outcome.schedule?.questions ?? []],
+      revisedSince: order.revision > 1, // the agent always drafts revision 1
+    },
     history: (await listAudit(db, actor.orgId, 50, id)).map((entry) => ({
       at: entry.at.toISOString(),
       who: nameOf(entry.userId),

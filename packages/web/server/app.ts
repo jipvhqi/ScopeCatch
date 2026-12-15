@@ -5,10 +5,12 @@ import {
   approveChangeOrder, getSitePhoto, listPeople, loadActor, RefusedError, rejectChangeOrder, reopenChangeOrder,
   type Actor, type Db, type WithDb,
 } from "@scopecatch/core";
+import { runItems, runView, type RunItem, type RunView } from "./run-views.ts";
 import { queueView, reviewView, type QueueItem, type Review } from "./views.ts";
 
 export interface Me { name: string; role: Actor["role"] }
-export type QueueResponse = { me: Me; orders: QueueItem[] };
+export type QueueResponse = { me: Me; orders: QueueItem[]; runs: RunItem[] };
+export type { RunItem, RunView, Step } from "./run-views.ts";
 export type { Evidence, Piece, QueueItem, Review } from "./views.ts";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
@@ -46,12 +48,17 @@ export function createApp(withDb: WithDb, userId: string): Hono {
 
   app.get("/api/change-orders", async (c) => c.json<QueueResponse>(await asPerson(async (db, actor) => {
     const user = (await listPeople(db, actor.orgId)).find((p) => p.id === actor.userId)!;
-    return { me: { name: user.name, role: actor.role }, orders: await queueView(db, actor) };
+    return { me: { name: user.name, role: actor.role }, orders: await queueView(db, actor), runs: await runItems(db, actor) };
   })));
 
   app.get("/api/change-orders/:id", async (c) => {
     const review = await asPerson((db, actor) => reviewView(db, actor, c.req.param("id")));
     return review ? c.json<Review>(review) : c.json({ error: "That change order was not found." }, 404);
+  });
+
+  app.get("/api/runs/:id", async (c) => {
+    const run = await asPerson((db, actor) => runView(db, actor, c.req.param("id")));
+    return run ? c.json<RunView>(run) : c.json({ error: "That agent run was not found." }, 404);
   });
 
   app.get("/api/photos/:id", async (c) => {

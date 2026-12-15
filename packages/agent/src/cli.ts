@@ -10,12 +10,15 @@ if (!projectId) {
 }
 const model = process.env.SCOPECATCH_MODEL;
 console.log(`Reviewing ${projectId}. This calls Claude and counts against your plan's limits.\n`);
-const { billing, schedule } = await reviewProject({
+const { runId, billing, schedule } = await reviewProject({
   withDb: localDb(),
   userId: process.env.SCOPECATCH_USER ?? "user_pm",
   projectId,
   provider: claudeCli,
   ...(model && { model }),
+}).catch((error: Error): never => {
+  console.error(`The review failed: ${error.message}\nIf it got as far as starting, the run is listed in the web app: npm run web`);
+  process.exit(1);
 });
 const { review, changeOrder, refusals } = billing;
 
@@ -48,3 +51,4 @@ if ("error" in schedule) {
 const usages = [billing.usage, ..."usage" in schedule ? [schedule.usage] : []];
 const sum = (key: "inputTokens" | "outputTokens") => usages.reduce((total, u) => total + u[key], 0);
 console.log(`\n${sum("inputTokens")} input and ${sum("outputTokens")} output tokens`);
+console.log(`See every step: npm run web, then http://127.0.0.1:4317/#/runs/${runId}`);
