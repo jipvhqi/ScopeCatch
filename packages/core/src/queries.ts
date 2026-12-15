@@ -1,0 +1,39 @@
+import { and, asc, eq } from "drizzle-orm";
+import type { Db } from "./db/client.ts";
+import { costItems, estimateLines, estimates, projects } from "./db/schema.ts";
+import { priceDocument } from "./pricing.ts";
+
+// Every query takes orgId, so one company can never read another's records.
+
+export async function getProject(db: Db, orgId: string, projectId: string) {
+  const [project] = await db
+    .select()
+    .from(projects)
+    .where(and(eq(projects.id, projectId), eq(projects.orgId, orgId)));
+  return project ?? null;
+}
+
+export function listProjects(db: Db, orgId: string) {
+  return db.select().from(projects).where(eq(projects.orgId, orgId)).orderBy(asc(projects.name));
+}
+
+export function listCatalog(db: Db, orgId: string) {
+  return db.select().from(costItems).where(eq(costItems.orgId, orgId)).orderBy(asc(costItems.code));
+}
+
+/** The agreed scope that site notes are compared against, with prices computed. */
+export async function getSignedEstimate(db: Db, orgId: string, projectId: string) {
+  const project = await getProject(db, orgId, projectId);
+  if (!project) return null;
+  const [estimate] = await db
+    .select()
+    .from(estimates)
+    .where(and(eq(estimates.projectId, projectId), eq(estimates.status, "signed")));
+  if (!estimate) return null;
+  const lines = await db
+    .select()
+    .from(estimateLines)
+    .where(eq(estimateLines.estimateId, estimate.id))
+    .orderBy(asc(estimateLines.position));
+  return { ...estimate, ...priceDocument(lines, project) };
+}

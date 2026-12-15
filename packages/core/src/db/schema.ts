@@ -1,0 +1,223 @@
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  check,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
+
+export const userRole = pgEnum("user_role", ["owner", "project_manager", "field"]);
+export const projectKind = pgEnum("project_kind", ["remodel", "new_construction", "interior_design"]);
+export const unit = pgEnum("unit", ["SF", "LF", "EA", "HR", "CY", "SQ"]);
+export const costCategory = pgEnum("cost_category", ["labor", "material", "subcontract"]);
+export const estimateStatus = pgEnum("estimate_status", ["draft", "signed", "superseded"]);
+export const changeOrderStatus = pgEnum("change_order_status", [
+  "draft",
+  "approved", // approved internally by the contractor
+  "sent",
+  "accepted", // accepted by the client
+  "declined",
+  "void",
+]);
+
+const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+export const orgs = pgTable("orgs", {
+  id: text().primaryKey(),
+  name: text().notNull(),
+  createdAt: createdAt(),
+});
+
+export const users = pgTable("users", {
+  id: text().primaryKey(),
+  orgId: text("org_id").notNull().references(() => orgs.id),
+  name: text().notNull(),
+  role: userRole().notNull(),
+});
+
+export const projects = pgTable(
+  "projects",
+  {
+    id: text().primaryKey(),
+    orgId: text("org_id").notNull().references(() => orgs.id),
+    name: text().notNull(),
+    kind: projectKind().notNull(),
+    clientName: text("client_name").notNull(),
+    markupBps: integer("markup_bps").notNull(),
+    taxBps: integer("tax_bps").notNull(),
+    returnMarkupOnCredits: boolean("return_markup_on_credits").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("projects_org_idx").on(t.orgId),
+    check("projects_rates_nonnegative", sql`${t.markupBps} >= 0 and ${t.taxBps} >= 0`),
+  ],
+);
+
+export const costItems = pgTable(
+  "cost_items",
+  {
+    id: text().primaryKey(),
+    orgId: text("org_id").notNull().references(() => orgs.id),
+    code: text().notNull(),
+    name: text().notNull(),
+    category: costCategory().notNull(),
+    unit: unit().notNull(),
+    unitCostCents: integer("unit_cost_cents").notNull(),
+    taxable: boolean().notNull(),
+  },
+  (t) => [
+    uniqueIndex("cost_items_org_code_uq").on(t.orgId, t.code),
+    check("cost_items_cost_nonnegative", sql`${t.unitCostCents} >= 0`),
+  ],
+);
+
+export const estimates = pgTable(
+  "estimates",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    version: integer().notNull(),
+    status: estimateStatus().notNull(),
+    signedOn: date("signed_on"),
+  },
+  (t) => [
+    uniqueIndex("estimates_project_version_uq").on(t.projectId, t.version),
+    // "The signed scope" must be unambiguous: at most one per project.
+    uniqueIndex("estimates_one_signed_uq").on(t.projectId).where(sql`${t.status} = 'signed'`),
+    check("estimates_signed_has_date", sql`${t.status} <> 'signed' or ${t.signedOn} is not null`),
+  ],
+);
+
+/**
+ * Lines copy cost, markup and tax status from the catalog and project rather
+ * than joining to them, so a later catalog change can't rewrite a signed price.
+ */
+const pricedLineColumns = () => ({
+  id: text().primaryKey(),
+  position: integer().notNull(),
+  costItemId: text("cost_item_id").references(() => costItems.id),
+  description: text().notNull(),
+  area: text(),
+  unit: unit().notNull(),
+  quantityMilli: integer("quantity_milli").notNull(),
+  unitCostCents: integer("unit_cost_cents").notNull(),
+  markupBps: integer("markup_bps").notNull(),
+  taxable: boolean().notNull(),
+});
+
+export const estimateLines = pgTable(
+  "estimate_lines",
+  {
+    ...pricedLineColumns(),
+    estimateId: text("estimate_id").notNull().references(() => estimates.id),
+  },
+  (t) => [
+    uniqueIndex("estimate_lines_position_uq").on(t.estimateId, t.position),
+    check("estimate_lines_quantity_positive", sql`${t.quantityMilli} > 0`),
+  ],
+);
+
+export const contractClauses = pgTable(
+  "contract_clauses",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    section: text().notNull(),
+    title: text().notNull(),
+    body: text().notNull(),
+  },
+  (t) => [uniqueIndex("contract_clauses_section_uq").on(t.projectId, t.section)],
+);
+
+export const scheduleTasks = pgTable(
+  "schedule_tasks",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    name: text().notNull(),
+    startsOn: date("starts_on").notNull(),
+    workDays: integer("work_days").notNull(),
+  },
+  (t) => [
+    index("schedule_tasks_project_idx").on(t.projectId),
+    check("schedule_tasks_days_positive", sql`${t.workDays} > 0`),
+  ],
+);
+
+export const taskDependencies = pgTable(
+  "task_dependencies",
+  {
+    taskId: text("task_id").notNull().references(() => scheduleTasks.id),
+    dependsOnId: text("depends_on_id").notNull().references(() => scheduleTasks.id),
+  },
+  (t) => [
+    primaryKey({ columns: [t.taskId, t.dependsOnId] }),
+    check("task_dependencies_not_self", sql`${t.taskId} <> ${t.dependsOnId}`),
+  ],
+);
+
+export const siteNotes = pgTable(
+  "site_notes",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    authorId: text("author_id").notNull().references(() => users.id),
+    notedOn: date("noted_on").notNull(),
+    body: text().notNull(),
+  },
+  (t) => [index("site_notes_project_idx").on(t.projectId)],
+);
+
+/** Why a change order line exists: the record it came from and the exact words. */
+export interface Citation {
+  source: "site_note" | "estimate_line" | "contract_clause";
+  id: string;
+  quote: string;
+}
+
+export const changeOrders = pgTable(
+  "change_orders",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    number: integer().notNull(),
+    title: text().notNull(),
+    reason: text().notNull(),
+    status: changeOrderStatus().notNull().default("draft"),
+    scheduleImpactDays: integer("schedule_impact_days").notNull().default(0),
+    createdAt: createdAt(),
+    approvedBy: text("approved_by").references(() => users.id),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("change_orders_project_number_uq").on(t.projectId, t.number),
+    // Last line of defense: no code path can send an unapproved change order.
+    check(
+      "change_orders_approval_required",
+      sql`${t.status} in ('draft', 'void') or (${t.approvedBy} is not null and ${t.approvedAt} is not null)`,
+    ),
+  ],
+);
+
+export const changeOrderLines = pgTable(
+  "change_order_lines",
+  {
+    ...pricedLineColumns(),
+    changeOrderId: text("change_order_id").notNull().references(() => changeOrders.id),
+    citations: jsonb().$type<Citation[]>().notNull(),
+  },
+  (t) => [
+    uniqueIndex("change_order_lines_position_uq").on(t.changeOrderId, t.position),
+    // Negative quantities are credits for removed work.
+    check("change_order_lines_quantity_nonzero", sql`${t.quantityMilli} <> 0`),
+  ],
+);

@@ -1,0 +1,14 @@
+{
+  "name": "scopecatch",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @scopecatch/core",
+    "db:reset": "npm run db:reset -w @scopecatch/core",
+    "demo": "npm run demo -w @scopecatch/core"
+  }
+}
