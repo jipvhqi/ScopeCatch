@@ -10,13 +10,14 @@ if (!projectId) {
 }
 const model = process.env.SCOPECATCH_MODEL;
 console.log(`Reviewing ${projectId}. This calls Claude and counts against your plan's limits.\n`);
-const { review, changeOrder, refusals, usage } = await reviewProject({
+const { billing, schedule } = await reviewProject({
   withDb: localDb(),
   userId: process.env.SCOPECATCH_USER ?? "user_pm",
   projectId,
   provider: claudeCli,
   ...(model && { model }),
 });
+const { review, changeOrder, refusals } = billing;
 
 for (const p of review.photo_observations) console.log(`[${p.photo_id}] ${p.shows}`);
 for (const f of review.findings) console.log(`[${f.decision}] ${f.summary}\n    ${f.explanation}`);
@@ -30,4 +31,20 @@ if (changeOrder) {
 } else {
   console.log("\nNothing to bill, so no change order was drafted.");
 }
-console.log(`\n${usage.inputTokens} input and ${usage.outputTokens} output tokens, ${(usage.latencyMs / 1000).toFixed(1)}s`);
+
+console.log("\nSchedule");
+if ("error" in schedule) {
+  console.log(`    Could not be reviewed: ${schedule.error}`);
+} else {
+  for (const d of schedule.proposed) {
+    console.log(`    ${d.cause}: +${d.addedWorkDays} work days. Finish would be ${d.finishIfApplied}.`);
+    console.log(`    Decide with: npm run review -- ${d.id}`);
+  }
+  for (const question of schedule.questions) console.log(`    [question] ${question}`);
+  for (const reason of schedule.refusals) console.log(`    [refused] ${reason}`);
+  if (schedule.proposed.length + schedule.questions.length + schedule.refusals.length === 0) console.log("    No new delays.");
+}
+
+const usages = [billing.usage, ..."usage" in schedule ? [schedule.usage] : []];
+const sum = (key: "inputTokens" | "outputTokens") => usages.reduce((total, u) => total + u[key], 0);
+console.log(`\n${sum("inputTokens")} input and ${sum("outputTokens")} output tokens`);

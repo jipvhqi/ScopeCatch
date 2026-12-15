@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [
+      {
+        "note_id": "note_1",
+        "task_id": "task_maple_tile",
+        "added_work_days": 5,
+        "cause": "Tile delivery late",
+        "quote": "Tile won't be here until Wednesday November 18. We were going to start it on Wednesday the 11th and there's nothing else to do until it comes."
+      }
+    ],
+    "questions": []
+  },
+  "usage": {
+    "inputTokens": 2085,
+    "outputTokens": 219,
+    "listCostUsd": 0.004804600000000001,
+    "latencyMs": 2795
+  }
+}

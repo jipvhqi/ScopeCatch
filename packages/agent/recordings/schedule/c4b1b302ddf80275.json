@@ -1,0 +1,16 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [],
+    "questions": [
+      "note_1 (2026-11-04) says the excavator broke down and all of Thursday was lost. Excavation finished on 2026-09-14, and only Framing was running around that date. Which Thursday was it (for example, 2026-10-29), and which task lost the day?"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2102,
+    "outputTokens": 262,
+    "listCostUsd": 0.005668000000000001,
+    "latencyMs": 3451
+  }
+}

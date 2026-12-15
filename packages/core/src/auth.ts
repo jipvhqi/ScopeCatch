@@ -43,7 +43,7 @@ export function requirePermission(actor: Actor, permission: Permission): void {
   if (can(actor, permission)) return;
   throw new RefusedError(
     permission === "approve" && actor.channel === "agent"
-      ? "Agents cannot approve, reject or reopen change orders. A person must do it."
+      ? "Agents cannot approve, reject or reopen anything. A person must do it."
       : `Role "${actor.role}" does not have permission to ${permission.replace("_", " ")}.`,
   );
 }

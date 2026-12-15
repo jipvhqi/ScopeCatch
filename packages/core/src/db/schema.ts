@@ -249,6 +249,32 @@ export const changeOrderLines = pgTable(
   ],
 );
 
+export const delayStatus = pgEnum("delay_status", ["proposed", "applied", "dismissed"]);
+
+/**
+ * Work days lost on a task. The planned schedule is never edited: the current
+ * one is the plan plus every applied delay, so it can always be explained.
+ */
+export const scheduleDelays = pgTable(
+  "schedule_delays",
+  {
+    id: text().primaryKey(),
+    projectId: text("project_id").notNull().references(() => projects.id),
+    taskId: text("task_id").notNull().references(() => scheduleTasks.id),
+    addedWorkDays: integer("added_work_days").notNull(),
+    cause: text().notNull(),
+    noteId: text("note_id").notNull().references(() => siteNotes.id),
+    quote: text().notNull(),
+    status: delayStatus().notNull().default("proposed"),
+    decidedBy: text("decided_by").references(() => users.id),
+  },
+  (t) => [
+    index("schedule_delays_project_idx").on(t.projectId),
+    check("schedule_delays_days_positive", sql`${t.addedWorkDays} > 0`),
+    check("schedule_delays_decided_by", sql`${t.status} = 'proposed' or ${t.decidedBy} is not null`),
+  ],
+);
+
 export const actorChannel = pgEnum("actor_channel", ["agent", "human"]);
 export const auditOutcome = pgEnum("audit_outcome", ["ok", "refused"]);
 

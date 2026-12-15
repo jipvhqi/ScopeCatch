@@ -1,0 +1,29 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [
+      {
+        "note_id": "note_1",
+        "task_id": "task_cedar_excavate",
+        "added_work_days": 1,
+        "cause": "Excavator breakdown",
+        "quote": "Excavator broke down, lost all of Thursday."
+      },
+      {
+        "note_id": "note_2",
+        "task_id": "task_cedar_foundation",
+        "added_work_days": 1,
+        "cause": "Concrete truck no-show",
+        "quote": "Concrete truck no-show. Foundation crew went home Monday, poured Tuesday instead."
+      }
+    ],
+    "questions": []
+  },
+  "usage": {
+    "inputTokens": 2182,
+    "outputTokens": 313,
+    "listCostUsd": 0.006704,
+    "latencyMs": 3129
+  }
+}

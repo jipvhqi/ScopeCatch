@@ -1,0 +1,14 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [],
+    "questions": []
+  },
+  "usage": {
+    "inputTokens": 1918,
+    "outputTokens": 76,
+    "listCostUsd": 0.0019112,
+    "latencyMs": 1576
+  }
+}

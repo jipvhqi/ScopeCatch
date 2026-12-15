@@ -1,0 +1,16 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [],
+    "questions": [
+      "note_1 (2026-09-21) says drywall stopped because the supplier delivered too little board, with no date for the rest. How many work days did drywall lose, or on what date did work start again?"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2063,
+    "outputTokens": 136,
+    "listCostUsd": 0.0031402000000000005,
+    "latencyMs": 2193
+  }
+}

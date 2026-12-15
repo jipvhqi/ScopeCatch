@@ -1,8 +1,8 @@
-import type { AgentResult } from "../src/agent.ts";
+import type { BillingResult } from "../src/agent.ts";
 import type { EvalCase } from "./cases.ts";
 
 /** Compares a run with the expected answer. Returns the problems, so an empty list is a pass. */
-export function score({ expected }: EvalCase, result: Pick<AgentResult, "review" | "changeOrder">): string[] {
+export function score({ expected }: EvalCase, result: Pick<BillingResult, "review" | "changeOrder">): string[] {
   const problems: string[] = [];
   const net = new Map<string, number>();
   for (const line of result.changeOrder?.lines ?? []) {

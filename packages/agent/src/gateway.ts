@@ -47,7 +47,8 @@ export async function generate<T extends z.ZodType>(
   return { output: schema.parse(reply.output), usage: reply.usage };
 }
 
-const CLI_TIMEOUT_MS = 240_000;
+/** The slowest eval call so far took about 20 seconds. Longer than this means it has stalled. */
+const CLI_TIMEOUT_MS = 90_000;
 
 const cliResult = z.object({
   is_error: z.boolean(),
@@ -69,7 +70,7 @@ const cliResult = z.object({
  *
  * It runs as a bare model: no tools, MCP servers, settings or project files.
  */
-export const claudeCli: Provider = async (request) => {
+const callCli: Provider = async (request) => {
   const { $schema: _, ...schema } = request.schema; // the CLI rejects this label
   const args = [
     "--print", "--model", request.model, "--effort", request.effort,
@@ -98,7 +99,7 @@ export const claudeCli: Provider = async (request) => {
     child.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user", content } })}\n`);
   });
   const last = stdout.trim().split("\n").map((line) => JSON.parse(line)).findLast((event) => event.type === "result");
-  if (!last) throw new Error("claude ended without a result");
+  if (!last) throw new Error("claude stalled or ended without a result");
   const result = cliResult.parse(last);
   if (result.is_error || result.structured_output === undefined) {
     throw new Error(`Model call failed: ${result.result ?? "no structured output"}`);
@@ -114,6 +115,22 @@ export const claudeCli: Provider = async (request) => {
     },
   };
 };
+
+/**
+ * Tries once more when a call stalls or dies, which the command line does now
+ * and then. Answers that arrive but don't fit the schema are not retried here:
+ * asking again until something passes would hide a real problem.
+ */
+export const withRetry = (provider: Provider): Provider => async (request) => {
+  try {
+    return await provider(request);
+  } catch (error) {
+    console.error(`Model call failed, trying once more: ${(error as Error).message}`);
+    return provider(request);
+  }
+};
+
+export const claudeCli = withRetry(callCli);
 
 /** Any change to the model, prompt, records, photos or schema gives a different key. */
 const keyOf = ({ images, ...request }: ModelRequest) =>

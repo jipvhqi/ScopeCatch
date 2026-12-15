@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [
+      {
+        "note_id": "note_1",
+        "task_id": "task_birch_tile",
+        "added_work_days": 2,
+        "cause": "No site access for tile setters",
+        "quote": "Nobody home to let the tile setters in on Monday or Tuesday. They got back in on Wednesday."
+      }
+    ],
+    "questions": []
+  },
+  "usage": {
+    "inputTokens": 2067,
+    "outputTokens": 213,
+    "listCostUsd": 0.004681,
+    "latencyMs": 2757
+  }
+}

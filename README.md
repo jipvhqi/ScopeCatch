@@ -2,8 +2,7 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 4 of 7, in progress. The agent reads site notes, photos and long contracts. Routing and
-> memory come next.
+> **Status:** step 4 of 7, in progress. Billing and schedule specialists work. Project memory comes next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -34,6 +33,13 @@ npm run review -- co_cedar_1    # you approve or reject it
 This runs through the Claude Code command line with your own login, so it needs no API key but counts against your
 plan's limits. Set `SCOPECATCH_MODEL` to try another model.
 
+The agent runs two specialists at once. One looks for unbilled work. The other looks for lost work days and proposes a
+delay, which moves nothing until you apply it:
+
+```sh
+npm run review -- delay_cedar_1     # shows which dates would move, then asks
+```
+
 ### Add site photos
 
 ```sh
@@ -50,14 +56,17 @@ kept. `npm run db:reset` deletes uploaded photos. Reviewing a project sends its 
 npm run eval                    # replays saved replies: free, offline, no login needed
 npm run eval -- --new           # calls the model only for cases with no saved reply
 npm run eval -- --live          # calls the model again for every case
+npm run eval:schedule           # checks that lost days are found and put on the right task
 npm run eval:contract           # checks that the right contract clauses are found
 ```
 
-| Date | Model | Passed | Tokens in / out | Equivalent API list price |
+| Billing eval | Model | Passed | Tokens in / out | Equivalent API list price |
 |---|---|---|---|---|
 | 2026-12-16 | claude-opus-5-5, medium effort | 26 of 26 | 216,985 / 29,221 | $1.75 |
 
-Each case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
+The schedule eval passed 14 of 14 in two runs (claude-opus-5-5, low effort).
+
+Each billing case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
 invented. Read this result for what it is: one run, on 26 cases written by the same author as the prompt and the sample
 data. Six are repeats of the long-contract cases, run through the section-picking path.
 Four cases use photos: two real public-domain pictures and two drawn whiteboards
@@ -98,6 +107,12 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 - **Contract retrieval was measured, not assumed.** Short contracts are sent whole. For long ones a small model picks
   sections, because it beat keyword and vector search: 24 of 24 notes covered, against 21 at best.
   [Details and limits](docs/contract-search.md).
+- **The model finds lost days; code moves the dates.** The plan is never edited. The current schedule is the plan plus
+  applied delays, and gaps in the plan absorb delays first. Weekends are skipped, but public holidays aren't modeled.
+- **Two specialists, because they answer different questions.** A rain delay moves the finish date but isn't billable.
+  One agent doing both jobs scored just as well on schedule cases, so accuracy isn't the reason for the split. Running
+  them separately lets them work at the same time, and leaves the tested billing agent unchanged. There is no routing
+  model: both always run, since a missed delay or charge costs more than the extra call.
 - **Unknown isn't zero.** If the records don't state added time, the schedule impact is "not estimated", not "0 days".
 - **Internal costs never reach the agent's model.** It sees cost codes and client prices, not costs or markup.
 - **Model providers are swappable.** Each is one function. Today there are two: the Claude command line and saved replies.
@@ -116,6 +131,9 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 
 ## Known limits
 
+- **Accepted change orders don't move the schedule yet.** Their schedule impact is recorded, but dates move only when a
+  site note reports lost time and someone applies that delay.
+
 - **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
 - **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
   agent with terminal access, could run the review command or open the database. Hosting the server separately
@@ -126,7 +144,7 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 1. [x] Data model, seed projects, pricing engine, tests
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
-4. [ ] Photos (done), contract retrieval (done), routing, memory
+4. [ ] Photos (done), contract retrieval (done), schedule specialist (done), memory
 5. [ ] Web app: upload, review and approve, trace viewer
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

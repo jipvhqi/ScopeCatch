@@ -5,6 +5,8 @@ export * from "./auth.ts";
 export * from "./audit.ts";
 export * from "./change-orders.ts";
 export * from "./photos.ts";
+export * from "./schedule.ts";
+export * from "./delays.ts";
 export * from "./db/client.ts";
 export * from "./db/local.ts";
 export * as schema from "./db/schema.ts";

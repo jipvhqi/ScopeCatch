@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { eq } from "drizzle-orm";
 import { addSitePhoto, draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
-import { reviewProject } from "../src/agent.ts";
+import { reviewBilling } from "../src/agent.ts";
 import { claudeCli, DEFAULT_MODEL, recording, recordMissing, replay, type Provider } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
 import { score } from "./score.ts";
@@ -33,7 +33,7 @@ export async function runCase(testCase: EvalCase, provider: Provider, model = DE
       });
     }
     if (existing) await draftChangeOrder(db, actor, projectId, existing);
-    const result = await reviewProject({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model, contract: testCase.contract ?? "auto" });
+    const result = await reviewBilling({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model, contract: testCase.contract ?? "auto" });
     return { result, problems: score(testCase, result) };
   } finally {
     await close();

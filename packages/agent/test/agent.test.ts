@@ -2,9 +2,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { listAudit, listChangeOrders, openDb, resetAndSeed, type WithDb } from "@scopecatch/core";
 import { CASES } from "../evals/cases.ts";
 import { score } from "../evals/score.ts";
-import { reviewProject, type AgentResult } from "../src/agent.ts";
+import { reviewBilling, reviewProject, reviewSchedule, type BillingResult } from "../src/agent.ts";
 import { selectSections } from "../src/contract.ts";
-import type { ModelRequest, Provider } from "../src/gateway.ts";
+import { withRetry, type ModelRequest, type Provider } from "../src/gateway.ts";
 
 let handle: Awaited<ReturnType<typeof openDb>>;
 const withDb: WithDb = (work) => work(handle.db);
@@ -37,7 +37,7 @@ function scripted(...outputs: unknown[]) {
   };
   return { provider, requests };
 }
-const run = (provider: Provider) => reviewProject({ withDb, userId: "user_pm", projectId: "proj_maple", provider });
+const run = (provider: Provider) => reviewBilling({ withDb, userId: "user_pm", projectId: "proj_maple", provider });
 
 const REAL = "about 32 sq ft needs to come out";
 
@@ -83,6 +83,50 @@ describe("agent", () => {
   });
 });
 
+describe("gateway", () => {
+  it("retries a failed call once, then gives up", async () => {
+    let calls = 0;
+    const failing = (times: number): Provider => async () => {
+      if (++calls <= times) throw new Error("stalled");
+      return { output: "ok", usage };
+    };
+    const request = { model: "m", effort: "low" as const, system: "", prompt: "", images: [], schema: {} };
+    expect((await withRetry(failing(1))(request)).output).toBe("ok");
+    calls = 0;
+    await expect(withRetry(failing(2))(request)).rejects.toThrow("stalled");
+    expect(calls).toBe(2);
+  });
+});
+
+describe("schedule specialist", () => {
+  const options = { withDb, userId: "user_pm", projectId: "proj_cedar" };
+  const rain = {
+    delays: [{
+      note_id: "note_cedar_rain", task_id: "task_cedar_framing", added_work_days: 2, cause: "Rain",
+      quote: "Rained out Monday and Tuesday",
+    }],
+    questions: [],
+  };
+
+  it("proposes a delay once, and reports a repeat as refused", async () => {
+    const first = await reviewSchedule({ ...options, provider: scripted(rain).provider });
+    expect(first.proposed).toMatchObject([{ id: "delay_cedar_1", finishIfApplied: "2026-12-04" }]);
+    const again = await reviewSchedule({ ...options, provider: scripted(rain).provider });
+    expect(again.proposed).toEqual([]);
+    expect(again.refusals[0]).toContain("already covers");
+  });
+
+  it("still returns the billing review if the schedule specialist fails", async () => {
+    const provider: Provider = async (request) => {
+      if (request.prompt.includes("<recorded_delays>")) throw new Error("model unavailable");
+      return { output: reviewWith(null), usage };
+    };
+    const { billing, schedule } = await reviewProject({ ...options, provider });
+    expect(billing.changeOrder).toBeNull();
+    expect(schedule).toEqual({ error: "Error: model unavailable" });
+  });
+});
+
 describe("long contracts", () => {
   const contents = [{ section: "2.1", title: "Scope" }, { section: "6.2", title: "Hidden damage" }];
   const pick = (sections: string[]) => selectSections(scripted({ sections }).provider, contents, "note");
@@ -94,7 +138,7 @@ describe("long contracts", () => {
 
   it("gives the model the chosen clauses and the titles of the rest", async () => {
     const { provider, requests } = scripted({ sections: ["6.2"] }, reviewWith(null));
-    await reviewProject({ withDb, userId: "user_pm", projectId: "proj_birch", provider, contract: "contents" });
+    await reviewBilling({ withDb, userId: "user_pm", projectId: "proj_birch", provider, contract: "contents" });
     const prompt = requests[1]!.prompt;
     expect(prompt).toContain("Decay, insect damage"); // 6.2, chosen
     expect(prompt).toContain("up to 8 hours"); // 2.3, referenced by 6.2
@@ -111,7 +155,7 @@ describe("eval scoring", () => {
       id: "x", total: "0", schedule_impact_days: days,
       lines: lines.map(([code, quantity]) => ({ code, quantity, description: "", unit: "", price: "" })),
     },
-  }) satisfies Pick<AgentResult, "review" | "changeOrder">;
+  }) satisfies Pick<BillingResult, "review" | "changeOrder">;
 
   it("passes the right answer, including one split across lines", () => {
     expect(score(testCase, result([["EXC-ROCK", 14]]))).toEqual([]);

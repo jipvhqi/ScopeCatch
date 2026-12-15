@@ -91,6 +91,20 @@ describe("long contracts", () => {
   });
 });
 
+describe("schedule", () => {
+  it("previews a delay without changing the schedule", async () => {
+    const { call } = await connect("user_pm");
+    const { data } = await call("propose_delay", {
+      project_id: "proj_cedar", task_id: "task_cedar_framing", added_work_days: 2, cause: "Rain",
+      note_id: "note_cedar_rain", quote: "Rained out Monday and Tuesday",
+    });
+    expect(data).toEqual({ id: "delay_cedar_1", status: "proposed", finish_if_applied: "2026-12-04" });
+    const schedule = await call("get_schedule", { project_id: "proj_cedar" });
+    expect(schedule.data).toMatchObject({ current_finish: "2026-12-03", work_days_late: 0 });
+    expect((await (await connect("user_other")).call("get_schedule", { project_id: "proj_cedar" })).failed).toBe(true);
+  });
+});
+
 describe("photos", () => {
   const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
   const upload = async () => addSitePhoto(handle.db, await loadActor(handle.db, "user_field", "human"), {
@@ -128,8 +142,8 @@ describe("approval gate", () => {
   it("gives the agent no approve tool", async () => {
     const { client } = await connect("user_owner");
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toHaveLength(12);
-    expect(names.filter((name) => /approve|reject|reopen/.test(name))).toEqual([]);
+    expect(names).toHaveLength(14);
+    expect(names.filter((name) => /approve|reject|reopen|apply|dismiss/.test(name))).toEqual([]);
   });
 
   it("refuses approval on the agent channel, even for an owner", async () => {

@@ -5,6 +5,7 @@ import type { Db, DbLike } from "./db/client.ts";
 import { changeOrderLines, changeOrders, costItems, projects, type Citation } from "./db/schema.ts";
 import { formatCents } from "./money.ts";
 import { linesFromCatalog, priceDocument } from "./pricing.ts";
+import { containsQuote } from "./quotes.ts";
 import { getProject, getProjectRecords, getSignedEstimate, listCatalog } from "./queries.ts";
 
 /** What an agent may propose. It names work and evidence; it never names a price. */
@@ -201,8 +202,6 @@ async function insertLines(tx: DbLike, id: string, lines: Awaited<ReturnType<typ
   );
 }
 
-const normalize = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase();
-
 /**
  * Every line must quote a real record from this project, word for word. A photo
  * may be cited too, but only next to a site note: nobody can check what a model
@@ -230,7 +229,7 @@ async function checkCitations(tx: DbLike, orgId: string, projectId: string, draf
       }
       const text = texts[source].get(id);
       if (text === undefined) throw new RefusedError(`${line.code} cites ${source} "${id}", which is not in this project.`);
-      if (!normalize(quote) || !normalize(text).includes(normalize(quote))) {
+      if (!containsQuote(text, quote)) {
         throw new RefusedError(`${line.code} cites words that are not in ${id}: "${quote}". Quote it exactly.`);
       }
     }

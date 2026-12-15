@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "output": {
+    "delays": [
+      {
+        "note_id": "note_1",
+        "task_id": "task_maple_rough",
+        "added_work_days": 2,
+        "cause": "Rotted subfloor replacement",
+        "quote": "It held up the plumbers for two days, so rough-in starts late."
+      }
+    ],
+    "questions": []
+  },
+  "usage": {
+    "inputTokens": 2072,
+    "outputTokens": 293,
+    "listCostUsd": 0.006282000000000001,
+    "latencyMs": 3254
+  }
+}
