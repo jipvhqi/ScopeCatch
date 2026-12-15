@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
-  approveChangeOrder, getRun, getRunFor, listAudit, listChangeOrders, loadActor, openDb, rejectChangeOrder, resetAndSeed, searchPastJobs,
-  sendChangeOrder, type Embedder, type WithDb,
+  approveChangeOrder, getRun, getRunFor, listAudit, listChangeOrders, loadActor, openDb, recentSpendMicros, rejectChangeOrder,
+  resetAndSeed, RUN_LIMIT_MICROS, searchPastJobs, sendChangeOrder, startRun, type Embedder, type WithDb,
 } from "@scopecatch/core";
 import { HISTORY } from "../../core/src/seed/history.ts";
 import { CASES } from "../evals/cases.ts";
 import { score } from "../evals/score.ts";
-import { reviewBilling, reviewProject, reviewSchedule, type BillingResult } from "../src/agent.ts";
+import { limited, reviewBilling, reviewProject, reviewSchedule, type BillingResult } from "../src/agent.ts";
 import { selectSections } from "../src/contract.ts";
 import { withRetry, type ModelRequest, type Provider } from "../src/gateway.ts";
 
@@ -122,6 +122,44 @@ describe("memory", () => {
     await approveChangeOrder(handle.db, person, "co_maple_1", 1);
     await sendChangeOrder(handle.db, person, "co_maple_1");
     expect((await search("Subfloor repair. Rot was found."))[0]).toMatchObject({ id: "past_co_maple_1", outcome: "billed" });
+  });
+});
+
+describe("limits", () => {
+  const nothing: Provider = async (r) => ({
+    output: r.prompt.includes("<recorded_delays>") ? { delays: [], questions: [] } : reviewWith(null), usage,
+  });
+  const options = { withDb, userId: "user_pm", memory: false };
+
+  it("stops calling the model once a run has spent its allowance", async () => {
+    const { provider, requests } = scripted(reviewWith("never said")); // $0.01 a call
+    const capped = limited(provider, 20_000);
+    await expect(run(capped)).rejects.toThrow("spending limit of $0.02");
+    expect(requests).toHaveLength(2);
+  });
+
+  it("allows one run at a time per project, and frees the project when it ends", async () => {
+    let second: unknown;
+    const overlapping: Provider = async (request) => {
+      second ??= await reviewProject({ ...options, projectId: "proj_maple", provider: nothing }).catch((e: Error) => e.message);
+      return nothing(request);
+    };
+    await reviewProject({ ...options, projectId: "proj_maple", provider: overlapping });
+    expect(second).toContain("run_maple_1 is still working");
+    await reviewProject({ ...options, projectId: "proj_maple", provider: nothing });
+  });
+
+  it("counts an unfinished run as the most it could cost", async () => {
+    const actor = await loadActor(handle.db, "user_pm", "agent");
+    await startRun(handle.db, actor, "proj_maple", 900_000);
+    expect(await recentSpendMicros(handle.db, "org_alder")).toBe(RUN_LIMIT_MICROS);
+    await expect(startRun(handle.db, actor, "proj_cedar", 900_000)).rejects.toThrow("daily spending limit");
+    expect(await recentSpendMicros(handle.db, "org_other")).toBe(0);
+  });
+
+  it("adds up what finished runs cost", async () => {
+    await reviewProject({ ...options, projectId: "proj_maple", provider: nothing });
+    expect(await recentSpendMicros(handle.db, "org_alder")).toBe(20_000);
   });
 });
 

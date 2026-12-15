@@ -1,6 +1,6 @@
 import {
   can, findQuote, formatCents, getChangeOrder, getProject, getProjectRecords, getRunFor, getSignedEstimate, listAudit, listChangeOrders,
-  listPeople, overApprovalLimit, type Actor, type ChangeOrder, type Db,
+  listPeople, listRuns, overApprovalLimit, type Actor, type ChangeOrder, type Db,
 } from "@scopecatch/core";
 
 /** A piece of a record. `marked` pieces are the words the agent quoted. */
@@ -30,6 +30,7 @@ export interface QueueItem {
 export interface Actions { approve?: string | null; reject?: string | null; reopen?: string | null }
 
 export interface Review extends QueueItem {
+  projectId: string;
   client: string;
   reason: string;
   revision: number;
@@ -40,8 +41,12 @@ export interface Review extends QueueItem {
   tax: string;
   internal?: { cost: string; markup: string };
   actions: Actions;
-  /** The agent run that drafted this, and what it asked. Null if it was drafted another way. */
-  run: { id: string; questions: string[]; revisedSince: boolean } | null;
+  /**
+   * The agent run that drafted this, or null if it was drafted another way. While
+   * it waits for a decision, the questions come from the project's latest run,
+   * which may have seen answers to the earlier ones.
+   */
+  run: { id: string; askedBy: string; questions: string[]; revisedSince: boolean } | null;
   history: { at: string; who: string; byAgent: boolean; action: string; refused: boolean; reason: string | null }[];
 }
 
@@ -60,10 +65,14 @@ export async function reviewView(db: Db, actor: Actor, id: string): Promise<Revi
   const project = (await getProject(db, actor.orgId, order.projectId))!;
   const people = await listPeople(db, actor.orgId);
   const run = await getRunFor(db, actor.orgId, id);
+  const latest = run && order.status === "draft"
+    ? (await listRuns(db, actor.orgId, 100)).find((r) => r.projectId === order.projectId && r.status === "succeeded") ?? run
+    : run;
   const nameOf = (userId: string) => people.find((p) => p.id === userId)?.name ?? userId;
 
   return {
     ...queueItem(order),
+    projectId: order.projectId,
     client: project.clientName,
     reason: order.reason,
     revision: order.revision,
@@ -75,10 +84,11 @@ export async function reviewView(db: Db, actor: Actor, id: string): Promise<Revi
       internal: { cost: formatCents(order.costCents), markup: formatCents(order.markupCents) },
     }),
     actions: actionsFor(actor, order),
-    run: run && {
+    run: run && latest && {
       id: run.id,
-      questions: [...run.outcome.billing?.questions ?? [], ...run.outcome.schedule?.questions ?? []],
-      revisedSince: order.revision > 1, // the agent always drafts revision 1
+      askedBy: latest.id,
+      questions: [...latest.outcome.billing?.questions ?? [], ...latest.outcome.schedule?.questions ?? []],
+      revisedSince: latest.id === run.id && order.revision > 1, // the agent always drafts revision 1
     },
     history: (await listAudit(db, actor.orgId, 50, id)).map((entry) => ({
       at: entry.at.toISOString(),

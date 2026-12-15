@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Evidence, Piece, Review } from "../server/app.ts";
 import type { Decision } from "./api.ts";
 import { day, moment } from "./format.ts";
+import { PhotoLink } from "./ProjectPage.tsx";
 
 const VERBS: Record<string, string> = {
   draft: "Drafted", revise: "Revised", approve: "Approved", reject: "Rejected", reopen: "Reopened", send: "Sent",
@@ -33,8 +34,10 @@ export function ReviewSheet(props: Props) {
       {run && run.questions.length > 0 && (
         <section className="questions">
           <h3>Questions from the agent</h3>
+          {run.askedBy !== run.id && <p className="quiet">From <a href={`#/runs/${run.askedBy}`}>a later run</a>, which read everything added since this was drafted.</p>}
           {run.revisedSince && <p className="quiet">Asked about revision 1. Later changes may have answered them.</p>}
           <ul className="plain-list">{run.questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
+          <p><a href={`#/projects/${review.projectId}`}>Answer in a site note</a></p>
         </section>
       )}
 
@@ -109,7 +112,7 @@ function Source({ evidence: e }: { evidence: Evidence }) {
     case "photo":
       return (
         <figure>
-          <a href={`/api/photos/${e.id}`} target="_blank" rel="noreferrer"><img src={`/api/photos/${e.id}`} alt={e.caption || "Site photo"} /></a>
+          <PhotoLink id={e.id} caption={e.caption} />
           <figcaption>
             <b>Photo, {day.format(new Date(e.date))}{e.caption && `, ${e.caption}`}</b>
             <span className="warn">The AI says it shows this. Check it yourself:</span> {e.aiDescriptions.join(" ")}

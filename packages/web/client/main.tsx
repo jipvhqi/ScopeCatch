@@ -2,9 +2,10 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { QueueItem, QueueResponse, Review, RunItem } from "../server/app.ts";
+import type { ProjectItem, QueueItem, QueueResponse, Review, RunItem } from "../server/app.ts";
 import { decide, getQueue, getReview, type Decision } from "./api.ts";
 import { moment } from "./format.ts";
+import { ProjectPage } from "./ProjectPage.tsx";
 import { RUN_STATUS, RunPage } from "./RunPage.tsx";
 import { ReviewSheet } from "./ReviewSheet.tsx";
 
@@ -13,7 +14,7 @@ export const STATUS: Record<QueueItem["status"], string> = {
   draft: "Needs review", approved: "Approved", sent: "Sent", accepted: "Accepted", declined: "Declined", void: "Rejected",
 };
 
-/** "#/co_maple_1" opens a change order and "#/runs/run_maple_1" opens an agent run. */
+/** "#/co_maple_1" opens a change order, "#/runs/run_maple_1" a run, and "#/projects/proj_maple" a project. */
 const route = () => decodeURIComponent(location.hash.slice(2)) || null;
 
 function App() {
@@ -41,7 +42,8 @@ function App() {
   const waiting = queue?.orders.filter((o) => o.status === "draft") ?? [];
   const decided = queue?.orders.filter((o) => o.status !== "draft") ?? [];
   const runId = id?.startsWith("runs/") ? id.slice("runs/".length) : null;
-  const openId = runId ? null : id ?? waiting[0]?.id ?? decided[0]?.id ?? null;
+  const projectId = id?.startsWith("projects/") ? id.slice("projects/".length) : null;
+  const openId = runId || projectId ? null : id ?? waiting[0]?.id ?? decided[0]?.id ?? null;
 
   useEffect(() => {
     let current = true; // ignore a slow reply after someone has moved on to another one
@@ -90,8 +92,9 @@ function App() {
           {queue && <p>{queue.me.name}, {ROLES[queue.me.role].toLowerCase()}</p>}
         </header>
         {queue && (
-          <nav aria-label="Change orders and agent runs">
+          <nav aria-label="Main">
             <QueueSection title="Needs review" orders={waiting} openId={openId} empty="Nothing is waiting for you." />
+            <ProjectSection projects={queue.projects} openId={projectId} />
             {decided.length > 0 && <QueueSection title="Decided" orders={decided} openId={openId} />}
             {queue.runs.length > 0 && <RunSection runs={queue.runs} openId={runId} />}
           </nav>
@@ -99,7 +102,8 @@ function App() {
       </aside>
       <main ref={main}>
         {error && <p className="alert" role="alert">{error}</p>}
-        {runId ? <RunPage id={runId} />
+        {runId ? <RunPage id={runId} onEnd={loadQueue} />
+          : projectId ? <ProjectPage key={projectId} id={projectId} onRunStart={loadQueue} />
           : review ? <ReviewSheet key={`${review.id}:${review.revision}:${review.status}`} review={review} busy={busy} unread={unread}
             onDecide={onDecide} onReadLatest={onReadLatest} />
           : queue && !openId ? <Empty />
@@ -129,6 +133,17 @@ function QueueSection({ title, orders, openId, empty }: { title: string; orders:
   );
 }
 
+const ProjectSection = ({ projects, openId }: { projects: ProjectItem[]; openId: string | null }) => (
+  <section>
+    <h2>Projects</h2>
+    <ul className="compact">
+      {projects.map((p) => (
+        <li key={p.id}><a href={`#/projects/${p.id}`} aria-current={p.id === openId ? "page" : undefined}>{p.name}</a></li>
+      ))}
+    </ul>
+  </section>
+);
+
 const RunSection = ({ runs, openId }: { runs: RunItem[]; openId: string | null }) => (
   <section>
     <h2>Agent runs</h2>
@@ -151,8 +166,7 @@ const RunSection = ({ runs, openId }: { runs: RunItem[]; openId: string | null }
 const Empty = () => (
   <div className="empty">
     <h2>No change orders yet</h2>
-    <p>Run the agent on a project, then reload this page:</p>
-    <pre>npm run agent -- proj_cedar</pre>
+    <p>Open a project and run the agent to check its site notes for unbilled work.</p>
   </div>
 );
 

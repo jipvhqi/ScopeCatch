@@ -5,20 +5,30 @@ import { moment } from "./format.ts";
 
 const DECISIONS = { billable: "Billable", not_billable: "Not billable", needs_information: "Needs information" };
 const SPECIALISTS = { billing: "Billing specialist", schedule: "Schedule specialist" };
-export const RUN_STATUS = { running: "Not finished", succeeded: "Finished", failed: "Failed" };
+export const RUN_STATUS = { running: "Working", interrupted: "Not finished", succeeded: "Finished", failed: "Failed" };
 
 const seconds = (ms: number) => (ms < 100 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
 
-export function RunPage({ id }: { id: string }) {
+const POLL_MS = 1500;
+
+/** `onEnd` is called when a run finishes while it is being watched. */
+export function RunPage({ id, onEnd }: { id: string; onEnd: () => void }) {
   const [run, setRun] = useState<RunView | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let current = true;
     setRun(null);
     setError(null);
-    getRunView(id).then((r) => current && setRun(r), (e: Error) => current && setError(e.message));
-    return () => { current = false; };
-  }, [id]);
+    let timer: ReturnType<typeof setTimeout>;
+    const load = (watching: boolean) => getRunView(id).then((r) => {
+      if (!current) return;
+      setRun(r);
+      if (r.status === "running") timer = setTimeout(load, POLL_MS, true);
+      else if (watching) onEnd();
+    }, (e: Error) => current && setError(e.message));
+    void load(false);
+    return () => { current = false; clearTimeout(timer); };
+  }, [id, onEnd]);
   if (error) return <p className="alert" role="alert">{error}</p>;
   if (!run) return <p className="quiet">Loading…</p>;
 
@@ -33,13 +43,19 @@ export function RunPage({ id }: { id: string }) {
         <p className="meta">
           <span className={`status ${run.status}`}>{RUN_STATUS[run.status]}</span>, started by {run.who}
         </p>
-        {run.status === "running" && <p className="reason">No result was saved. It may still be working, or it was stopped partway.</p>}
+        {run.status === "running" && (
+          <p className="reason" role="status">
+            Reading the project and deciding what to bill. This usually takes under a minute, and you can leave this page.{" "}
+            <Elapsed since={run.startedAt} />
+          </p>
+        )}
+        {run.status === "interrupted" && <p className="reason">It was stopped partway, so no result was saved.</p>}
         {run.error && <p className="reason warn lines">{run.error}</p>}
         {run.changeOrderId ? <p className="reason">Drafted <a href={`#/${run.changeOrderId}`}>{run.changeOrderId}</a></p>
           : billing && <p className="reason">Nothing to bill, so no change order was drafted.</p>}
       </header>
 
-      {run.status !== "running" && (
+      {run.modelCalls > 0 && (
         <dl className="figures">
           <div><dt>Time</dt><dd>{seconds(run.totalMs)}</dd></div>
           <div><dt>Model calls</dt><dd>{run.modelCalls}</dd></div>
@@ -76,6 +92,16 @@ export function RunPage({ id }: { id: string }) {
       {run.steps.length > 0 && <Timeline steps={run.steps} totalMs={run.totalMs} />}
     </article>
   );
+}
+
+function Elapsed({ since }: { since: string }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  // Hidden from screen readers, which would otherwise read it out every second.
+  return <b aria-hidden="true">{Math.max(0, Math.round((now - Date.parse(since)) / 1000))} s so far</b>;
 }
 
 const List = ({ title, items }: { title: string; items: string[] }) => (

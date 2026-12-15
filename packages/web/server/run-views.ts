@@ -1,6 +1,6 @@
-import { getRun, listPeople, listRuns, type Actor, type Db, type RunOutcome } from "@scopecatch/core";
+import { getRun, isInterrupted, listPeople, listRuns, type Actor, type Db, type RunOutcome } from "@scopecatch/core";
 
-export interface RunItem { id: string; project: string; status: "running" | "succeeded" | "failed"; startedAt: string }
+export interface RunItem { id: string; project: string; status: "running" | "interrupted" | "succeeded" | "failed"; startedAt: string }
 
 export interface Step {
   specialist: "billing" | "schedule";
@@ -33,7 +33,7 @@ export interface RunView extends RunItem {
 
 type SavedRun = Awaited<ReturnType<typeof listRuns>>[number];
 const runItem = (run: SavedRun): RunItem => ({
-  id: run.id, project: run.project, status: run.status, startedAt: run.startedAt.toISOString(),
+  id: run.id, project: run.project, status: isInterrupted(run) ? "interrupted" : run.status, startedAt: run.startedAt.toISOString(),
 });
 
 export const runItems = async (db: Db, actor: Actor): Promise<RunItem[]> => (await listRuns(db, actor.orgId)).map(runItem);

@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   draftChangeOrder, finishRun, loadActor, openDb, resetAndSeed, reviseChangeOrder, startRun, type WithDb,
 } from "@scopecatch/core";
-import { createApp, type QueueResponse, type Review, type RunView } from "../server/app.ts";
+import { reviewProject } from "@scopecatch/agent";
+import { createApp, type NoteResponse, type ProjectView, type QueueResponse, type Review, type RunView, type StartAgent } from "../server/app.ts";
 import { mark } from "../server/views.ts";
 
 let handle: Awaited<ReturnType<typeof openDb>>;
@@ -25,15 +27,19 @@ beforeEach(async () => {
 });
 
 const HOST = "127.0.0.1:4317";
-function browser(userId: string) {
-  const app = createApp(withDb, userId);
+const noAgent = async () => { throw new Error("The agent was not expected to run."); };
+function browser(userId: string, startAgent: StartAgent = noAgent) {
+  const app = createApp(withDb, userId, startAgent);
   const get = (path: string, headers: Record<string, string> = {}) => app.request(`/api/${path}`, { headers: { host: HOST, ...headers } });
   const post = (path: string, body: object, headers: Record<string, string> = {}) => app.request(`/api/${path}`, {
     method: "POST", body: JSON.stringify(body),
     headers: { host: HOST, origin: `http://${HOST}`, "content-type": "application/json", ...headers },
   });
   const review = async (id = "co_maple_1") => (await (await get(`change-orders/${id}`)).json()) as Review;
-  return { get, post, review };
+  const addNote = (projectId: string, form: FormData, headers: Record<string, string> = {}) =>
+    app.request(`/api/projects/${projectId}/notes`, { method: "POST", body: form, headers: { host: HOST, origin: `http://${HOST}`, ...headers } });
+  const project = async (id = "proj_maple") => (await (await get(`projects/${id}`)).json()) as ProjectView;
+  return { get, post, review, addNote, project };
 }
 
 describe("reading", () => {
@@ -85,9 +91,16 @@ describe("agent runs", () => {
 
   it("shows the agent's questions on the change order it drafted", async () => {
     const { review } = browser("user_pm");
-    expect((await review()).run).toEqual({ id: "run_maple_1", questions: ["Which tile?"], revisedSince: false });
+    expect((await review()).run).toEqual({ id: "run_maple_1", askedBy: "run_maple_1", questions: ["Which tile?"], revisedSince: false });
     await reviseChangeOrder(handle.db, await agent(), "co_maple_1", 1, draft(40));
     expect((await review()).run!.revisedSince).toBe(true);
+
+    const later = await startRun(handle.db, await agent(), "proj_maple");
+    await finishRun(handle.db, later, {
+      status: "succeeded", error: null, changeOrderId: null, steps: [],
+      outcome: { billing: { photos: [], findings: [], questions: ["Which cost code?"], refusals: [] } },
+    });
+    expect((await review()).run).toEqual({ id: "run_maple_1", askedBy: later, questions: ["Which cost code?"], revisedSince: false });
   });
 
   it("totals time and cost, and says when a cost is unknown", async () => {
@@ -100,6 +113,75 @@ describe("agent runs", () => {
     const { get } = browser("user_other");
     expect((await get("runs/run_maple_1")).status).toBe(404);
     expect(((await (await get("change-orders")).json()) as QueueResponse).runs).toEqual([]);
+  });
+});
+
+describe("projects", () => {
+  const photo = readFileSync(new URL("../../agent/evals/photos/plywood-deck.jpg", import.meta.url));
+  const noteForm = (body: string, notedOn = "2026-11-12") => {
+    const form = new FormData();
+    form.set("body", body);
+    form.set("notedOn", notedOn);
+    return form;
+  };
+
+  it("adds a note with photos, and keeps the note when one photo is bad", async () => {
+    const form = noteForm("Joists under the tub are sound.");
+    form.append("photo", new File([photo], "joists.jpg"));
+    form.append("caption", "Under the tub");
+    form.append("photo", new File(["not a photo"], "notes.pdf"));
+    form.append("caption", "");
+    const { addNote } = browser("user_field"); // field crews can add notes
+    const { project, failedPhotos } = (await (await addNote("proj_maple", form)).json()) as NoteResponse;
+    expect(project.notes[0]).toMatchObject({
+      date: "2026-11-12", author: "Jo Reyes", body: "Joists under the tub are sound.", photos: [{ caption: "Under the tub" }],
+    });
+    expect(failedPhotos).toEqual([{ name: "notes.pdf", reason: "That file could not be read as a photo." }]);
+  });
+
+  it("refuses empty, future and malformed notes, other companies, and other sites", async () => {
+    const { addNote, project } = browser("user_pm");
+    const before = (await project()).notes.length;
+    expect((await addNote("proj_maple", noteForm("  "))).status).toBe(409);
+    expect((await addNote("proj_maple", noteForm("Hi", "2999-01-01"))).status).toBe(409);
+    expect((await addNote("proj_maple", noteForm("Hi", "2026-02-31"))).status).toBe(409);
+    expect((await addNote("proj_maple", noteForm("Hi"), { origin: "https://evil.example" })).status).toBe(403);
+    expect((await browser("user_other").addNote("proj_maple", noteForm("Hi"))).status).toBe(409);
+    expect((await browser("user_other").get("projects/proj_maple")).status).toBe(404);
+    expect((await project()).notes).toHaveLength(before);
+  });
+
+  it("starts a run, shows it as active, then shows its questions until new notes arrive", async () => {
+    let release = () => {};
+    const waiting = new Promise<void>((resolve) => { release = resolve; });
+    const usage = { inputTokens: 1, outputTokens: 1, listCostUsd: 0.25, latencyMs: 1 };
+    let finished: Promise<unknown> = Promise.resolve();
+    const pm = browser("user_pm", (projectId) => new Promise((resolve, reject) => {
+      const review = reviewProject({
+        withDb, userId: "user_pm", projectId, memory: false, onStart: resolve,
+        provider: async ({ prompt }) => {
+          await waiting;
+          const output = prompt.includes("<recorded_delays>") ? { delays: [], questions: [] }
+            : { photo_observations: [], findings: [], questions: ["Are the joists sound?"], change_order: null };
+          return { output, usage };
+        },
+      });
+      review.catch(reject);
+      finished = Promise.allSettled([finished, review]);
+    }));
+    const { runId } = (await (await pm.post("projects/proj_maple/runs", {})).json()) as { runId: string };
+    expect((await pm.project()).activeRunId).toBe(runId);
+    const again = await pm.post("projects/proj_maple/runs", {});
+    expect(again.status).toBe(409);
+    expect(await again.json()).toEqual({ error: expect.stringContaining("still working") });
+    release();
+    await finished;
+
+    expect(await pm.project()).toMatchObject({
+      activeRunId: null, spending: { used: "$0.50" }, asked: { questions: ["Are the joists sound?"], newRecordsSince: false },
+    });
+    await pm.addNote("proj_maple", noteForm("Joists are sound."));
+    expect((await pm.project()).asked!.newRecordsSince).toBe(true);
   });
 });
 

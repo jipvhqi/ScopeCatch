@@ -10,6 +10,7 @@ export * from "./schedule.ts";
 export * from "./delays.ts";
 export * from "./embed.ts";
 export * from "./memory.ts";
+export * from "./notes.ts";
 export * from "./runs.ts";
 export * from "./db/client.ts";
 export * from "./db/local.ts";

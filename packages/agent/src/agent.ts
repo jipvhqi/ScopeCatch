@@ -1,10 +1,14 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
-import { finishRun, loadActor, startRun, type Embedder, type RunStep, type WithDb } from "@scopecatch/core";
+import {
+  finishRun, loadActor, RUN_DEADLINE_MS, RUN_LIMIT_MICROS, startRun, type Embedder, type RunStep, type WithDb,
+} from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
 import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
 import { selectSections } from "./contract.ts";
 import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
 import { findDelays } from "./schedule.ts";
+
+export { claudeCli } from "./gateway.ts";
 
 /** A run stops rather than silently skipping photos beyond this. */
 const MAX_PHOTOS = 20;
@@ -65,13 +69,18 @@ type Tools = Pick<Client, "callTool">;
  * Every run is saved, including failed ones. This program writes that record
  * directly: the model has no tool for it, so it can't edit its own history.
  */
-export async function reviewProject(options: Omit<RunOptions, "onStep">): Promise<{
+export async function reviewProject({ onStart, ...rest }: Omit<RunOptions, "onStep"> & {
+  /** Called once the run is allowed and saved, before any model call. */
+  onStart?: (runId: string) => void;
+}): Promise<{
   runId: string;
   billing: BillingResult;
   schedule: ScheduleResult | { error: string };
 }> {
+  const options = { ...rest, provider: limited(rest.provider) }; // one allowance, shared by both specialists
   const { withDb, userId, projectId } = options;
   const runId = await withDb(async (db) => startRun(db, await loadActor(db, userId, "agent"), projectId));
+  onStart?.(runId);
   const began = Date.now();
   const steps: RunStep[] = [];
   const recordFor = (specialist: RunStep["specialist"]): OnStep => ({ startedAt, ...step }) =>
@@ -103,6 +112,22 @@ export async function reviewProject(options: Omit<RunOptions, "onStep">): Promis
     runId,
     billing: billing.value,
     schedule: schedule.status === "fulfilled" ? schedule.value : { error: String(schedule.reason) },
+  };
+}
+
+/**
+ * Stops a run that has spent or taken too much. It checks before each call, not
+ * during one, so the last call can go over.
+ */
+export function limited(provider: Provider, maxMicros = RUN_LIMIT_MICROS, maxMs = RUN_DEADLINE_MS): Provider {
+  const deadline = Date.now() + maxMs;
+  let spent = 0;
+  return async (request) => {
+    if (spent >= maxMicros) throw new Error(`This run reached its spending limit of $${(maxMicros / 1_000_000).toFixed(2)}.`);
+    if (Date.now() >= deadline) throw new Error("This run took too long, so it was stopped.");
+    const reply = await provider(request);
+    spent += reply.usage.listCostUsd * 1_000_000;
+    return reply;
   };
 }
 

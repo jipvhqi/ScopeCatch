@@ -2,8 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 5 of 7, in progress. The agent works, and a web app shows its drafts, questions and every step it
-> took. Photo upload comes next.
+> **Status:** step 5 of 7 done. The agent works, and the web app covers the whole loop: add notes and photos, run the
+> agent, answer its questions, and approve or reject what it drafts. More evals and CI come next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -27,9 +27,11 @@ npm run db:reset   # erases and reloads the local demo database in .data/
 
 ```sh
 npm run db:reset
-npm run agent -- proj_cedar     # calls Claude, then saves a draft
-npm run web                     # review it at http://127.0.0.1:4317
+npm run web                     # then open http://127.0.0.1:4317
 ```
+
+Pick a project and press **Run the agent**. If it asks something, answer in a site note and run it again. The same run
+from the terminal is `npm run agent -- proj_cedar`.
 
 The review screen puts each charge beside the records the agent quoted, with the quoted words highlighted. You can
 approve, reject or reopen there, or with `npm run review -- co_cedar_1` in the terminal.
@@ -50,7 +52,10 @@ first run downloads a small search model (about 33 MB) into `.data/models`. Afte
 Each run is saved, including failed ones. Its page shows what the agent decided and asked, how long each step took, what
 it cost at API list prices, and the exact text each model call was given.
 
-### Add site photos
+Spending is limited at API list prices: $0.50 a run, and $5 a day for the company. Set `SCOPECATCH_DAILY_LIMIT_USD` to
+change the daily limit.
+
+### Add site photos from the terminal
 
 ```sh
 npm run photo -- proj_maple ~/Desktop/rot.jpg --note note_maple_subfloor --caption "By the old toilet"
@@ -146,6 +151,11 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
   the sentence after it is often what shows that. Photo descriptions are labeled as the AI's own.
 - **Every run leaves a record.** It is saved before work starts, so a crash still shows up as "Not finished". The program
   writes it, not the model, which has no tool to read or change its own history.
+- **Spending limits fail safe.** An unfinished run counts as the most it could cost, so starting several at once can't get
+  past the daily limit. Limits are checked before each call, so one call can go slightly over.
+- **One run at a time per project.** Two at once would each miss the other's draft and could bill the same work twice.
+- **The person presses the button, but the run acts as the agent.** It gets no more rights from being started by a manager.
+- **Site notes can't be edited.** Change orders quote them as evidence, so a correction is a new note.
 - **Run records hold prompts and answers, but not tool results.** Some tool results include internal costs, which field
   crews may not see. Whatever the model was given is already in its prompt.
 - **The web API acts as a person, so it is closed to other sites.** It listens on this computer only, refuses requests
@@ -162,12 +172,13 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 
 - **Accepted change orders don't move the schedule yet.** Their schedule impact is recorded, but dates move only when a
   site note reports lost time and someone applies that delay.
-- **Questions can be read in the web app, but not answered there.** Add a site note and run the agent again. Delays are
-  still decided in the terminal, and sending is done through MCP.
+- **The agent doesn't revise its own drafts.** If a new note changes something already drafted, such as a measurement,
+  reject that draft and run the agent again.
+- **Delays are still decided in the terminal,** and sending is done through MCP.
+- **A run stopped partway blocks its project for 10 minutes.**
 - **Run records are kept forever.** They contain copies of site notes and contract text, so a real product would need a
   retention period, and a way to delete them with the project.
-- **Costs are recorded, not limited.** Nothing stops a run for spending too much yet. Failed calls report no cost, and the
-  run page says so.
+- **Failed model calls report no cost,** so they don't count toward the spending limits. The run page says when this happens.
 - **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
 - **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
   agent with terminal access, could run the review command, call the web app or open the database. Hosting the server separately
@@ -179,6 +190,6 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
 4. [x] Photos, contract retrieval, schedule specialist, memory of past jobs
-5. [ ] Web app: review and approve (done), agent run view (done), photo upload
+5. [x] Web app: notes and photos, run the agent, review and approve, agent run view
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo
