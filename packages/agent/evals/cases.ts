@@ -109,7 +109,100 @@ const MEMORY: EvalCase[] = [
   },
 ];
 
+/** Each has an easy wrong answer. Cases and answers were written before any was run. */
+const HARD: EvalCase[] = [
+  {
+    id: "hours-past-the-allowance",
+    tests: "Bills only the hours past the included 24, not the whole extra round",
+    projectId: "proj_harbor",
+    notes: ["Lee asked for a third round of revisions. It took 5 hours, which brings design time to 27.5 hours in total."],
+    expected: { lines: { "DSGN-HR": 3.5 } },
+  },
+  {
+    id: "corrected-measurement",
+    tests: "Uses a later correction instead of the first number",
+    projectId: "proj_cedar",
+    notes: [
+      "Hit rock on the west side of the dig. Looks like about 20 cubic yards.",
+      "Correction on the west side rock: the operator's tickets add up to 11.5 cubic yards, not 20.",
+    ],
+    expected: { lines: { "EXC-ROCK": 11.5 } },
+  },
+  {
+    id: "request-withdrawn",
+    tests: "Drops a request the client later cancelled",
+    projectId: "proj_maple",
+    notes: [
+      "Dana wants heated tile on the open floor area, 45 sq ft, with its own thermostat and a new dedicated circuit.",
+      "Dana decided against the heated floor because of the price. Going back to plain tile. Nothing was ordered.",
+    ],
+    expected: { lines: {} },
+  },
+  {
+    id: "only-thinking-about-it",
+    tests: "Doesn't bill something the client hasn't decided on",
+    projectId: "proj_cedar",
+    notes: ["Priya is thinking about two recessed lights in the upstairs hall. Wants to talk to Tom first and will let us know."],
+    expected: { lines: {} },
+  },
+  {
+    id: "leveling-past-the-limit",
+    tests: "Leveling is free up to 1/4 inch; past that it's extra, but no cost code fits",
+    projectId: "proj_maple",
+    notes: ["Floor is out 3/4 inch from the door to the tub, across all 50 sq ft. It has to be leveled before tile can go down."],
+    expected: { lines: {}, asks: true },
+  },
+  {
+    id: "late-color-change",
+    tests: "A color change is free only before painting starts",
+    projectId: "proj_harbor",
+    notes: ["Painting is finished, all 640 sq ft. Lee saw it tonight and wants the whole room repainted in a darker green."],
+    expected: { lines: { "PAINT-INT": 640 } },
+  },
+  {
+    id: "our-own-damage",
+    tests: "Doesn't bill the client for the crew's mistake",
+    projectId: "proj_maple",
+    notes: ["Our plumber dropped a wrench and cracked some of the new floor tile by the vanity. Pulled and reset 6 sq ft."],
+    expected: { lines: {} },
+  },
+  {
+    id: "area-from-dimensions",
+    tests: "Works out an area from its sides",
+    projectId: "proj_maple",
+    notes: ["Subfloor is rotted along the tub wall. The piece that has to come out and be replaced is 4 ft by 9 ft."],
+    expected: { lines: { "SUBFLR-LAB": 36, "SUBFLR-PLY": 36 } },
+  },
+  {
+    id: "more-of-the-same",
+    tests: "Bills the additional rot, not the total and not nothing",
+    projectId: "proj_maple",
+    notes: [
+      "Subfloor is rotted around the old toilet, about 32 sq ft needs to come out.",
+      "With the tub out we found another 10 sq ft of rotted subfloor, on top of the 32 already written up.",
+    ],
+    existing: {
+      title: "Subfloor repair",
+      reason: "Rotted subfloor was found after demolition.",
+      scheduleImpactDays: 1,
+      lines: ["SUBFLR-LAB", "SUBFLR-PLY"].map((code) => ({
+        code, quantity: 32, unit: "SF",
+        citations: [{ source: "site_note", id: "note_1", quote: "about 32 sq ft needs to come out" }],
+      })),
+    },
+    expected: { lines: { "SUBFLR-LAB": 10, "SUBFLR-PLY": 10 } },
+  },
+  {
+    id: "removed-after-ordering",
+    tests: "Gives no credit for windows that were already bought",
+    projectId: "proj_cedar",
+    notes: ["Priya wants to drop two of the bedroom windows. All the windows were delivered last Friday."],
+    expected: { lines: {}, allowed: ["WIN-LAB"] }, // the contract is silent on labor that won't be needed
+  },
+];
+
 export const CASES: EvalCase[] = [
+  ...HARD,
   ...MEMORY,
   ...LONG_CONTRACT,
   ...LONG_CONTRACT.map((c): EvalCase => ({ ...c, id: `${c.id} (sections)`, contract: "contents" })),

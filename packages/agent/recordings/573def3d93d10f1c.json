@@ -1,0 +1,29 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Level a bathroom floor that is out by 3/4 inch over 50 sq ft before tiling",
+        "decision": "needs_information",
+        "explanation": "Clause 3.6 includes leveling up to 1/4 inch at no added cost, so only the extra beyond 1/4 inch (about 1/2 inch) is outside estimate line est_maple_v1_3/est_maple_v1_5. No catalog cost code covers floor leveling. SUBFLR-LAB/SUBFLR-PLY are for removing and replacing subfloor, and the note doesn't say the subfloor will be replaced or that rot or structural damage was found (clause 3.4)."
+      }
+    ],
+    "questions": [
+      "How will the 3/4 inch out-of-level floor be corrected: with self-leveling underlayment, shimming or sistering the joists, or removing and replacing the subfloor? The catalog has no floor-leveling code, so a code needs to be added or a matching existing code chosen.",
+      "If the subfloor or framing is being replaced, how many square feet? Was any rot, mold or structural damage found that would bring clause 3.4 into play?",
+      "How should the charge be split so that the first 1/4 inch of leveling stays included at no cost under clause 3.6?",
+      "Will the leveling add days to the tile task (task_maple_tile)? If so, how many?",
+      "Has the client approved a written change order for this work before it starts, as clause 5.2 requires?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6031,
+    "outputTokens": 754,
+    "listCostUsd": 0.0477902,
+    "latencyMs": 7282
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Client asked for heated floor tile (45 sq ft), a thermostat and a dedicated circuit",
+        "decision": "not_billable",
+        "explanation": "This would have been extra work outside the estimate (HEAT-MAT, HEAT-LAB, HEAT-STAT, ELEC-CIRC). However, the client withdrew the request the same day (note_2) and no change order was approved under clause 5.2, so there is nothing to bill."
+      },
+      {
+        "record_id": "note_2",
+        "summary": "Client cancelled the heated floor and kept plain tile; nothing was ordered",
+        "decision": "not_billable",
+        "explanation": "Plain porcelain floor tile is already in the signed estimate (est_maple_v1_3, 50 SF; labor in est_maple_v1_5). The note says nothing was ordered, so there are no cancellation or restocking costs to recover."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6111,
+    "outputTokens": 518,
+    "listCostUsd": 0.043710200000000005,
+    "latencyMs": 4935
+  }
+}

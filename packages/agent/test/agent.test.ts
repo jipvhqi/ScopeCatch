@@ -5,6 +5,7 @@ import {
 } from "@scopecatch/core";
 import { HISTORY } from "../../core/src/seed/history.ts";
 import { CASES } from "../evals/cases.ts";
+import { overbilled, signTest } from "../evals/compare.ts";
 import { score } from "../evals/score.ts";
 import { limited, reviewBilling, reviewProject, reviewSchedule, type BillingResult } from "../src/agent.ts";
 import { selectSections } from "../src/contract.ts";
@@ -195,6 +196,19 @@ describe("run records", () => {
     const saved = (await getRun(handle.db, "org_alder", "run_maple_1"))!;
     expect(saved).toMatchObject({ status: "failed", changeOrderId: null, error: expect.stringContaining("Billing: ") });
     expect(saved.steps.filter((s) => s.error?.includes("Quote it exactly"))).toHaveLength(3);
+  });
+});
+
+describe("comparison", () => {
+  it("separates billing too much from missing work", () => {
+    expect(["should not bill DRYWALL", "DSGN-HR: expected 3.5, got 5", "ELEC-CAN: expected -2, got -1"].map(overbilled)).toEqual([true, true, true]);
+    expect(["missed EXC-ROCK", "DSGN-HR: expected 3.5, got 3", "didn't raise door"].map(overbilled)).toEqual([false, false, false]);
+  });
+
+  it("computes the exact two-sided sign test", () => {
+    expect(signTest(0, 5)).toBeCloseTo(0.0625);
+    expect(signTest(1, 7)).toBeCloseTo(0.0703, 4);
+    expect([signTest(0, 0), signTest(3, 3)]).toEqual([1, 1]);
   });
 });
 

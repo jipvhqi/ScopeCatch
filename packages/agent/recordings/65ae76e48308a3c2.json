@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_2",
+        "summary": "Rock removal on west side of the dig, 11.5 CY (corrects note_1's estimate of about 20 CY)",
+        "decision": "billable",
+        "explanation": "The signed estimate has no excavation or rock removal line. Clause 2.3 excludes rock removal from the contract price and says it is charged per cubic yard. The quantity is the 11.5 CY total from the operator's tickets in note_2, which replaces the rough 20 CY figure in note_1."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Rock excavation – west side of foundation dig",
+      "reason": "During excavation, the crew hit rock on the west side of the dig. Your contract (Section 2.3, Site conditions) prices excavation for ordinary soil only and excludes rock removal, which is charged per cubic yard. The excavation operator's tickets show 11.5 cubic yards of rock removed. This change order bills for that quantity. The records don't say whether this added time to the schedule.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "EXC-ROCK",
+          "quantity": 11.5,
+          "unit": "CY",
+          "area": "Foundation – west side of dig",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Hit rock on the west side of the dig."
+            },
+            {
+              "source": "site_note",
+              "id": "note_2",
+              "quote": "Correction on the west side rock: the operator's tickets add up to 11.5 cubic yards, not 20."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_2_3",
+              "quote": "Excavation is priced for ordinary soil. Removal of rock or unsuitable soil is excluded and will be charged per cubic yard."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5960,
+    "outputTokens": 824,
+    "listCostUsd": 0.048622200000000004,
+    "latencyMs": 7110
+  }
+}

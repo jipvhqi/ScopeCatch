@@ -1,0 +1,67 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Remove and replace rotted subfloor along tub wall, 4 ft x 9 ft (36 SF)",
+        "decision": "billable",
+        "explanation": "No estimate line covers subfloor work (est_maple_v1_1 to v1_9), and clause 3.4 says repair of rot found after demolition is not included and will be priced as a change order. No existing change order covers it."
+      }
+    ],
+    "questions": [
+      "Before the new subfloor goes down, were the joists under the rotted section along the tub wall checked for rot?"
+    ],
+    "change_order": {
+      "title": "Rotted subfloor replacement along tub wall",
+      "reason": "After demolition, we found rotted subfloor along the tub wall in the primary bath. A 4 ft by 9 ft section (36 SF) has to be removed and replaced with new 3/4 in. plywood. Your contract assumes the framing and subfloor are sound. Section 3.4 says repair of rot found after demolition isn't included and will be priced as a change order. This change order covers the plywood and the labor to remove and replace it. Under section 5.2, we need your written approval before we start this work.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "SUBFLR-PLY",
+          "quantity": 36,
+          "unit": "SF",
+          "area": "Primary bath floor, along tub wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted along the tub wall. The piece that has to come out and be replaced is 4 ft by 9 ft."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "Repair of rot, mold, or structural damage found after demolition is not included and will be priced as a change order."
+            }
+          ]
+        },
+        {
+          "code": "SUBFLR-LAB",
+          "quantity": 36,
+          "unit": "SF",
+          "area": "Primary bath floor, along tub wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted along the tub wall. The piece that has to come out and be replaced is 4 ft by 9 ft."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "Repair of rot, mold, or structural damage found after demolition is not included and will be priced as a change order."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6715,
+    "outputTokens": 1030,
+    "listCostUsd": 0.0587822,
+    "latencyMs": 8489
+  }
+}

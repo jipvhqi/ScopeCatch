@@ -1,0 +1,54 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Third round of design revisions brings design time to 27.5 hours",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_1 and clause 1.2 cover up to 24 design hours and two rounds of revisions, and clause 1.2 says more hours are billed at the hourly rate. Total design time is now 27.5 hours, so 3.5 hours are over the included amount. No change order covers them."
+      }
+    ],
+    "questions": [
+      "The third revision round took 5 hours, but only 3.5 of those hours go past the 24 included hours. Clause 1.2 includes only two rounds of revisions. Do you want to bill all 5 hours of the third round, rather than just the 3.5 hours over 24? This change order bills 3.5 hours, which is the amount clause 1.2 clearly allows."
+    ],
+    "change_order": {
+      "title": "Additional design hours: third revision round",
+      "reason": "Your agreement includes up to 24 design hours and two rounds of revisions. At your request, we did a third round of revisions, which took 5 hours. That brought total design time to 27.5 hours. Under section 1.2, hours over the included 24 are billed at the hourly rate, so this change order covers the extra 3.5 hours.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "DSGN-HR",
+          "quantity": 3.5,
+          "unit": "HR",
+          "area": "Living room",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Lee asked for a third round of revisions. It took 5 hours, which brings design time to 27.5 hours in total."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_harbor_1_2",
+              "quote": "The fee covers up to 24 design hours and two rounds of revisions. More hours are billed at the hourly rate."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_1",
+              "quote": "Interior design services"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5466,
+    "outputTokens": 1127,
+    "listCostUsd": 0.0507302,
+    "latencyMs": 9821
+  }
+}

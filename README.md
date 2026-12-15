@@ -2,8 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 5 of 7 done. The agent works, and the web app covers the whole loop: add notes and photos, run the
-> agent, answer its questions, and approve or reject what it drafts. More evals and CI come next.
+> **Status:** step 6 of 7 done. The agent works, the web app covers the whole loop, and evals run in CI. Deployment files,
+> a design doc and a demo script come next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -71,6 +71,7 @@ kept. `npm run db:reset` deletes uploaded photos. Reviewing a project sends its 
 npm run eval                    # replays saved replies: free, offline, no login needed
 npm run eval -- --new           # calls the model only for cases with no saved reply
 npm run eval -- --live          # calls the model again for every case
+npm run eval:ab                 # compares two versions of the agent, from saved results
 npm run eval:schedule           # checks that lost days are found and put on the right task
 npm run eval:contract           # checks that the right contract clauses are found
 npm run eval:memory             # checks that useful past jobs are found
@@ -79,17 +80,18 @@ npm run eval -- --no-memory     # the billing cases without past jobs, for compa
 
 | Billing eval | Model | Passed | Tokens in / out | Equivalent API list price |
 |---|---|---|---|---|
-| 2026-12-16 | claude-opus-5-5, medium effort | 30 of 30, twice | 260,349 / 34,648 | $0.99 to $2.13 |
-| 2026-12-16, without past jobs | claude-opus-5-5, medium effort | 27 of 30 | 241,288 / 32,542 | $1.94 |
+| 2026-12-16 | claude-opus-5-5, medium effort | 40 of 40 | 326,983 / 43,756 | $1.55 |
+| 2026-12-16, without past jobs | claude-opus-5-5, medium effort | 37 of 40 | 300,684 / 40,311 | $2.42 |
 
 Prices vary between runs mostly because of prompt caching. The schedule eval passed 14 of 14 in two runs (claude-opus-5-5, low effort).
 
 Each billing case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
-invented. Read this result for what it is: two runs, on 30 cases written by the same author as the prompt and the sample
-data. Six are repeats of the long-contract cases, run through the section-picking path.
+invented. In a separate test of consistency, the agent passed all 40 cases three times over, 120 of 120 runs.
+
+Read this result for what it is: a perfect score on cases written by the same author as the prompt and the sample data.
+It means these cases no longer show where the agent fails, not that it never does. Six are repeats of the long-contract cases, run through the section-picking path.
 Four cases use photos: two real public-domain pictures and two drawn whiteboards
-([sources](packages/agent/evals/photos/SOURCES.md)). It shows that the agent works, not how often it would be right on real jobs. Step 6 adds harder cases and
-repeated runs. Replay checks the code around the model; only a live run tests the model.
+([sources](packages/agent/evals/photos/SOURCES.md)). It shows that the agent works, not how often it would be right on real jobs. The next cases should come from real notes it got wrong. Replay checks the code around the model; only a live run tests the model.
 Both modes share the saved section picks, so after a `--live` run, also run `npm run eval -- --no-memory --new`.
 
 ## Use it from Claude Code
@@ -126,6 +128,8 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 - **Contract retrieval was measured, not assumed.** Short contracts are sent whole. For long ones a small model picks
   sections, because it beat keyword and vector search: 24 of 24 notes covered, against 21 at best.
   [Details and limits](docs/contract-search.md).
+- **The model was chosen by a test with the rule set first.** Claude Sonnet 5.5 costs about half as much and passed 117 of
+  120 runs, but it always missed a lesson from a past job. Opus 5.5 stays. [Details](docs/ab-test.md).
 - **Past jobs use vector search, the opposite choice from contracts.** A history has no table of contents, and "have we
   seen this before?" is a question about similarity. Past jobs prompt questions but never justify a charge.
   [Details and limits](docs/project-memory.md).
@@ -191,5 +195,5 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
 4. [x] Photos, contract retrieval, schedule specialist, memory of past jobs
 5. [x] Web app: notes and photos, run the agent, review and approve, agent run view
-6. [ ] About 40 eval cases, A/B comparison, CI
+6. [x] 40 billing eval cases, repeated runs, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

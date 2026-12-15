@@ -1,0 +1,26 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Possible two recessed lights in upstairs hall",
+        "decision": "needs_information",
+        "explanation": "Recessed lights are not in the signed estimate (est_cedar_v1_1 to v1_7 cover only foundation, framing, roofing, windows and drywall), so they would be extra work under ELEC-CAN. But the note says Priya is only \"thinking about\" them and \"will let us know\", so nothing has been requested or approved yet. Clause 4.1 says owner-requested changes need a change order."
+      }
+    ],
+    "questions": [
+      "Has Priya (after talking with Tom) confirmed she wants the two recessed lights in the upstairs hall? If so, when did she confirm it, and is it still two lights?",
+      "If the lights go ahead, does any part of the work affect the schedule (for example, finishing electrical rough-in before drywall starts), and how many days would it add?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 5889,
+    "outputTokens": 546,
+    "listCostUsd": 0.0424942,
+    "latencyMs": 5598
+  }
+}

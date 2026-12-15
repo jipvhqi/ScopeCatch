@@ -1,0 +1,34 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Credit for two deleted bedroom windows (material)",
+        "decision": "not_billable",
+        "explanation": "Clause 4.3 credits owner-removed work only \"before materials are ordered\". The note says \"All the windows were delivered last Friday,\" so the contract doesn't require a material credit against est_cedar_v1_5. Any credit would depend on whether the supplier takes the windows back."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Delete two bedroom window openings: installation labor credit and infill of the openings",
+        "decision": "needs_information",
+        "explanation": "Clause 4.1 says removed openings require a change order. The note doesn't confirm that Priya made a final decision. It also doesn't say whether a credit is owed for the installation labor in est_cedar_v1_6 after ordering, or how much framing and drywall infill the openings would need. No quantities can be billed until these are answered."
+      }
+    ],
+    "questions": [
+      "Did Priya confirm she wants to drop the two bedroom windows, and was that work actually left out?",
+      "Will the supplier take back the two delivered windows, and is there a restocking fee? Has Priya been told that under clause 4.3 she gets no material credit for windows that were already delivered?",
+      "Under clause 4.3, should Priya get a credit for installation labor on the two windows that won't be installed (WIN-LAB, -2 EA)? The credit only applies to work removed before materials are ordered.",
+      "If the openings were already framed, how many square feet of framing infill (FRAME-LAB / FRAME-PKG) and added drywall (DRYWALL) are needed to close them? Will this add any work days?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6498,
+    "outputTokens": 1393,
+    "listCostUsd": 0.06430620000000001,
+    "latencyMs": 14346
+  }
+}

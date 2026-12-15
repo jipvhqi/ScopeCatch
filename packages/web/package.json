@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "vite build --logLevel warn && node server/main.ts",
+    "build": "vite build --logLevel warn",
+    "start": "npm run build && node server/main.ts",
     "dev": "vite",
     "test": "vitest run",
     "typecheck": "tsc -p ."

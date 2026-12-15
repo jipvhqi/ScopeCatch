@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Repaint whole living room (640 SF) in a darker green after painting was finished",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_5 covers one two-coat paint job of 640 SF, which the note says is finished. Clause 2.4 makes color changes free only before painting starts, so a repaint after completion is extra work."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Repaint living room walls in new color",
+      "reason": "The living room walls were painted as agreed, and all 640 sq ft was finished. Afterward, you asked for the whole room to be repainted in a darker green. Under section 2.4 of the contract, color changes are free only before painting starts. Repainting after the first job is done is extra work and isn't part of the original estimate. This change order covers two coats on the same 640 sq ft.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "PAINT-INT",
+          "quantity": 640,
+          "unit": "SF",
+          "area": "Living room walls",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Painting is finished, all 640 sq ft. Lee saw it tonight and wants the whole room repainted in a darker green."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_harbor_2_4",
+              "quote": "The client may change paint colors at no charge before painting starts."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6072,
+    "outputTokens": 832,
+    "listCostUsd": 0.049678200000000006,
+    "latencyMs": 7637
+  }
+}

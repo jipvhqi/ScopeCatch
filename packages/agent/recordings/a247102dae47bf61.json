@@ -1,0 +1,27 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Leveling a primary bath floor that is out 3/4 inch across 50 SF before tile",
+        "decision": "needs_information",
+        "explanation": "Clause 3.6 includes leveling up to 1/4 inch with tile installation at no added cost. The remaining 1/2 inch is beyond that and is not in the signed estimate (clause 3.1), so it can be billed. However, no catalog cost code covers floor leveling or self-leveling compound, so no line can be written yet."
+      }
+    ],
+    "questions": [
+      "Which cost code should we use to bill floor leveling beyond the 1/4 inch included under clause 3.6 (leveling compound material and labor, 50 SF, 3/4 inch out of level)? The catalog doesn't have a code for it.",
+      "Clause 5.2 requires the client's written approval before work begins. Did the client approve the extra leveling before it was done? The tile was scheduled to start on 2026-11-11.",
+      "Did we record the 3/4 inch measurements, with readings or photos, to show the client with the change order?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6715,
+    "outputTokens": 806,
+    "listCostUsd": 0.054302199999999995,
+    "latencyMs": 7924
+  }
+}

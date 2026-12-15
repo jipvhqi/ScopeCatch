@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node src/cli.ts",
     "eval": "node evals/run.ts",
+    "eval:ab": "node evals/compare.ts",
     "eval:schedule": "node evals/schedule/run.ts",
     "eval:memory": "node evals/memory/run.ts",
     "eval:contract": "node evals/retrieval/run.ts",

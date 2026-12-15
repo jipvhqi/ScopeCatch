@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Remove and replace rotted subfloor along tub wall, 4 ft x 9 ft (36 SF)",
+        "decision": "billable",
+        "explanation": "Subfloor replacement is not in the signed estimate (est_maple_v1_1 through _9). Clause 3.4 says repair of rot found after demolition is not included and will be priced as a change order. No existing change order covers it."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Rotted subfloor replacement along tub wall",
+      "reason": "During demolition, the crew found rotted subfloor along the tub wall. A 4 ft by 9 ft section (36 square feet) has to be removed and replaced with new 3/4 in. plywood. The estimate assumed the subfloor was sound. Under Section 3.4 of the contract, repairing rot found after demolition isn't included and is priced as a change order. Under Section 5.2, this change order needs your written approval before the work begins.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "SUBFLR-PLY",
+          "quantity": 36,
+          "unit": "SF",
+          "area": "Primary bath floor, along tub wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted along the tub wall. The piece that has to come out and be replaced is 4 ft by 9 ft."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "The estimate assumes sound framing and subfloor. Repair of rot, mold, or structural damage found after demolition is not included and will be priced as a change order."
+            }
+          ]
+        },
+        {
+          "code": "SUBFLR-LAB",
+          "quantity": 36,
+          "unit": "SF",
+          "area": "Primary bath floor, along tub wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Subfloor is rotted along the tub wall. The piece that has to come out and be replaced is 4 ft by 9 ft."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_4",
+              "quote": "The estimate assumes sound framing and subfloor. Repair of rot, mold, or structural damage found after demolition is not included and will be priced as a change order."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6029,
+    "outputTokens": 919,
+    "listCostUsd": 0.0510742,
+    "latencyMs": 7201
+  }
+}

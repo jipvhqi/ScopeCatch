@@ -3,7 +3,7 @@ import {
   finishRun, loadActor, RUN_DEADLINE_MS, RUN_LIMIT_MICROS, startRun, type Embedder, type RunStep, type WithDb,
 } from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
-import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
+import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type ModelRequest, type Provider } from "./gateway.ts";
 import { selectSections } from "./contract.ts";
 import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
 import { findDelays } from "./schedule.ts";
@@ -183,15 +183,16 @@ export async function reviewSchedule(options: RunOptions): Promise<ScheduleResul
 export async function reviewBilling(options: RunOptions & {
   /** "contents" treats the contract as too long to send whole. Used to test that path. */
   contract?: "auto" | "contents";
+  effort?: ModelRequest["effort"];
 }): Promise<BillingResult> {
-  const { projectId, model = DEFAULT_MODEL, contract = "auto", memory = true } = options;
+  const { projectId, model = DEFAULT_MODEL, contract = "auto", memory = true, effort = "medium" } = options;
   return withClient(options, async (client) => {
     const { metered, usage } = meter(options);
     const { records, images } = await gatherRecords(client, projectId, metered, contract, memory);
     const refusals: string[] = [];
     let prompt = records;
     for (;;) {
-      const reply = await generate(metered, { model, effort: "medium", system: SYSTEM, prompt, images }, reviewSchema);
+      const reply = await generate(metered, { model, effort, system: SYSTEM, prompt, images }, reviewSchema);
       const review = reply.output;
       if (!review.change_order) return { review, changeOrder: null, refusals, usage };
 

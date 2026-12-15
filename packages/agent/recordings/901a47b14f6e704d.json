@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Client asks to repaint the whole living room (640 SF) in a darker green after painting was finished",
+        "decision": "billable",
+        "explanation": "Estimate line est_harbor_v1_5 covers one 640 SF two-coat paint job, and that work is finished. Clause 2.4 makes color changes free only \"before painting starts\", so a repaint after completion is extra work."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Repaint living room in darker green",
+      "reason": "The painting in your signed estimate (640 sq ft, two coats) was finished on November 4. Afterward, Lee asked us to repaint the whole room in a darker green. Under section 2.4 of the contract, you can change paint colors at no charge only before painting starts. Because this request came after the painting was done, the second full repaint of the 640 sq ft is added work, and this change order covers it.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "PAINT-INT",
+          "quantity": 640,
+          "unit": "SF",
+          "area": "Living room walls",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Painting is finished, all 640 sq ft. Lee saw it tonight and wants the whole room repainted in a darker green."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_harbor_2_4",
+              "quote": "The client may change paint colors at no charge before painting starts."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5469,
+    "outputTokens": 814,
+    "listCostUsd": 0.044494200000000005,
+    "latencyMs": 7372
+  }
+}

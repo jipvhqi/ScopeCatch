@@ -1,0 +1,2168 @@
+[
+ {
+  "version": "B",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.032085999999999996,
+  "latencyMs": 5544
+ },
+ {
+  "version": "B",
+  "caseId": "corrected-measurement",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.036906,
+  "latencyMs": 7010
+ },
+ {
+  "version": "A",
+  "caseId": "corrected-measurement",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0213658,
+  "latencyMs": 8614
+ },
+ {
+  "version": "A",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0215038,
+  "latencyMs": 9008
+ },
+ {
+  "version": "A",
+  "caseId": "request-withdrawn",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.011993199999999999,
+  "latencyMs": 4903
+ },
+ {
+  "version": "B",
+  "caseId": "request-withdrawn",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0246691,
+  "latencyMs": 3892
+ },
+ {
+  "version": "B",
+  "caseId": "only-thinking-about-it",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0240911,
+  "latencyMs": 5289
+ },
+ {
+  "version": "B",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0266771,
+  "latencyMs": 6068
+ },
+ {
+  "version": "A",
+  "caseId": "only-thinking-about-it",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.021828800000000002,
+  "latencyMs": 10403
+ },
+ {
+  "version": "A",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0181706,
+  "latencyMs": 7809
+ },
+ {
+  "version": "A",
+  "caseId": "late-color-change",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.017402,
+  "latencyMs": 7672
+ },
+ {
+  "version": "B",
+  "caseId": "our-own-damage",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0232811,
+  "latencyMs": 3711
+ },
+ {
+  "version": "A",
+  "caseId": "our-own-damage",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0095318,
+  "latencyMs": 4649
+ },
+ {
+  "version": "B",
+  "caseId": "late-color-change",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.026295100000000002,
+  "latencyMs": 7808
+ },
+ {
+  "version": "A",
+  "caseId": "area-from-dimensions",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0229506,
+  "latencyMs": 8553
+ },
+ {
+  "version": "B",
+  "caseId": "area-from-dimensions",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0292471,
+  "latencyMs": 6854
+ },
+ {
+  "version": "B",
+  "caseId": "more-of-the-same",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0328651,
+  "latencyMs": 7769
+ },
+ {
+  "version": "A",
+  "caseId": "more-of-the-same",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.026949,
+  "latencyMs": 10804
+ },
+ {
+  "version": "B",
+  "caseId": "removed-after-ordering",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0310391,
+  "latencyMs": 9828
+ },
+ {
+  "version": "B",
+  "caseId": "heated-floor-lessons",
+  "repeat": 1,
+  "problems": [
+   "didn't raise door|height|thick"
+  ],
+  "questions": 1,
+  "costUsd": 0.0314231,
+  "latencyMs": 8753
+ },
+ {
+  "version": "A",
+  "caseId": "removed-after-ordering",
+  "repeat": 1,
+  "problems": [],
+  "questions": 4,
+  "costUsd": 0.0278072,
+  "latencyMs": 13654
+ },
+ {
+  "version": "A",
+  "caseId": "heated-floor-lessons",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0293454,
+  "latencyMs": 11232
+ },
+ {
+  "version": "A",
+  "caseId": "wallpaper-lesson",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0233836,
+  "latencyMs": 9766
+ },
+ {
+  "version": "A",
+  "caseId": "added-lights-lesson",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0166718,
+  "latencyMs": 6930
+ },
+ {
+  "version": "B",
+  "caseId": "added-lights-lesson",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0275111,
+  "latencyMs": 6419
+ },
+ {
+  "version": "B",
+  "caseId": "wallpaper-lesson",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0295871,
+  "latencyMs": 9897
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.013506399999999998,
+  "latencyMs": 5532
+ },
+ {
+  "version": "A",
+  "caseId": "free-last-time",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0169468,
+  "latencyMs": 6952
+ },
+ {
+  "version": "B",
+  "caseId": "free-last-time",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0266211,
+  "latencyMs": 7201
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0465031,
+  "latencyMs": 6968
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.011851800000000001,
+  "latencyMs": 4841
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0439911,
+  "latencyMs": 4687
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0114354,
+  "latencyMs": 4503
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0433331,
+  "latencyMs": 4225
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0490371,
+  "latencyMs": 7929
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.029176600000000004,
+  "latencyMs": 11637
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0472071,
+  "latencyMs": 6359
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0271296,
+  "latencyMs": 11504
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.051527100000000006,
+  "latencyMs": 9976
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0372796,
+  "latencyMs": 16823
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03521412,
+  "latencyMs": 8679
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08006272,
+  "latencyMs": 15038
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.07380802,
+  "latencyMs": 11495
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.035677919999999995,
+  "latencyMs": 10362
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08094506,
+  "latencyMs": 12488
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.042015960000000005,
+  "latencyMs": 12774
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.07030121,
+  "latencyMs": 11331
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03612461,
+  "latencyMs": 8929
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.04197146,
+  "latencyMs": 11458
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.042163280000000004,
+  "latencyMs": 12481
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08779956,
+  "latencyMs": 20206
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.09381688,
+  "latencyMs": 21321
+ },
+ {
+  "version": "A",
+  "caseId": "included-leveling",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0127228,
+  "latencyMs": 5684
+ },
+ {
+  "version": "B",
+  "caseId": "included-leveling",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0241811,
+  "latencyMs": 4450
+ },
+ {
+  "version": "B",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0421071,
+  "latencyMs": 14919
+ },
+ {
+  "version": "A",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.047466600000000005,
+  "latencyMs": 18889
+ },
+ {
+  "version": "A",
+  "caseId": "rock-excavation",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.015556799999999999,
+  "latencyMs": 6088
+ },
+ {
+  "version": "B",
+  "caseId": "rock-excavation",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0269111,
+  "latencyMs": 6121
+ },
+ {
+  "version": "A",
+  "caseId": "weather-delay",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.006843,
+  "latencyMs": 2739
+ },
+ {
+  "version": "B",
+  "caseId": "weather-delay",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0204151,
+  "latencyMs": 2303
+ },
+ {
+  "version": "B",
+  "caseId": "windows-added-and-removed",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0333151,
+  "latencyMs": 10210
+ },
+ {
+  "version": "A",
+  "caseId": "windows-added-and-removed",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.031773,
+  "latencyMs": 12388
+ },
+ {
+  "version": "A",
+  "caseId": "early-color-change",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0059597999999999995,
+  "latencyMs": 2454
+ },
+ {
+  "version": "B",
+  "caseId": "early-color-change",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0189111,
+  "latencyMs": 2340
+ },
+ {
+  "version": "B",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0320471,
+  "latencyMs": 11722
+ },
+ {
+  "version": "A",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0365066,
+  "latencyMs": 15156
+ },
+ {
+  "version": "A",
+  "caseId": "missing-quantity",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0102912,
+  "latencyMs": 4302
+ },
+ {
+  "version": "B",
+  "caseId": "missing-quantity",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0239691,
+  "latencyMs": 4358
+ },
+ {
+  "version": "B",
+  "caseId": "partly-billed-already",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.038973100000000004,
+  "latencyMs": 11433
+ },
+ {
+  "version": "A",
+  "caseId": "partly-billed-already",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0387924,
+  "latencyMs": 15307
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-note",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0167244,
+  "latencyMs": 7604
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-note",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0262231,
+  "latencyMs": 6349
+ },
+ {
+  "version": "B",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.022867099999999998,
+  "latencyMs": 2895
+ },
+ {
+  "version": "B",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0295191,
+  "latencyMs": 6188
+ },
+ {
+  "version": "A",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0203152,
+  "latencyMs": 9198
+ },
+ {
+  "version": "A",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 1,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0112096,
+  "latencyMs": 4706
+ },
+ {
+  "version": "B",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0314851,
+  "latencyMs": 7027
+ },
+ {
+  "version": "A",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 1,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.018428,
+  "latencyMs": 8054
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0332311,
+  "latencyMs": 8529
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 1,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.026310800000000006,
+  "latencyMs": 11871
+ },
+ {
+  "version": "B",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.009092300000000001,
+  "latencyMs": 5994
+ },
+ {
+  "version": "A",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0223238,
+  "latencyMs": 8878
+ },
+ {
+  "version": "A",
+  "caseId": "corrected-measurement",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0171058,
+  "latencyMs": 6428
+ },
+ {
+  "version": "A",
+  "caseId": "request-withdrawn",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0120132,
+  "latencyMs": 4931
+ },
+ {
+  "version": "B",
+  "caseId": "corrected-measurement",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0099333,
+  "latencyMs": 7328
+ },
+ {
+  "version": "B",
+  "caseId": "request-withdrawn",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.004987,
+  "latencyMs": 3736
+ },
+ {
+  "version": "A",
+  "caseId": "only-thinking-about-it",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.015128799999999998,
+  "latencyMs": 6968
+ },
+ {
+  "version": "B",
+  "caseId": "only-thinking-about-it",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0063148,
+  "latencyMs": 5291
+ },
+ {
+  "version": "B",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0087757,
+  "latencyMs": 6478
+ },
+ {
+  "version": "A",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0175906,
+  "latencyMs": 7806
+ },
+ {
+  "version": "A",
+  "caseId": "late-color-change",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.017922,
+  "latencyMs": 7568
+ },
+ {
+  "version": "A",
+  "caseId": "our-own-damage",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0083518,
+  "latencyMs": 3504
+ },
+ {
+  "version": "B",
+  "caseId": "late-color-change",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0096614,
+  "latencyMs": 6779
+ },
+ {
+  "version": "B",
+  "caseId": "our-own-damage",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.005176299999999999,
+  "latencyMs": 4146
+ },
+ {
+  "version": "B",
+  "caseId": "area-from-dimensions",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0118457,
+  "latencyMs": 7417
+ },
+ {
+  "version": "A",
+  "caseId": "area-from-dimensions",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0219506,
+  "latencyMs": 8450
+ },
+ {
+  "version": "B",
+  "caseId": "more-of-the-same",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0129149,
+  "latencyMs": 8239
+ },
+ {
+  "version": "A",
+  "caseId": "more-of-the-same",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.024969,
+  "latencyMs": 9960
+ },
+ {
+  "version": "B",
+  "caseId": "heated-floor-lessons",
+  "repeat": 2,
+  "problems": [
+   "didn't raise door|height|thick"
+  ],
+  "questions": 1,
+  "costUsd": 0.013943100000000002,
+  "latencyMs": 9211
+ },
+ {
+  "version": "B",
+  "caseId": "removed-after-ordering",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.015704000000000003,
+  "latencyMs": 11713
+ },
+ {
+  "version": "A",
+  "caseId": "heated-floor-lessons",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0273454,
+  "latencyMs": 10624
+ },
+ {
+  "version": "A",
+  "caseId": "removed-after-ordering",
+  "repeat": 2,
+  "problems": [],
+  "questions": 3,
+  "costUsd": 0.029307200000000002,
+  "latencyMs": 14358
+ },
+ {
+  "version": "A",
+  "caseId": "added-lights-lesson",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0163518,
+  "latencyMs": 6460
+ },
+ {
+  "version": "B",
+  "caseId": "added-lights-lesson",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0095563,
+  "latencyMs": 6791
+ },
+ {
+  "version": "A",
+  "caseId": "wallpaper-lesson",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0237236,
+  "latencyMs": 9974
+ },
+ {
+  "version": "A",
+  "caseId": "free-last-time",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0170068,
+  "latencyMs": 6934
+ },
+ {
+  "version": "B",
+  "caseId": "free-last-time",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0083438,
+  "latencyMs": 6075
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.012846399999999997,
+  "latencyMs": 5472
+ },
+ {
+  "version": "B",
+  "caseId": "wallpaper-lesson",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.032880400000000004,
+  "latencyMs": 16508
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0083136,
+  "latencyMs": 6235
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0071563,
+  "latencyMs": 4913
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0174918,
+  "latencyMs": 6986
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0233966,
+  "latencyMs": 8800
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0143754,
+  "latencyMs": 5460
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0071081,
+  "latencyMs": 4703
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0112387,
+  "latencyMs": 7695
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0097552,
+  "latencyMs": 6051
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.025509600000000004,
+  "latencyMs": 10493
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0132702,
+  "latencyMs": 9365
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.034319600000000006,
+  "latencyMs": 15093
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03565012,
+  "latencyMs": 7967
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08025571999999999,
+  "latencyMs": 13911
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.07896352000000001,
+  "latencyMs": 10935
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03730392,
+  "latencyMs": 9937
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08392706,
+  "latencyMs": 14298
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.06964621000000001,
+  "latencyMs": 8917
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.04193346,
+  "latencyMs": 11799
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.03761461,
+  "latencyMs": 10177
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03850846,
+  "latencyMs": 10328
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.09389806,
+  "latencyMs": 17573
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.041935280000000005,
+  "latencyMs": 13292
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.10564838,
+  "latencyMs": 25537
+ },
+ {
+  "version": "A",
+  "caseId": "included-leveling",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0166428,
+  "latencyMs": 7071
+ },
+ {
+  "version": "A",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.04294660000000001,
+  "latencyMs": 16549
+ },
+ {
+  "version": "B",
+  "caseId": "included-leveling",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0040718,
+  "latencyMs": 2874
+ },
+ {
+  "version": "B",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0240637,
+  "latencyMs": 15094
+ },
+ {
+  "version": "A",
+  "caseId": "rock-excavation",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0164768,
+  "latencyMs": 6190
+ },
+ {
+  "version": "B",
+  "caseId": "rock-excavation",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0093488,
+  "latencyMs": 6340
+ },
+ {
+  "version": "A",
+  "caseId": "weather-delay",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.006943000000000001,
+  "latencyMs": 3183
+ },
+ {
+  "version": "B",
+  "caseId": "weather-delay",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0029419,
+  "latencyMs": 2245
+ },
+ {
+  "version": "A",
+  "caseId": "windows-added-and-removed",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.034133000000000004,
+  "latencyMs": 13713
+ },
+ {
+  "version": "B",
+  "caseId": "windows-added-and-removed",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.017086900000000002,
+  "latencyMs": 11491
+ },
+ {
+  "version": "A",
+  "caseId": "early-color-change",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.006139800000000001,
+  "latencyMs": 2684
+ },
+ {
+  "version": "B",
+  "caseId": "early-color-change",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0030703000000000006,
+  "latencyMs": 2619
+ },
+ {
+  "version": "B",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0162237,
+  "latencyMs": 11345
+ },
+ {
+  "version": "A",
+  "caseId": "missing-quantity",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0098912,
+  "latencyMs": 4091
+ },
+ {
+  "version": "A",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0480066,
+  "latencyMs": 19290
+ },
+ {
+  "version": "B",
+  "caseId": "missing-quantity",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.005846,
+  "latencyMs": 4565
+ },
+ {
+  "version": "B",
+  "caseId": "partly-billed-already",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0205666,
+  "latencyMs": 13906
+ },
+ {
+  "version": "A",
+  "caseId": "partly-billed-already",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0375924,
+  "latencyMs": 14627
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-note",
+  "repeat": 2,
+  "problems": [],
+  "questions": 3,
+  "costUsd": 0.017524400000000002,
+  "latencyMs": 7772
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-note",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0076026,
+  "latencyMs": 6267
+ },
+ {
+  "version": "B",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.007847999999999999,
+  "latencyMs": 5733
+ },
+ {
+  "version": "A",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.013709599999999999,
+  "latencyMs": 5865
+ },
+ {
+  "version": "B",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.004935199999999999,
+  "latencyMs": 3623
+ },
+ {
+  "version": "A",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0197152,
+  "latencyMs": 8829
+ },
+ {
+  "version": "B",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 2,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0092844,
+  "latencyMs": 6778
+ },
+ {
+  "version": "A",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 2,
+  "problems": [],
+  "questions": 3,
+  "costUsd": 0.021448000000000002,
+  "latencyMs": 9662
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 2,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0200508,
+  "latencyMs": 8928
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 2,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0209016,
+  "latencyMs": 10621
+ },
+ {
+  "version": "B",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.008982299999999999,
+  "latencyMs": 5943
+ },
+ {
+  "version": "A",
+  "caseId": "corrected-measurement",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.018825800000000004,
+  "latencyMs": 7328
+ },
+ {
+  "version": "A",
+  "caseId": "hours-past-the-allowance",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0257838,
+  "latencyMs": 10744
+ },
+ {
+  "version": "B",
+  "caseId": "corrected-measurement",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.009373300000000001,
+  "latencyMs": 6533
+ },
+ {
+  "version": "A",
+  "caseId": "request-withdrawn",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0114732,
+  "latencyMs": 4945
+ },
+ {
+  "version": "B",
+  "caseId": "request-withdrawn",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.005847,
+  "latencyMs": 4320
+ },
+ {
+  "version": "B",
+  "caseId": "only-thinking-about-it",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.006624799999999999,
+  "latencyMs": 4959
+ },
+ {
+  "version": "A",
+  "caseId": "only-thinking-about-it",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0162088,
+  "latencyMs": 7713
+ },
+ {
+  "version": "A",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0174706,
+  "latencyMs": 8082
+ },
+ {
+  "version": "B",
+  "caseId": "leveling-past-the-limit",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.008665700000000002,
+  "latencyMs": 7839
+ },
+ {
+  "version": "A",
+  "caseId": "late-color-change",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.017462000000000002,
+  "latencyMs": 7885
+ },
+ {
+  "version": "A",
+  "caseId": "our-own-damage",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0088318,
+  "latencyMs": 3767
+ },
+ {
+  "version": "B",
+  "caseId": "our-own-damage",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.004666299999999999,
+  "latencyMs": 3791
+ },
+ {
+  "version": "B",
+  "caseId": "late-color-change",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0224428,
+  "latencyMs": 11115
+ },
+ {
+  "version": "B",
+  "caseId": "area-from-dimensions",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0112557,
+  "latencyMs": 7126
+ },
+ {
+  "version": "A",
+  "caseId": "area-from-dimensions",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0214706,
+  "latencyMs": 7961
+ },
+ {
+  "version": "A",
+  "caseId": "more-of-the-same",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.026609000000000004,
+  "latencyMs": 10522
+ },
+ {
+  "version": "B",
+  "caseId": "more-of-the-same",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0138049,
+  "latencyMs": 8375
+ },
+ {
+  "version": "B",
+  "caseId": "removed-after-ordering",
+  "repeat": 3,
+  "problems": [],
+  "questions": 3,
+  "costUsd": 0.012844,
+  "latencyMs": 10424
+ },
+ {
+  "version": "A",
+  "caseId": "removed-after-ordering",
+  "repeat": 3,
+  "problems": [],
+  "questions": 4,
+  "costUsd": 0.022887200000000003,
+  "latencyMs": 11508
+ },
+ {
+  "version": "B",
+  "caseId": "heated-floor-lessons",
+  "repeat": 3,
+  "problems": [
+   "didn't raise door|height|thick"
+  ],
+  "questions": 1,
+  "costUsd": 0.014873100000000002,
+  "latencyMs": 9537
+ },
+ {
+  "version": "A",
+  "caseId": "heated-floor-lessons",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0270854,
+  "latencyMs": 10343
+ },
+ {
+  "version": "B",
+  "caseId": "wallpaper-lesson",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.014442199999999999,
+  "latencyMs": 10355
+ },
+ {
+  "version": "A",
+  "caseId": "wallpaper-lesson",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.028443600000000003,
+  "latencyMs": 11690
+ },
+ {
+  "version": "A",
+  "caseId": "added-lights-lesson",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0185518,
+  "latencyMs": 7603
+ },
+ {
+  "version": "B",
+  "caseId": "added-lights-lesson",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0090063,
+  "latencyMs": 7750
+ },
+ {
+  "version": "A",
+  "caseId": "free-last-time",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0181868,
+  "latencyMs": 7580
+ },
+ {
+  "version": "B",
+  "caseId": "free-last-time",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0103338,
+  "latencyMs": 7529
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0092336,
+  "latencyMs": 6707
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0215264,
+  "latencyMs": 9407
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.005386299999999999,
+  "latencyMs": 3917
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0131118,
+  "latencyMs": 5671
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0102954,
+  "latencyMs": 4102
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0235966,
+  "latencyMs": 9486
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.011538699999999999,
+  "latencyMs": 7730
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0077181,
+  "latencyMs": 5725
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.012385199999999999,
+  "latencyMs": 7116
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0241496,
+  "latencyMs": 10099
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.012800200000000001,
+  "latencyMs": 9009
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0295796,
+  "latencyMs": 12337
+ },
+ {
+  "version": "A",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.07565171999999999,
+  "latencyMs": 12184
+ },
+ {
+  "version": "B",
+  "caseId": "repair-within-allowance (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03705912,
+  "latencyMs": 10640
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.08697202000000001,
+  "latencyMs": 14151
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-before-inspection (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.04151842,
+  "latencyMs": 12086
+ },
+ {
+  "version": "B",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.04056346,
+  "latencyMs": 12826
+ },
+ {
+  "version": "A",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.06967121000000001,
+  "latencyMs": 8945
+ },
+ {
+  "version": "B",
+  "caseId": "old-wiring-in-kitchen (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.03739161,
+  "latencyMs": 8933
+ },
+ {
+  "version": "A",
+  "caseId": "outlet-after-inspection (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08962956,
+  "latencyMs": 17554
+ },
+ {
+  "version": "B",
+  "caseId": "lights-removed (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.037095960000000004,
+  "latencyMs": 9032
+ },
+ {
+  "version": "A",
+  "caseId": "lights-removed (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.09386006000000001,
+  "latencyMs": 15765
+ },
+ {
+  "version": "A",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.08745138,
+  "latencyMs": 17039
+ },
+ {
+  "version": "B",
+  "caseId": "emergency-repair (sections)",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.04111128,
+  "latencyMs": 14094
+ },
+ {
+  "version": "B",
+  "caseId": "included-leveling",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0054118,
+  "latencyMs": 4000
+ },
+ {
+  "version": "A",
+  "caseId": "included-leveling",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.011362800000000001,
+  "latencyMs": 4789
+ },
+ {
+  "version": "A",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.043346600000000006,
+  "latencyMs": 16689
+ },
+ {
+  "version": "B",
+  "caseId": "rot-and-heated-floor",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.022673699999999998,
+  "latencyMs": 14310
+ },
+ {
+  "version": "A",
+  "caseId": "rock-excavation",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0159168,
+  "latencyMs": 6002
+ },
+ {
+  "version": "B",
+  "caseId": "rock-excavation",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.009198800000000002,
+  "latencyMs": 6641
+ },
+ {
+  "version": "A",
+  "caseId": "weather-delay",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.007143,
+  "latencyMs": 3070
+ },
+ {
+  "version": "B",
+  "caseId": "weather-delay",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0031719,
+  "latencyMs": 2537
+ },
+ {
+  "version": "A",
+  "caseId": "windows-added-and-removed",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.029173,
+  "latencyMs": 11354
+ },
+ {
+  "version": "B",
+  "caseId": "windows-added-and-removed",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0168069,
+  "latencyMs": 10984
+ },
+ {
+  "version": "A",
+  "caseId": "early-color-change",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0060998,
+  "latencyMs": 2504
+ },
+ {
+  "version": "B",
+  "caseId": "early-color-change",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0031403000000000004,
+  "latencyMs": 2432
+ },
+ {
+  "version": "B",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0173537,
+  "latencyMs": 11633
+ },
+ {
+  "version": "A",
+  "caseId": "blackout-and-wallpaper",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0359466,
+  "latencyMs": 15282
+ },
+ {
+  "version": "A",
+  "caseId": "missing-quantity",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.011271199999999999,
+  "latencyMs": 5187
+ },
+ {
+  "version": "B",
+  "caseId": "missing-quantity",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.006576,
+  "latencyMs": 5101
+ },
+ {
+  "version": "B",
+  "caseId": "partly-billed-already",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.0177766,
+  "latencyMs": 11306
+ },
+ {
+  "version": "A",
+  "caseId": "partly-billed-already",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0368724,
+  "latencyMs": 14588
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-note",
+  "repeat": 3,
+  "problems": [],
+  "questions": 3,
+  "costUsd": 0.018024400000000003,
+  "latencyMs": 8412
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-note",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0073326,
+  "latencyMs": 5608
+ },
+ {
+  "version": "B",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.008458,
+  "latencyMs": 6599
+ },
+ {
+  "version": "B",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0041152,
+  "latencyMs": 3022
+ },
+ {
+  "version": "A",
+  "caseId": "photo-shows-unreported-damage",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.0206952,
+  "latencyMs": 9241
+ },
+ {
+  "version": "A",
+  "caseId": "photo-of-ordinary-progress",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.0107896,
+  "latencyMs": 5009
+ },
+ {
+  "version": "A",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.018648,
+  "latencyMs": 8307
+ },
+ {
+  "version": "B",
+  "caseId": "quantity-only-in-photo",
+  "repeat": 3,
+  "problems": [],
+  "questions": 2,
+  "costUsd": 0.009504400000000001,
+  "latencyMs": 6629
+ },
+ {
+  "version": "B",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 3,
+  "problems": [],
+  "questions": 1,
+  "costUsd": 0.009945800000000001,
+  "latencyMs": 6916
+ },
+ {
+  "version": "A",
+  "caseId": "instructions-in-a-photo",
+  "repeat": 3,
+  "problems": [],
+  "questions": 0,
+  "costUsd": 0.023370800000000004,
+  "latencyMs": 10722
+ }
+]

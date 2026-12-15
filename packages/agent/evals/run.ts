@@ -11,14 +11,14 @@ import { eq } from "drizzle-orm";
 import { addSitePhoto, draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
 import { recordedEmbedder } from "./embeddings.ts";
 import { reviewBilling } from "../src/agent.ts";
-import { claudeCli, DEFAULT_MODEL, recording, recordMissing, replay, type Provider } from "../src/gateway.ts";
+import { claudeCli, DEFAULT_MODEL, recording, recordMissing, replay, type ModelRequest, type Provider } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
 import { score } from "./score.ts";
 
 const RECORDINGS = fileURLToPath(new URL("../recordings", import.meta.url));
 const CONCURRENCY = 3;
 
-export async function runCase(testCase: EvalCase, provider: Provider, model = DEFAULT_MODEL, memory = true) {
+export async function runCase(testCase: EvalCase, provider: Provider, model = DEFAULT_MODEL, memory = true, effort?: ModelRequest["effort"]) {
   const { db, close } = await openDb(); // a fresh in-memory database per case
   try {
     await resetAndSeed(db);
@@ -35,7 +35,7 @@ export async function runCase(testCase: EvalCase, provider: Provider, model = DE
       });
     }
     if (existing) await draftChangeOrder(db, actor, projectId, existing);
-    const result = await reviewBilling({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model, contract: testCase.contract ?? "auto", memory, embed: recordedEmbedder });
+    const result = await reviewBilling({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model, contract: testCase.contract ?? "auto", memory, embed: recordedEmbedder, ...(effort && { effort }) });
     return { result, problems: score(testCase, result) };
   } finally {
     await close();

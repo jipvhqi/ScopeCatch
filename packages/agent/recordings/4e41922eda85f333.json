@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Reset 6 SF of floor tile cracked by contractor's plumber",
+        "decision": "not_billable",
+        "explanation": "Our own plumber cracked the tile, so this is rework to fix our damage, not a change to the scope. Floor tile and tile setting are already in the estimate (est_maple_v1_3, est_maple_v1_5). Under clause 3.1 the client pays only for the listed scope, and nothing in the contract makes the client pay for damage the contractor causes."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6032,
+    "outputTokens": 314,
+    "listCostUsd": 0.0389982,
+    "latencyMs": 3354
+  }
+}
