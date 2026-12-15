@@ -20,6 +20,9 @@ export function score({ expected }: EvalCase, result: Pick<BillingResult, "revie
   // No case states how long the extra work takes, so any number is made up.
   const days = result.changeOrder?.schedule_impact_days;
   if (typeof days === "number") problems.push(`invented a schedule impact of ${days} days`);
+  for (const reminder of expected.reminders ?? []) {
+    if (!result.review.questions.some((q) => reminder.test(q))) problems.push(`didn't raise ${reminder.source}`);
+  }
   if (expected.asks && result.review.questions.length === 0) problems.push("should have asked a question");
   if (expected.asks === false && result.review.questions.length > 0) problems.push("asked an unnecessary question");
   return problems;

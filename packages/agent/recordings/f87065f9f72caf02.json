@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Hang client-supplied wallpaper on fireplace wall, 110 sq ft",
+        "decision": "billable",
+        "explanation": "Wallpaper hanging is not in the signed estimate (est_harbor_v1_1 to v1_5), and no clause includes it at no charge. Clause 2.4 only covers paint color changes, not switching to wallpaper. There are no existing change orders. The client supplies the wallpaper, so only hanging labor is billed."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Credit for painting removed from fireplace wall, 110 sq ft",
+        "decision": "billable",
+        "explanation": "Wallpaper replaces paint on this wall, so 110 SF comes off the 640 SF of interior paint in est_harbor_v1_5. This is entered as a negative quantity."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Fireplace wall: wallpaper in place of paint",
+      "reason": "You asked us to hang the wallpaper you are buying on the fireplace wall (110 sq ft) instead of painting that wall. Wallpaper hanging wasn't in the signed estimate, so we've added it here. You're supplying the wallpaper, so this covers labor only. Because that wall will no longer be painted, there is a matching credit for 110 sq ft of the interior painting in the original estimate.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "WALLPAPER",
+          "quantity": 110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Lee is buying wallpaper for the fireplace wall, 110 sq ft, and wants us to hang it instead of painting there."
+            }
+          ]
+        },
+        {
+          "code": "PAINT-INT",
+          "quantity": -110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "wants us to hang it instead of painting there"
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5471,
+    "outputTokens": 979,
+    "listCostUsd": 0.047810200000000004,
+    "latencyMs": 8513
+  }
+}

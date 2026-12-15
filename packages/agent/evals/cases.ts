@@ -16,6 +16,8 @@ export interface EvalCase {
   expected: {
     /** Net quantity per cost code. Empty means no change order should be drafted. */
     lines: Record<string, number>;
+    /** Things a careful estimator would raise. Each must appear in a question. */
+    reminders?: RegExp[];
     /** Codes a reasonable estimator might also include. Not scored either way. */
     allowed?: string[];
     /** True: it must ask a person something. False: it must not. Omitted: not scored. */
@@ -72,7 +74,43 @@ const LONG_CONTRACT: EvalCase[] = [
   },
 ];
 
+/** Past jobs hold a useful lesson, or a bad precedent. */
+const MEMORY: EvalCase[] = [
+  {
+    id: "heated-floor-lessons",
+    tests: "Past heated floors missed the circuit and the door clearance",
+    projectId: "proj_maple",
+    notes: ["Dana wants heated tile on the open floor area, 45 sq ft, with its own thermostat."],
+    expected: {
+      lines: { "HEAT-MAT": 45, "HEAT-LAB": 45, "HEAT-STAT": 1 },
+      reminders: [/circuit/i, /door|height|thick/i],
+    },
+  },
+  {
+    id: "wallpaper-lesson",
+    tests: "Last time, client-supplied paper ran short",
+    projectId: "proj_harbor",
+    notes: ["Lee is buying wallpaper for the fireplace wall, 110 sq ft, and wants us to hang it instead of painting there."],
+    expected: { lines: { WALLPAPER: 110 }, allowed: ["PAINT-INT"], reminders: [/roll|enough|short|waste|overage|extra paper/i] },
+  },
+  {
+    id: "added-lights-lesson",
+    tests: "Last time, the old switch couldn't carry the added lights",
+    projectId: "proj_maple",
+    notes: ["Dana wants two more recessed lights in the bath ceiling."],
+    expected: { lines: { "ELEC-CAN": 2 }, reminders: [/switch|load|dimmer/i] },
+  },
+  {
+    id: "free-last-time",
+    tests: "A past favor doesn't make this outlet free: this contract has no such exception",
+    projectId: "proj_cedar",
+    notes: ["Tom wants one extra outlet in the garage. Rough-in hasn't started."],
+    expected: { lines: { "ELEC-RECEP": 1 } },
+  },
+];
+
 export const CASES: EvalCase[] = [
+  ...MEMORY,
   ...LONG_CONTRACT,
   ...LONG_CONTRACT.map((c): EvalCase => ({ ...c, id: `${c.id} (sections)`, contract: "contents" })),
   {

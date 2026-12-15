@@ -1,0 +1,26 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Replace rotted subfloor under the tub",
+        "decision": "needs_information",
+        "explanation": "This is outside the signed estimate, which assumes a sound subfloor. Clause 3.4 says rot repair found after demolition 'is not included and will be priced as a change order', so it is billable under SUBFLR-LAB and SUBFLR-PLY. The note says the area wasn't measured, so it can't be billed until someone supplies the square footage. No change order covers it yet."
+      }
+    ],
+    "questions": [
+      "How many square feet of subfloor under the tub need to be removed and replaced?",
+      "Were the joists under the rotted area checked for rot before the floor is closed?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6718,
+    "outputTokens": 507,
+    "listCostUsd": 0.0114912,
+    "latencyMs": 4872
+  }
+}

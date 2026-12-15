@@ -6,15 +6,17 @@
     "findings": [
       {
         "record_id": "note_1",
-        "summary": "Owner requested one added receptacle by the window seat after rough-in inspection passed",
+        "summary": "Owner requested one added receptacle by the window seat after rough-in inspection",
         "decision": "billable",
-        "explanation": "This is an added outlet on top of the 14 receptacles in est_birch_v1_6. Clause 7.5 waives the charge only when the request comes before rough-in inspection, and the note says inspection had already passed. Clause 7.2 requires a signed change order before the work starts."
+        "explanation": "This outlet is in addition to the 14 receptacles in est_birch_v1_6. Clause 7.5 waives up to 2 added receptacles only when the owner asks before rough-in inspection, and this request came the day after that inspection passed. It is extra work under clauses 7.1 and 7.2."
       }
     ],
-    "questions": [],
+    "questions": [
+      "Are the walls at the window seat already drywalled? If so, how many square feet of drywall patching will adding this outlet need?"
+    ],
     "change_order": {
       "title": "Added receptacle at window seat",
-      "reason": "After the rough-in inspection passed, Morgan asked for one more outlet by the window seat. The signed estimate includes 14 receptacles. Section 7.5 of the contract waives the charge for up to 2 added receptacles only when they are requested before the rough-in inspection. This request came after it, so the outlet is extra work under Sections 7.1 and 7.2. Please sign this change order before the outlet is installed.",
+      "reason": "On November 4 you asked for one more outlet by the window seat. That was after the electrical rough-in inspection had passed. The contract adds up to 2 outlets at no charge only when they are requested before that inspection, so this outlet is extra work. Under the contract, this change order must be signed before the work starts. No added time has been recorded for this change.",
       "schedule_impact_days": null,
       "lines": [
         {
@@ -49,9 +51,9 @@
     }
   },
   "usage": {
-    "inputTokens": 8689,
-    "outputTokens": 976,
-    "listCostUsd": 0.0734942,
-    "latencyMs": 8482
+    "inputTokens": 11645,
+    "outputTokens": 1120,
+    "listCostUsd": 0.024736599999999997,
+    "latencyMs": 9810
   }
 }

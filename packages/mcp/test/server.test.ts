@@ -142,7 +142,7 @@ describe("approval gate", () => {
   it("gives the agent no approve tool", async () => {
     const { client } = await connect("user_owner");
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toHaveLength(14);
+    expect(names).toHaveLength(15);
     expect(names.filter((name) => /approve|reject|reopen|apply|dismiss/.test(name))).toEqual([]);
   });
 

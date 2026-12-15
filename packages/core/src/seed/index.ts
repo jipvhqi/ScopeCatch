@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../db/client.ts";
 import * as s from "../db/schema.ts";
 import { linesFromCatalog } from "../pricing.ts";
+import { HISTORY } from "./history.ts";
 import { COST_ITEMS, ORG, OTHER_ORG, PROJECTS, USERS } from "./data.ts";
 
 /** Wipes all data, then loads the demo projects. IDs are stable across runs. */
@@ -11,6 +12,10 @@ export async function resetAndSeed(db: Db): Promise<void> {
     await tx.insert(s.orgs).values([ORG, OTHER_ORG]);
     await tx.insert(s.users).values(USERS);
     await tx.insert(s.costItems).values(COST_ITEMS);
+
+    await tx.insert(s.pastJobs).values(HISTORY.map(([key, job, closedOn, situation, handling, outcome]) => ({
+      id: `past_${key}`, orgId: ORG.id, job, closedOn, situation, handling, outcome,
+    })));
 
     const catalog = COST_ITEMS.map((item) => ({ ...item, unit: item.unit as string }));
     const unitByCode = new Map(COST_ITEMS.map((item) => [item.code, item.unit]));

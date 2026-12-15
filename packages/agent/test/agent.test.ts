@@ -1,5 +1,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { listAudit, listChangeOrders, openDb, resetAndSeed, type WithDb } from "@scopecatch/core";
+import {
+  approveChangeOrder, listAudit, listChangeOrders, loadActor, openDb, rejectChangeOrder, resetAndSeed, searchPastJobs,
+  sendChangeOrder, type Embedder, type WithDb,
+} from "@scopecatch/core";
+import { HISTORY } from "../../core/src/seed/history.ts";
 import { CASES } from "../evals/cases.ts";
 import { score } from "../evals/score.ts";
 import { reviewBilling, reviewProject, reviewSchedule, type BillingResult } from "../src/agent.ts";
@@ -37,7 +41,7 @@ function scripted(...outputs: unknown[]) {
   };
   return { provider, requests };
 }
-const run = (provider: Provider) => reviewBilling({ withDb, userId: "user_pm", projectId: "proj_maple", provider });
+const run = (provider: Provider) => reviewBilling({ memory: false, withDb, userId: "user_pm", projectId: "proj_maple", provider });
 
 const REAL = "about 32 sq ft needs to come out";
 
@@ -83,6 +87,44 @@ describe("agent", () => {
   });
 });
 
+describe("memory", () => {
+  /** A stand-in for the real model: texts that share words get similar vectors. */
+  const embed: Embedder = async (texts) => texts.map((text) => {
+    const vector = new Array<number>(384).fill(0.001);
+    for (const word of text.toLowerCase().match(/[a-z]+/g) ?? []) {
+      vector[[...word].reduce((hash, c) => (hash * 31 + c.charCodeAt(0)) % 384, 7)]! += 1;
+    }
+    return vector;
+  });
+  const search = (query: string, orgId = "org_alder") => searchPastJobs(handle.db, orgId, embed, query, 3);
+
+  it("shows past jobs to the model without naming other clients' jobs", async () => {
+    const { provider, requests } = scripted(reviewWith(null));
+    await reviewBilling({ withDb, userId: "user_pm", projectId: "proj_maple", provider, embed });
+    expect(requests[0]!.prompt).toContain("<past_jobs>");
+    for (const [, job] of HISTORY) expect(requests[0]!.prompt).not.toContain(job);
+  });
+
+  it("remembers why a person rejected a change order, and keeps it within the company", async () => {
+    await run(scripted(reviewWith(REAL)).provider);
+    const person = await loadActor(handle.db, "user_pm", "human");
+    await rejectChangeOrder(handle.db, person, "co_maple_1", 1, "Client already paid for this");
+    const [best] = await search("Subfloor repair. Rot was found.");
+    expect(best).toMatchObject({
+      id: "past_co_maple_1", outcome: "not_billed", handling: "Rejected before sending: Client already paid for this",
+    });
+    expect(await search("Subfloor repair", "org_other")).toEqual([]);
+  });
+
+  it("remembers what was sent", async () => {
+    await run(scripted(reviewWith(REAL)).provider);
+    const person = await loadActor(handle.db, "user_pm", "human");
+    await approveChangeOrder(handle.db, person, "co_maple_1", 1);
+    await sendChangeOrder(handle.db, person, "co_maple_1");
+    expect((await search("Subfloor repair. Rot was found."))[0]).toMatchObject({ id: "past_co_maple_1", outcome: "billed" });
+  });
+});
+
 describe("gateway", () => {
   it("retries a failed call once, then gives up", async () => {
     let calls = 0;
@@ -99,7 +141,7 @@ describe("gateway", () => {
 });
 
 describe("schedule specialist", () => {
-  const options = { withDb, userId: "user_pm", projectId: "proj_cedar" };
+  const options = { withDb, userId: "user_pm", projectId: "proj_cedar", memory: false };
   const rain = {
     delays: [{
       note_id: "note_cedar_rain", task_id: "task_cedar_framing", added_work_days: 2, cause: "Rain",
@@ -138,7 +180,7 @@ describe("long contracts", () => {
 
   it("gives the model the chosen clauses and the titles of the rest", async () => {
     const { provider, requests } = scripted({ sections: ["6.2"] }, reviewWith(null));
-    await reviewBilling({ withDb, userId: "user_pm", projectId: "proj_birch", provider, contract: "contents" });
+    await reviewBilling({ withDb, userId: "user_pm", projectId: "proj_birch", provider, contract: "contents", memory: false });
     const prompt = requests[1]!.prompt;
     expect(prompt).toContain("Decay, insect damage"); // 6.2, chosen
     expect(prompt).toContain("up to 8 hours"); // 2.3, referenced by 6.2

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Two additional recessed lights in bath ceiling requested by client",
+        "decision": "billable",
+        "explanation": "Estimate line est_maple_v1_8 covers only 4 recessed lights in the primary bath ceiling. Under clause 3.1, work not listed in the estimate is excluded, and no existing change order covers these 2 extra lights."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Two additional recessed lights – primary bath ceiling",
+      "reason": "You asked for two more recessed lights in the bathroom ceiling. The signed estimate includes 4 recessed lights, and section 3.1 of the contract says work not listed in the estimate is excluded. So the two extra lights are added here. Section 5.2 requires your written approval of this change order before the work begins.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "ELEC-CAN",
+          "quantity": 2,
+          "unit": "EA",
+          "area": "Primary bath ceiling",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana wants two more recessed lights in the bath ceiling."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_maple_v1_8",
+              "quote": "Recessed light, installed"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6008,
+    "outputTokens": 650,
+    "listCostUsd": 0.0455262,
+    "latencyMs": 5609
+  }
+}

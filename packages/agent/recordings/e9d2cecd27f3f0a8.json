@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Client changed wall color from warm white to pale green before painting",
+        "decision": "not_billable",
+        "explanation": "Clause 2.4 lets the client change paint colors at no charge before painting starts, and the note says the painter had not started. The painting itself is already covered by estimate line est_harbor_v1_5 (640 SF interior paint)."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6061,
+    "outputTokens": 248,
+    "listCostUsd": 0.0061798,
+    "latencyMs": 2513
+  }
+}

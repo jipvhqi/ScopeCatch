@@ -1,0 +1,28 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [
+      {
+        "photo_id": "photo_cedar_1",
+        "shows": "A plywood floor deck with visible seams between sheets and rows of fastener marks, and a green hose running across the surface. Some dark streaks and scuff marks are on the plywood face."
+      }
+    ],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Main level floor deck installed; framing on schedule",
+        "decision": "not_billable",
+        "explanation": "Floor framing is part of the signed estimate. Labor is covered by est_cedar_v1_2 (Wall and floor framing labor, 2400 SF) and material by est_cedar_v1_3 (Framing lumber package). The note reports no change, and photo_cedar_1 shows ordinary work in progress that matches the note."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6810,
+    "outputTokens": 481,
+    "listCostUsd": 0.010989599999999999,
+    "latencyMs": 4677
+  }
+}

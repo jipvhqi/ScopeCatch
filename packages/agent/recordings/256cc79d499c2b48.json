@@ -1,0 +1,115 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Add two windows in the great room, same size as the others",
+        "decision": "billable",
+        "explanation": "The signed estimate covers 18 windows (est_cedar_v1_5 and est_cedar_v1_6). Clause 4.1 says owner-requested added openings require a change order. No change order exists yet."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Delete one garage window, not yet ordered",
+        "decision": "billable",
+        "explanation": "This is a credit against est_cedar_v1_5 and est_cedar_v1_6. Clause 4.1 covers removed openings, and clause 4.3 credits removed work at cost plus markup because the windows have not been ordered."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Possible extra framing for the two new great room openings",
+        "decision": "needs_information",
+        "explanation": "Framing is priced at 2400 SF (est_cedar_v1_2 and est_cedar_v1_3), and the note doesn't say whether the new openings need framing beyond that or how much. It can't be billed without a quantity."
+      }
+    ],
+    "questions": [
+      "Do the two new great room openings need framing beyond the signed 2400 SF, and if so, how many SF of framing labor and lumber?"
+    ],
+    "change_order": {
+      "title": "Great room windows added, garage window removed",
+      "reason": "During the framing walkthrough on November 4, you asked for two more windows in the great room, the same size as the others, and for one garage window to be removed. Under section 4.1 of the contract, adding or removing openings requires a change order. This change order adds the two windows and their installation. It also credits the garage window and its installation. Because that window had not been ordered yet, section 4.3 lets us credit it at cost plus markup.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "WIN-STD",
+          "quantity": 2,
+          "unit": "EA",
+          "area": "Great room",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "They want two more windows in the great room, same size as the others"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_4_1",
+              "quote": "Owner-requested changes to the approved plans, including added or removed openings, require a change order."
+            }
+          ]
+        },
+        {
+          "code": "WIN-LAB",
+          "quantity": 2,
+          "unit": "EA",
+          "area": "Great room",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "They want two more windows in the great room, same size as the others"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_4_1",
+              "quote": "Owner-requested changes to the approved plans, including added or removed openings, require a change order."
+            }
+          ]
+        },
+        {
+          "code": "WIN-STD",
+          "quantity": -1,
+          "unit": "EA",
+          "area": "Garage",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "want to delete one window in the garage. Windows have not been ordered yet."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_4_3",
+              "quote": "Work removed by the owner before materials are ordered is credited at cost plus markup."
+            }
+          ]
+        },
+        {
+          "code": "WIN-LAB",
+          "quantity": -1,
+          "unit": "EA",
+          "area": "Garage",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "want to delete one window in the garage. Windows have not been ordered yet."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_4_3",
+              "quote": "Work removed by the owner before materials are ordered is credited at cost plus markup."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6527,
+    "outputTokens": 1640,
+    "listCostUsd": 0.034113,
+    "latencyMs": 13700
+  }
+}

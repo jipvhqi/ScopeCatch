@@ -5,6 +5,7 @@ import type { Db, DbLike } from "./db/client.ts";
 import { changeOrderLines, changeOrders, costItems, projects, type Citation } from "./db/schema.ts";
 import { formatCents } from "./money.ts";
 import { linesFromCatalog, priceDocument } from "./pricing.ts";
+import { remember } from "./memory.ts";
 import { containsQuote } from "./quotes.ts";
 import { getProject, getProjectRecords, getSignedEstimate, listCatalog } from "./queries.ts";
 
@@ -105,8 +106,11 @@ export function approveChangeOrder(db: Db, actor: Actor, id: string, revision: n
 export function rejectChangeOrder(db: Db, actor: Actor, id: string, revision: number, reason: string) {
   return audited(db, actor, "change_order.reject", id, async (tx) => {
     requirePermission(actor, "approve");
-    requireDraftAt(await mustGet(tx, actor.orgId, id), revision);
+    const current = await mustGet(tx, actor.orgId, id);
+    requireDraftAt(current, revision);
     await tx.update(changeOrders).set({ status: "void" }).where(eq(changeOrders.id, id));
+    // Why a person said no is the most useful thing to remember.
+    if (reason.trim()) await remember(tx, actor.orgId, current, `Rejected before sending: ${reason.trim()}`, "not_billed");
     return outcome(await mustGet(tx, actor.orgId, id), { reason });
   });
 }
@@ -144,6 +148,8 @@ export function sendChangeOrder(db: Db, actor: Actor, id: string) {
       );
     }
     await tx.update(changeOrders).set({ status: "sent" }).where(eq(changeOrders.id, id));
+    const work = current.lines.map((l) => `${l.description} (${l.quantityMilli / 1000} ${l.unit})`).join(", ");
+    await remember(tx, actor.orgId, current, `Sent to the client: ${work}.`, "billed");
     return outcome(await mustGet(tx, actor.orgId, id), { simulated: true });
   });
 }

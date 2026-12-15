@@ -1,0 +1,85 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Client added electric heated floor (45 SF) with its own thermostat",
+        "decision": "billable",
+        "explanation": "The signed estimate covers porcelain floor tile and tile setting (est_maple_v1_3, est_maple_v1_5) but no floor heating. Clause 3.1 says work not listed in the estimate is excluded, and no change order covers it."
+      }
+    ],
+    "questions": [
+      "Does the heated floor need a new dedicated 20A circuit or other electrical work? No site note says so. If it does, how many circuits?"
+    ],
+    "change_order": {
+      "title": "Add heated floor to primary bath",
+      "reason": "You asked for heated tile on the open floor area of the primary bath, about 45 sq ft, with its own thermostat. Floor heating isn't part of the signed estimate. Under section 3.1 of the contract, work not listed in the estimate is excluded. This change order adds the heating mat, the installation labor and the thermostat. Under section 5.2, we need your written approval before this work begins.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "HEAT-MAT",
+          "quantity": 45,
+          "unit": "SF",
+          "area": "Primary bath floor (open area)",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana wants heated tile on the open floor area, 45 sq ft, with its own thermostat."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
+            }
+          ]
+        },
+        {
+          "code": "HEAT-LAB",
+          "quantity": 45,
+          "unit": "SF",
+          "area": "Primary bath floor (open area)",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana wants heated tile on the open floor area, 45 sq ft, with its own thermostat."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
+            }
+          ]
+        },
+        {
+          "code": "HEAT-STAT",
+          "quantity": 1,
+          "unit": "EA",
+          "area": "Primary bath",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana wants heated tile on the open floor area, 45 sq ft, with its own thermostat."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6019,
+    "outputTokens": 1084,
+    "listCostUsd": 0.0542942,
+    "latencyMs": 8736
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Emergency replacement of 60 SF of wet drywall in the living room after a pipe burst",
+        "decision": "billable",
+        "explanation": "Estimate line est_birch_v1_8 covers drywall only in the 'Remodeled rooms', and the note says the living room is not a room being worked in. Clause 7.4 (Emergency work) lets the contractor do work needed to prevent immediate property damage without prior approval and bill it afterward as a change order. The 2.3 allowance covers small carpentry repairs, not drywall."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Shutting off the burst pipe, cutting out the wet drywall, and any repair to the pipe itself",
+        "decision": "needs_information",
+        "explanation": "This is also emergency work under clause 7.4 and is outside the estimate, but the note gives no hours for the shut-off or cut-out labor (DEMO-HR is billed in HR). It also doesn't say whether the pipe was repaired, by whom, or how much work that took. No quantity can be billed until these are known."
+      }
+    ],
+    "questions": [
+      "How many labor hours did the crew spend shutting off the burst pipe and cutting out the 60 SF of wet drywall in the living room? These could be billed as DEMO-HR under clause 7.4.",
+      "Was the burst living-room pipe itself repaired? If so, who did it and what work and quantities were involved? The catalog has no pipe-repair code, so tell us how it should be billed.",
+      "Was the replaced living-room drywall also primed or painted? If so, how many SF? The note says only that it was cut out and replaced."
+    ],
+    "change_order": {
+      "title": "Emergency drywall replacement – living room pipe burst",
+      "reason": "On November 4, 2026, an old pipe in the living room ceiling burst overnight. We didn't touch that pipe, and the living room isn't part of the remodel. To prevent further water damage, our crew shut off the water and right away cut out and replaced 60 square feet of wet drywall. Section 7.4 of the contract lets us do emergency work like this without prior approval and bill it afterward as a change order. The drywall in the signed estimate covers only the remodeled rooms, so this work is extra.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "DRYWALL",
+          "quantity": 60,
+          "unit": "SF",
+          "area": "Living room ceiling",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "An old pipe in the living room ceiling burst overnight. Not one we touched, and not a room we're working in. Shut it off, then cut out and replaced 60 sq ft of wet drywall right away."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_birch_7_4",
+              "quote": "Contractor may do work needed to prevent injury or immediate property damage without prior approval and will bill it afterward as a change order."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_birch_v1_8",
+              "quote": "Remodeled rooms"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 8614,
+    "outputTokens": 1770,
+    "listCostUsd": 0.0887742,
+    "latencyMs": 15752
+  }
+}

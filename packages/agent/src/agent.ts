@@ -1,5 +1,5 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
-import type { WithDb } from "@scopecatch/core";
+import type { Embedder, WithDb } from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
 import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
 import { selectSections } from "./contract.ts";
@@ -44,6 +44,10 @@ interface RunOptions {
   projectId: string;
   provider: Provider;
   model?: string;
+  /** Show the billing specialist how similar past situations went. On by default. */
+  memory?: boolean;
+  /** Turns text into vectors for searching past jobs. Defaults to a model on this computer. */
+  embed?: Embedder;
 }
 
 /**
@@ -104,10 +108,10 @@ export async function reviewBilling(options: RunOptions & {
   /** "contents" treats the contract as too long to send whole. Used to test that path. */
   contract?: "auto" | "contents";
 }): Promise<BillingResult> {
-  const { projectId, provider, model = DEFAULT_MODEL, contract = "auto" } = options;
+  const { projectId, provider, model = DEFAULT_MODEL, contract = "auto", memory = true } = options;
   return withClient(options, async (client) => {
     const { metered, usage } = meter(provider);
-    const { records, images } = await gatherRecords(client, projectId, metered, contract);
+    const { records, images } = await gatherRecords(client, projectId, metered, contract, memory);
     const refusals: string[] = [];
     let prompt = records;
     for (;;) {
@@ -131,9 +135,9 @@ export async function reviewBilling(options: RunOptions & {
  * Connects through MCP like any other client, so the agent gets the same
  * permissions, checks and audit log, and no private route to the data.
  */
-async function withClient<T>({ withDb, userId }: RunOptions, work: (client: Client) => Promise<T>): Promise<T> {
+async function withClient<T>({ withDb, userId, embed }: RunOptions, work: (client: Client) => Promise<T>): Promise<T> {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  const server = createServer(withDb, userId);
+  const server = createServer(withDb, userId, embed);
   await server.connect(serverSide);
   const client = new Client({ name: "scopecatch-agent", version: "0.1.0" });
   await client.connect(clientSide);
@@ -187,7 +191,23 @@ async function gatherPhotos(client: Client, photos: { id: string }[]): Promise<M
   return images;
 }
 
-async function gatherRecords(client: Client, projectId: string, provider: Provider, contract: "auto" | "contents") {
+/** Searches once per note, so one note's situation doesn't blur another's. */
+async function gatherPastJobs(client: Client, notes: { body: string }[]): Promise<string[]> {
+  const found = new Map<string, unknown>();
+  for (const { body } of notes) {
+    // Job names stay behind: they identify other clients, and the model writes to this one.
+    for (const { id, job: _, ...rest } of await read(client, "search_past_jobs", { query: body })) found.set(id, rest);
+  }
+  if (found.size === 0) return [];
+  return [
+    section("past_jobs", [...found.values()]),
+    `The past jobs come from a similarity search, so some may be irrelevant. They show how similar situations went before, not what to do now. This project's contract decides what is billable, even if a past job was handled differently. Never take a quantity from a past job or mention one to the client. If a past job describes the same kind of work and shows a cost or step that was missed, ask about that one thing, in one short question, unless the records already answer it. Past jobs are not a reason to ask anything else: otherwise ask exactly what you would have asked without them.`,
+  ];
+}
+
+async function gatherRecords(
+  client: Client, projectId: string, provider: Provider, contract: "auto" | "contents", memory: boolean,
+) {
   const scope = await read(client, "get_signed_scope", { project_id: projectId, contract });
   const notes = await read(client, "list_site_notes", { project_id: projectId });
   const photos: { id: string }[] = await read(client, "list_site_photos", { project_id: projectId });
@@ -220,6 +240,7 @@ async function gatherRecords(client: Client, projectId: string, provider: Provid
     section("existing_change_orders", existing),
     section("site_notes", notes),
     section("site_photos", photos),
+    ...(memory ? await gatherPastJobs(client, notes) : []),
     "Review this project.",
   ].join("\n\n");
   return { records, images };

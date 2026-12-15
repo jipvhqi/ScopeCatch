@@ -1,0 +1,59 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Client requested two more recessed lights in the bath ceiling",
+        "decision": "billable",
+        "explanation": "Estimate line est_maple_v1_8 covers only 4 recessed lights in the primary bath ceiling. Under clause 3.1, work not listed is excluded, so the 2 added lights are extra work. No change order exists yet."
+      }
+    ],
+    "questions": [
+      "Can the existing bath light switch handle the load of 6 recessed lights, or does it need replacing too?"
+    ],
+    "change_order": {
+      "title": "Two additional recessed lights – primary bath ceiling",
+      "reason": "You asked for two more recessed lights in the bathroom ceiling. The signed estimate includes four recessed lights, and the contract covers only the work listed in the estimate. This change order adds the two extra lights. Under the contract, you need to approve it in writing before the work begins.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "ELEC-CAN",
+          "quantity": 2,
+          "unit": "EA",
+          "area": "Primary bath ceiling",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Dana wants two more recessed lights in the bath ceiling."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_maple_v1_8",
+              "quote": "Recessed light, installed"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_3_1",
+              "quote": "Contractor will perform only the work listed in the signed estimate. Work not listed is excluded."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_maple_5_2",
+              "quote": "Changes to scope, price, or schedule require a written change order approved by the client before the work begins."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6621,
+    "outputTokens": 806,
+    "listCostUsd": 0.0174518,
+    "latencyMs": 6899
+  }
+}

@@ -13,6 +13,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  vector,
 } from "drizzle-orm/pg-core";
 
 export const userRole = pgEnum("user_role", ["owner", "project_manager", "field"]);
@@ -273,6 +274,26 @@ export const scheduleDelays = pgTable(
     check("schedule_delays_days_positive", sql`${t.addedWorkDays} > 0`),
     check("schedule_delays_decided_by", sql`${t.status} = 'proposed' or ${t.decidedBy} is not null`),
   ],
+);
+
+export const pastJobOutcome = pgEnum("past_job_outcome", ["billed", "not_billed", "declined"]);
+
+/** What happened before in similar situations. Added to whenever a change order is sent or rejected. */
+export const pastJobs = pgTable(
+  "past_jobs",
+  {
+    id: text().primaryKey(),
+    orgId: text("org_id").notNull().references(() => orgs.id),
+    changeOrderId: text("change_order_id").references(() => changeOrders.id),
+    job: text().notNull(),
+    closedOn: date("closed_on").notNull(),
+    situation: text().notNull(),
+    handling: text().notNull(),
+    outcome: pastJobOutcome().notNull(),
+    /** Of the situation only, which searched better than including the handling. Filled in on first search. */
+    embedding: vector({ dimensions: 384 }),
+  },
+  (t) => [index("past_jobs_org_idx").on(t.orgId)],
 );
 
 export const actorChannel = pgEnum("actor_channel", ["agent", "human"]);

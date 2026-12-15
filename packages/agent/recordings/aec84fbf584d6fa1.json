@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Sistered three termite-damaged studs in hall bath wall, 5 hours",
+        "decision": "not_billable",
+        "explanation": "Clause 6.2 makes hidden insect damage extra work, but only subject to the Section 2.3 allowance. Clause 2.3 includes up to 8 hours of small carpentry repairs in the price. The note says this is the first repair logged, and 5 hours is within that limit. The other 3 hours are still available."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 8682,
+    "outputTokens": 351,
+    "listCostUsd": 0.0609382,
+    "latencyMs": 3670
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Sistered three termite-damaged studs in hall bath wall, 5 hours",
+        "decision": "not_billable",
+        "explanation": "This is hidden damage under clause 6.2, which counts against the small repairs allowance in clause 2.3. That allowance includes up to 8 hours at no charge. The note says this is the first small repair logged, so these 5 hours fit within the allowance and leave 3 hours. Only hours beyond 8 can be billed as a change order."
+      }
+    ],
+    "questions": [
+      "Before the hall bath wall was closed, was the framing around the three sistered studs checked for termite damage, including the plates and the neighboring studs?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 11694,
+    "outputTokens": 773,
+    "listCostUsd": 0.0178064,
+    "latencyMs": 7764
+  }
+}

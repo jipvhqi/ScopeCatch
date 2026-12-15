@@ -3,27 +3,27 @@
   "effort": "low",
   "output": {
     "sections": [
-      "1.3",
-      "1.4",
-      "2.1",
-      "2.2",
-      "2.3",
-      "2.5",
-      "3.1",
-      "3.2",
-      "5.2",
-      "6.6",
-      "7.1",
-      "7.2",
-      "7.3",
-      "7.5",
-      "7.6"
+      "1.3 Order of precedence: determines which contract terms control if documents conflict.",
+      "1.4 Definitions: defines key terms such as scope, change, and extra work that the billing rules depend on.",
+      "2.1 Scope of work: establishes whether a new outlet by the window seat is already included in the base work.",
+      "2.2 Incidental work: may cover small additions like one outlet that are included in the contract price.",
+      "2.3 Small repairs allowance: may cover a minor electrical addition within a set allowance, which would be an exception to billing.",
+      "2.5 Items excluded: may expressly exclude electrical work or new outlets from the scope.",
+      "3.1 Contract price: sets the base price and how any added work is priced against it.",
+      "5.3 Inspector-required upgrades: may apply if the new outlet triggers a code requirement, which could change who pays.",
+      "6.6 Existing wiring: may govern whether adding an outlet to existing wiring is a changed condition billable as extra work.",
+      "7.1 Extra work: the main rule for whether an added outlet is billable as a change.",
+      "7.2 Owner-requested changes: directly covers Morgan's request and how it is priced and approved.",
+      "7.3 Credits: may apply if removing or changing other work offsets the cost of the new outlet.",
+      "7.5 Small changes waived: may waive billing for minor changes such as a single outlet, which is an exception to charging.",
+      "7.6 Disputed changes: may apply if the owner disputes charges for the new outlet.",
+      "3.2 Payment schedule: may determine when a billable outlet addition is invoiced."
     ]
   },
   "usage": {
     "inputTokens": 1918,
-    "outputTokens": 853,
-    "listCostUsd": 0.0007035,
-    "latencyMs": 4543
+    "outputTokens": 1043,
+    "listCostUsd": 0.00054086,
+    "latencyMs": 5506
   }
 }

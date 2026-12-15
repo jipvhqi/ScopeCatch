@@ -1,0 +1,37 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [
+      {
+        "photo_id": "photo_maple_1",
+        "shows": "Close-up of the outside of the house at a roof corner. The asphalt shingles are worn and curl or sag over the edge, with leaves and debris on the roof. White-painted rafter tails and siding are below, with trees and sky behind. No plumbing or electrical rough-in work is visible."
+      }
+    ],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Rough-in inspection passed",
+        "decision": "not_billable",
+        "explanation": "A passed inspection is part of the rough-in work already priced in est_maple_v1_2 (plumbing rough-in) and est_maple_v1_8 (recessed lights). It adds no work or time."
+      },
+      {
+        "record_id": "photo_maple_1",
+        "summary": "Worn, sagging asphalt shingles at a roof corner (not mentioned in any note)",
+        "decision": "needs_information",
+        "explanation": "Roofing isn't in the signed estimate, and clause 3.1 excludes anything not listed. But no note mentions roof work or a client request, and a quantity can't be taken from a photo. The photo also doesn't show the rough-in that note_1 says is attached."
+      }
+    ],
+    "questions": [
+      "Does the client want the roof at the corner shown in photo_maple_1 repaired or reshingled? If so, how many squares (SQ), and is there a written change order approved by the client under clause 5.2?",
+      "note_1 says a photo of the passed rough-in inspection is attached, but photo_maple_1 shows the roof outside. Was the wrong photo attached?"
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 7638,
+    "outputTokens": 1364,
+    "listCostUsd": 0.0288152,
+    "latencyMs": 13206
+  }
+}

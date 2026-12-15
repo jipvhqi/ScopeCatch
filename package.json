@@ -15,6 +15,7 @@
     "agent": "npm start -w @scopecatch/agent --",
     "eval": "npm run eval -w @scopecatch/agent --",
     "eval:schedule": "npm run eval:schedule -w @scopecatch/agent --",
+    "eval:memory": "npm run eval:memory -w @scopecatch/agent --",
     "eval:contract": "npm run eval:contract -w @scopecatch/agent --",
     "mcp": "npm start -w @scopecatch/mcp"
   }

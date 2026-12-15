@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Two rain days stopped framing",
+        "decision": "not_billable",
+        "explanation": "Clause 2.5 (Weather delays) says delays caused by weather extend the schedule but do not change the contract price. Framing is already covered by est_cedar_v1_2 and est_cedar_v1_3."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 6477,
+    "outputTokens": 235,
+    "listCostUsd": 0.0060030000000000005,
+    "latencyMs": 2393
+  }
+}

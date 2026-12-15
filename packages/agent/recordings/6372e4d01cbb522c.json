@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Owner asked for one more receptacle by the window seat",
+        "decision": "not_billable",
+        "explanation": "Clause 7.5 waives the charge for up to 2 receptacles the Owner adds before the rough-in inspection. The note says \"Rough-in inspection is next week,\" so the request came before the inspection. This is the only added receptacle in the records, so it uses 1 of the 2 free receptacles."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 10718,
+    "outputTokens": 507,
+    "listCostUsd": 0.0803462,
+    "latencyMs": 4812
+  }
+}

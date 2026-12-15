@@ -7,6 +7,8 @@ export * from "./change-orders.ts";
 export * from "./photos.ts";
 export * from "./schedule.ts";
 export * from "./delays.ts";
+export * from "./embed.ts";
+export * from "./memory.ts";
 export * from "./db/client.ts";
 export * from "./db/local.ts";
 export * as schema from "./db/schema.ts";

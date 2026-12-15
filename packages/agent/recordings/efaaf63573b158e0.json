@@ -1,0 +1,68 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Hang client-supplied wallpaper on fireplace wall, 110 sq ft",
+        "decision": "billable",
+        "explanation": "The signed estimate has no wallpaper line. The only wall-finish line is est_harbor_v1_5, interior paint. No contract clause includes hanging at no charge, and no change order covers it. The client is buying the paper, so only hanging labor is billed."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Credit for paint removed from the fireplace wall, 110 sq ft",
+        "decision": "billable",
+        "explanation": "The client asked for wallpaper instead of paint on this wall, which reduces est_harbor_v1_5 (640 SF interior paint) by 110 SF. This removes paint from the wall, which is different from the free color change in clause 2.4."
+      }
+    ],
+    "questions": [
+      "If Lee's wallpaper runs short and the hanger has to come back, will that extra trip be billed to the client?"
+    ],
+    "change_order": {
+      "title": "Fireplace wall: client-supplied wallpaper instead of paint",
+      "reason": "You asked us to hang wallpaper that you are buying on the fireplace wall (110 sq ft) instead of painting it. This change adds the labor to hang the wallpaper. It also credits the paint for those 110 sq ft, since that wall will no longer be painted. You are buying the wallpaper, so it is not included here.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "WALLPAPER",
+          "quantity": 110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Lee is buying wallpaper for the fireplace wall, 110 sq ft, and wants us to hang it instead of painting there."
+            }
+          ]
+        },
+        {
+          "code": "PAINT-INT",
+          "quantity": -110,
+          "unit": "SF",
+          "area": "Living room fireplace wall",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "wants us to hang it instead of painting there"
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_harbor_v1_5",
+              "quote": "Interior paint, two coats"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 6080,
+    "outputTokens": 1179,
+    "listCostUsd": 0.0248036,
+    "latencyMs": 10279
+  }
+}

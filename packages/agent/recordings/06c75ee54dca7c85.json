@@ -1,0 +1,57 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Owner-requested added receptacle by the window seat",
+        "decision": "billable",
+        "explanation": "Estimate line est_birch_v1_6 covers 14 receptacles in the kitchen and baths only, so this outlet is extra. The free allowance in clause 7.5 applies only to requests made before the rough-in inspection, and this request came after it passed. Clause 7.2 requires a signed change order before the work starts."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Added receptacle at window seat",
+      "reason": "After the rough-in inspection passed, you asked for one more outlet by the window seat. The signed estimate includes receptacles only in the kitchen and baths. The contract adds up to 2 outlets at no charge only when they are requested before the rough-in inspection, so this one is extra work. Under the contract, this change order must be signed before the outlet is installed.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "ELEC-RECEP",
+          "quantity": 1,
+          "unit": "EA",
+          "area": "Window seat",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Rough-in inspection passed yesterday. Morgan now wants one more outlet by the window seat."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_birch_7_5",
+              "quote": "Contractor will not charge for an Owner-requested addition of up to 2 electrical receptacles if it is requested before rough-in inspection."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_birch_7_2",
+              "quote": "Any addition, removal, or substitution requested by the Owner requires a change order signed before the work starts."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_birch_v1_6",
+              "quote": "Receptacle, installed"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 8694,
+    "outputTokens": 859,
+    "listCostUsd": 0.07119420000000001,
+    "latencyMs": 7100
+  }
+}

@@ -2,7 +2,7 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 4 of 7, in progress. Billing and schedule specialists work. Project memory comes next.
+> **Status:** step 4 of 7 done. The agent reads notes, photos, long contracts and past jobs. The web app comes next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -40,6 +40,9 @@ delay, which moves nothing until you apply it:
 npm run review -- delay_cedar_1     # shows which dates would move, then asks
 ```
 
+The billing specialist also sees how similar past jobs went, so it can ask about things that were missed before. The
+first run downloads a small search model (about 33 MB) into `.data/models`. After that, the search runs offline.
+
 ### Add site photos
 
 ```sh
@@ -58,20 +61,24 @@ npm run eval -- --new           # calls the model only for cases with no saved r
 npm run eval -- --live          # calls the model again for every case
 npm run eval:schedule           # checks that lost days are found and put on the right task
 npm run eval:contract           # checks that the right contract clauses are found
+npm run eval:memory             # checks that useful past jobs are found
+npm run eval -- --no-memory     # the billing cases without past jobs, for comparison
 ```
 
 | Billing eval | Model | Passed | Tokens in / out | Equivalent API list price |
 |---|---|---|---|---|
-| 2026-12-16 | claude-opus-5-5, medium effort | 26 of 26 | 216,985 / 29,221 | $1.75 |
+| 2026-12-16 | claude-opus-5-5, medium effort | 30 of 30, twice | 260,349 / 34,648 | $0.99 to $2.13 |
+| 2026-12-16, without past jobs | claude-opus-5-5, medium effort | 27 of 30 | 241,288 / 32,542 | $1.94 |
 
-The schedule eval passed 14 of 14 in two runs (claude-opus-5-5, low effort).
+Prices vary between runs mostly because of prompt caching. The schedule eval passed 14 of 14 in two runs (claude-opus-5-5, low effort).
 
 Each billing case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
-invented. Read this result for what it is: one run, on 26 cases written by the same author as the prompt and the sample
+invented. Read this result for what it is: two runs, on 30 cases written by the same author as the prompt and the sample
 data. Six are repeats of the long-contract cases, run through the section-picking path.
 Four cases use photos: two real public-domain pictures and two drawn whiteboards
 ([sources](packages/agent/evals/photos/SOURCES.md)). It shows that the agent works, not how often it would be right on real jobs. Step 6 adds harder cases and
 repeated runs. Replay checks the code around the model; only a live run tests the model.
+Both modes share the saved section picks, so after a `--live` run, also run `npm run eval -- --no-memory --new`.
 
 ## Use it from Claude Code
 
@@ -107,6 +114,9 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 - **Contract retrieval was measured, not assumed.** Short contracts are sent whole. For long ones a small model picks
   sections, because it beat keyword and vector search: 24 of 24 notes covered, against 21 at best.
   [Details and limits](docs/contract-search.md).
+- **Past jobs use vector search, the opposite choice from contracts.** A history has no table of contents, and "have we
+  seen this before?" is a question about similarity. Past jobs prompt questions but never justify a charge.
+  [Details and limits](docs/project-memory.md).
 - **The model finds lost days; code moves the dates.** The plan is never edited. The current schedule is the plan plus
   applied delays, and gaps in the plan absorb delays first. Weekends are skipped, but public holidays aren't modeled.
 - **Two specialists, because they answer different questions.** A rain delay moves the finish date but isn't billable.
@@ -133,7 +143,6 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 
 - **Accepted change orders don't move the schedule yet.** Their schedule impact is recorded, but dates move only when a
   site note reports lost time and someone applies that delay.
-
 - **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
 - **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
   agent with terminal access, could run the review command or open the database. Hosting the server separately
@@ -144,7 +153,7 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 1. [x] Data model, seed projects, pricing engine, tests
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
-4. [ ] Photos (done), contract retrieval (done), schedule specialist (done), memory
+4. [x] Photos, contract retrieval, schedule specialist, memory of past jobs
 5. [ ] Web app: upload, review and approve, trace viewer
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

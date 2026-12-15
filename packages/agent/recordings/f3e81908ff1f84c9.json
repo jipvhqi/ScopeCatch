@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Owner requested one additional outlet by the window seat before rough-in inspection",
+        "decision": "not_billable",
+        "explanation": "Clause 7.5 (Small changes waived) says Contractor will not charge for an Owner-requested addition of up to 2 receptacles requested before rough-in inspection. The note says the inspection is 'next week', and this is the only added receptacle on record. The note's date (2026-11-04) is well after the scheduled rough-in (starting 2026-08-20), but the note itself says the inspection has not happened yet."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 11621,
+    "outputTokens": 1111,
+    "listCostUsd": 0.024551800000000002,
+    "latencyMs": 10816
+  }
+}

@@ -3,27 +3,24 @@
   "effort": "low",
   "output": {
     "sections": [
-      "1.3 Order of precedence (settles which provision controls if sections conflict)",
-      "1.4 Definitions (defines terms like emergency work, scope, and extra work)",
-      "2.1 Scope of work (general rule: whether the ceiling repair is within the contracted work)",
-      "2.2 Incidental work (may cover small repairs made while working nearby)",
-      "2.3 Small repairs allowance (may cover the drywall repair regardless of cause)",
-      "2.5 Items excluded (may exclude damage or repairs outside the contract)",
-      "3.1 Contract price (general rule for how extra work is priced)",
-      "6.1 Existing conditions (general rule on pre-existing conditions outside our work)",
-      "6.2 Hidden damage (likely governs concealed damage discovered during work, such as a burst pipe)",
-      "6.3 Hazardous materials (wet drywall may raise mold or contamination issues)",
-      "7.1 Extra work (general rule for billing work outside the original scope)",
-      "7.4 Emergency work (likely governs immediate shut-off and replacement without prior approval)",
-      "7.5 Small changes waived (may waive billing for minor work)",
-      "7.6 Disputed changes (governs how a disputed charge is handled)",
-      "9.5 Utilities (covers shutting off the water supply)"
+      "1.3 Order of precedence",
+      "1.4 Definitions",
+      "2.1 Scope of work",
+      "2.5 Items excluded",
+      "3.1 Contract price",
+      "6.1 Existing conditions",
+      "6.2 Hidden damage",
+      "6.3 Hazardous materials",
+      "7.1 Extra work",
+      "7.4 Emergency work",
+      "7.6 Disputed changes",
+      "11.1 Notice"
     ]
   },
   "usage": {
     "inputTokens": 1950,
-    "outputTokens": 1170,
-    "listCostUsd": 0.0008684000000000001,
-    "latencyMs": 6096
+    "outputTokens": 745,
+    "listCostUsd": 0.00039218,
+    "latencyMs": 4164
   }
 }

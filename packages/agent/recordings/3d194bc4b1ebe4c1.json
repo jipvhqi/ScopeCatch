@@ -3,33 +3,30 @@
   "effort": "low",
   "output": {
     "sections": [
-      "1.3 Order of precedence: determines which document controls if the contract and other documents conflict on billing.",
-      "1.4 Definitions: defines terms like extra work, existing conditions, and hidden damage that the billing rules depend on.",
-      "2.1 Scope of work: establishes whether replacing the kitchen wiring falls within the base scope.",
-      "2.2 Incidental work: may cover related work, such as wiring replacement, that is included in the price.",
-      "2.5 Items excluded: may exclude wiring or electrical work from the scope.",
-      "3.1 Contract price: sets the base price against which any extra charge is measured.",
-      "5.2 Inspections: may bear on whether the replaced wiring was inspected or needed approval.",
-      "5.3 Inspector-required upgrades: may allow billing when an inspector requires wiring work beyond the original scope.",
-      "6.1 Existing conditions: may allow additional billing for unforeseen existing wiring conditions.",
-      "6.2 Hidden damage: may cover concealed defects found behind walls.",
-      "6.3 Hazardous materials: may apply if the old cloth-covered wiring or its insulation is treated as hazardous.",
-      "6.6 Existing wiring: most likely to directly govern billing for discovered knob-and-tube or cloth-covered wiring.",
-      "6.7 Underground conditions: included out of caution in case the wiring run extends to an underground or buried area.",
-      "7.1 Extra work: governs whether replacing the discovered wiring is billable as extra work.",
-      "7.2 Owner-requested changes: may apply if the owner requested the wiring change.",
-      "7.3 Credits: may apply if the wiring work reduces or changes the contract price.",
-      "7.4 Emergency work: may apply if the wiring work was urgent or safety-related and done without prior approval.",
-      "7.5 Small changes waived: may waive billing for minor changes below a threshold.",
-      "7.6 Disputed changes: sets the process if the owner disputes a charge for the wiring work.",
-      "11.1 Notice: may require written notice of extra work or concealed conditions before billing, which matters for this record.",
-      "11.2 Mediation: included in case a billing dispute arises and must be resolved through a required process."
+      "1.2",
+      "1.3",
+      "1.4",
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.5",
+      "3.1",
+      "5.2",
+      "5.3",
+      "6.1",
+      "6.2",
+      "6.6",
+      "7.1",
+      "7.2",
+      "7.3",
+      "7.5",
+      "7.6"
     ]
   },
   "usage": {
     "inputTokens": 1933,
-    "outputTokens": 1205,
-    "listCostUsd": 0.0008825,
-    "latencyMs": 6328
+    "outputTokens": 718,
+    "listCostUsd": 0.00037851,
+    "latencyMs": 3801
   }
 }

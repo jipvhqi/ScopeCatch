@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Sistered three termite-damaged studs in hall bath wall, 5 hours",
+        "decision": "not_billable",
+        "explanation": "Hidden insect damage is extra work under clause 6.2, but it is 'subject to the allowance in Section 2.3', which includes up to 8 hours of small carpentry repairs at no charge. This is the first logged repair, 5 hours, so it is within the allowance and leaves 3 hours."
+      }
+    ],
+    "questions": [
+      "Has the owner been told to hire a pest control company to treat the termites? Treatment is not in the signed estimate."
+    ],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 9356,
+    "outputTokens": 675,
+    "listCostUsd": 0.07281019999999999,
+    "latencyMs": 6920
+  }
+}

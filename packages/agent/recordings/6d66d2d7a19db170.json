@@ -6,15 +6,15 @@
     "findings": [
       {
         "record_id": "note_1",
-        "summary": "Owner removed two pantry recessed can lights",
+        "summary": "Owner removed two pantry recessed lights",
         "decision": "billable",
-        "explanation": "Pantry can lights are part of estimate line est_birch_v1_7 (18 recessed lights, kitchen, pantry and hall). Removing two is an owner deletion, so it is a credit under clause 7.3. The fixtures haven't been ordered, so the 'materials already ordered' exclusion doesn't apply. Clause 7.2 requires a signed change order."
+        "explanation": "Pantry can lights are part of estimate line est_birch_v1_7 (18 recessed lights, kitchen, pantry and hall). Removing two is an owner-requested change that needs a change order under clause 7.2. Clause 7.3 credits it at cost, and the 'no credit for ordered materials' exception doesn't apply because the fixtures aren't ordered yet."
       }
     ],
     "questions": [],
     "change_order": {
-      "title": "Credit: Remove two pantry recessed lights",
-      "reason": "You chose not to install two of the recessed can lights planned for the pantry. Those lights are part of the 18 recessed lights in your signed estimate, so this change order removes two of them and credits you for them. Under Section 7.3 of the contract, the credit is at our cost without markup. The fixtures had not been ordered yet, so the full credit applies. Section 7.2 requires a signed change order for this change.",
+      "title": "Credit: remove two pantry recessed lights",
+      "reason": "You asked us to leave out two of the recessed lights planned for the pantry. They were part of the 18 recessed lights in the signed estimate. The fixtures hadn't been ordered yet, so under section 7.3 of the contract you receive a credit for them at our cost, without markup. Section 7.2 requires this change order to be signed before the change is carried out.",
       "schedule_impact_days": null,
       "lines": [
         {
@@ -49,9 +49,9 @@
     }
   },
   "usage": {
-    "inputTokens": 8867,
-    "outputTokens": 978,
-    "listCostUsd": 0.0749582,
-    "latencyMs": 8587
+    "inputTokens": 9466,
+    "outputTokens": 1048,
+    "listCostUsd": 0.0811502,
+    "latencyMs": 9288
   }
 }

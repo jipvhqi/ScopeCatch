@@ -1,0 +1,47 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "One extra receptacle in the garage, requested by owner",
+        "decision": "billable",
+        "explanation": "The signed estimate (est_cedar_v1_1 to est_cedar_v1_7) has no electrical or receptacle line, so this is outside the estimate. Clause 4.1 says owner-requested changes to the approved plans need a change order. No existing change order covers it, and the note gives the quantity as one."
+      }
+    ],
+    "questions": [],
+    "change_order": {
+      "title": "Added garage receptacle",
+      "reason": "Tom asked for one extra outlet in the garage. It isn't part of the signed estimate. Section 4.1 of the contract says owner-requested changes to the approved plans need a change order, so this change order adds one installed receptacle in the garage. The wiring hadn't started when the request was made.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "ELEC-RECEP",
+          "quantity": 1,
+          "unit": "EA",
+          "area": "Garage",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "Tom wants one extra outlet in the garage. Rough-in hasn't started."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_cedar_4_1",
+              "quote": "Owner-requested changes to the approved plans, including added or removed openings, require a change order."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 5876,
+    "outputTokens": 791,
+    "listCostUsd": 0.047290200000000004,
+    "latencyMs": 7360
+  }
+}
