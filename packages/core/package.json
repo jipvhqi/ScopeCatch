@@ -11,7 +11,8 @@
     "typecheck": "tsc -p .",
     "db:generate": "drizzle-kit generate",
     "db:reset": "node scripts/reset.ts",
-    "demo": "node scripts/demo.ts"
+    "demo": "node scripts/demo.ts",
+    "review": "node scripts/review.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",

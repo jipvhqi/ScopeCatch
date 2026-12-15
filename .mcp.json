@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "scopecatch": {
+      "command": "node",
+      "args": ["packages/mcp/src/stdio.ts"],
+      "env": { "SCOPECATCH_USER": "user_pm" }
+    }
+  }
+}

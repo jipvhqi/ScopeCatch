@@ -8,6 +8,20 @@
       "when": 1797351070244,
       "tag": "0000_needy_korath",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797351888770,
+      "tag": "0001_change_order_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797351889033,
+      "tag": "0002_audit_log_append_only",
+      "breakpoints": true
     }
   ]
 }

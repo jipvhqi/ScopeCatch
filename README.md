@@ -2,7 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 1 of 7. The data model and pricing engine work. There is no AI in the project yet.
+> **Status:** step 2 of 7. The pricing engine and MCP server work. You can use them from any MCP client; ScopeCatch's
+> own agent comes in step 3.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -22,21 +23,54 @@ npm run demo       # prices a sample change order, in memory
 npm run db:reset   # erases and reloads the local demo database in .data/
 ```
 
+## Use it from Claude Code
+
+Run `npm run db:reset`, start `claude` in this folder, and approve the `scopecatch` server from `.mcp.json`. Then ask:
+
+> Check the Maple Street project for work we haven't billed, and draft a change order.
+
+Review the draft yourself in a separate terminal:
+
+```sh
+npm run review                  # list change orders
+npm run review -- co_maple_1    # read it, then approve, reject or reopen
+npm run review -- audit         # see who did what
+```
+
+Once it is approved, the agent can send it. Sending is simulated: nobody is contacted.
+
+The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can draft but can't see costs or send.
+`review` defaults to `user_pm`; set `SCOPECATCH_USER=user_owner` to approve totals over $5,000.
+
 ## Design decisions
 
 - **Code does the math, not the model.** The agent will choose a cost code and quantity. There is no field for
   it to supply a price, and unknown codes or mismatched units are errors.
 - **No fractional floats in money math.** Cents, thousandths of a unit, and basis points are all integers.
 - **Signed prices are copied, not joined.** Changing the catalog can't alter a signed estimate.
-- **The database enforces approval.** A change order can't be marked sent unless an approver is recorded, even if
-  application code has a bug. Checking that the approver has the right role comes in step 2.
+- **Agents can't approve.** There is no approve tool, and the approval code refuses the agent channel even for an owner.
+- **The database enforces approval too.** A change order can't be marked sent unless an approver is recorded, even if
+  application code has a bug.
+- **Approval covers one exact revision.** If a draft changes after someone reads it, their approval is refused.
+  Approved change orders are locked. To correct one before it is sent, a person reopens it with a reason, and it
+  needs approval again.
+- **Every line needs evidence.** Citations must quote a record from the same project word for word. This proves the
+  quote is real, not that it justifies the line, so a person still reviews it.
+- **Changes and audit entries commit together.** Refused attempts are logged too, and a trigger blocks edits to the log.
 - **Data access is scoped by company.** Every query takes an organization ID.
 - **Postgres runs in-process** through PGlite, so reviewers need no setup. The schema is standard Postgres.
+
+## Known limits
+
+- **Local identity is trusted.** `SCOPECATCH_USER` is a setting, not a login. A hosted version needs real sign-in.
+- **The approval gate assumes the agent has no shell.** Someone who can run commands on this machine, including an
+  agent with terminal access, could run the review command or open the database. Hosting the server separately
+  from the agent closes that gap.
 
 ## Roadmap
 
 1. [x] Data model, seed projects, pricing engine, tests
-2. [ ] MCP server: tools, roles, approval gate, audit log
+2. [x] MCP server: tools, roles, approval gate, audit log
 3. [ ] First agent: text note to drafted change order, with the first 10 eval cases
 4. [ ] Routing, retrieval, photos, memory
 5. [ ] Web app: upload, review and approve, trace viewer

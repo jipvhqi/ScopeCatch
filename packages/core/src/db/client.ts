@@ -19,3 +19,6 @@ export async function openDb(dataDir?: string) {
 }
 
 export type Db = Awaited<ReturnType<typeof openDb>>["db"];
+
+/** Accepts either a connection or an open transaction. */
+export type DbLike = Pick<Db, "select" | "insert" | "update" | "delete">;

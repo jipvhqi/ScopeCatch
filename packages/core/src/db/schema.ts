@@ -190,6 +190,8 @@ export const changeOrders = pgTable(
     id: text().primaryKey(),
     projectId: text("project_id").notNull().references(() => projects.id),
     number: integer().notNull(),
+    /** Goes up on every edit, so an approval can name the exact version reviewed. */
+    revision: integer().notNull().default(1),
     title: text().notNull(),
     reason: text().notNull(),
     status: changeOrderStatus().notNull().default("draft"),
@@ -220,4 +222,24 @@ export const changeOrderLines = pgTable(
     // Negative quantities are credits for removed work.
     check("change_order_lines_quantity_nonzero", sql`${t.quantityMilli} <> 0`),
   ],
+);
+
+export const actorChannel = pgEnum("actor_channel", ["agent", "human"]);
+export const auditOutcome = pgEnum("audit_outcome", ["ok", "refused"]);
+
+/** Append-only: a database trigger rejects updates and deletes. */
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    at: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    orgId: text("org_id").notNull().references(() => orgs.id),
+    userId: text("user_id").notNull().references(() => users.id),
+    channel: actorChannel().notNull(),
+    action: text().notNull(),
+    target: text().notNull(),
+    outcome: auditOutcome().notNull(),
+    detail: jsonb().$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [index("audit_log_org_idx").on(t.orgId, t.id)],
 );

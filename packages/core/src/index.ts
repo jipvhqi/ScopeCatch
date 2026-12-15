@@ -1,6 +1,10 @@
 export * from "./money.ts";
 export * from "./pricing.ts";
 export * from "./queries.ts";
+export * from "./auth.ts";
+export * from "./audit.ts";
+export * from "./change-orders.ts";
 export * from "./db/client.ts";
+export * from "./db/local.ts";
 export * as schema from "./db/schema.ts";
 export { resetAndSeed } from "./seed/index.ts";
