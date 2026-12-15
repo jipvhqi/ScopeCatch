@@ -1,0 +1,27 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence: determines which contract terms control if documents conflict.",
+      "1.4 Definitions: defines terms such as scope, extra work, and incidental work that the billing decision depends on.",
+      "2.1 Scope of work: general rule for what the base price covers.",
+      "2.2 Incidental work: may cover small related tasks like sistering studs during wall opening, so it may be included in the base price.",
+      "2.3 Small repairs allowance: the about 5 hours of sistering may fall under a small-repairs allowance.",
+      "3.1 Contract price: general rule on what the contract price includes and how extra charges are added.",
+      "6.1 Existing conditions: general rule on pre-existing conditions found when opening walls.",
+      "6.2 Hidden damage: likely the key exception, since termite-eaten studs are concealed damage discovered during work.",
+      "6.3 Hazardous materials: included in case the termite damage or treatment involves hazardous materials.",
+      "7.1 Extra work: the main rule for billing work beyond the original scope, such as the sistering labor.",
+      "7.4 Emergency work: may apply if the structural repair was urgent and done without prior approval.",
+      "7.5 Small changes waived: may waive charges for minor changes, which affects whether the 5 hours are billable.",
+      "7.6 Disputed changes: governs how a disputed extra-work charge is handled."
+    ]
+  },
+  "usage": {
+    "inputTokens": 1872,
+    "outputTokens": 847,
+    "listCostUsd": 0.0007976999999999999,
+    "latencyMs": 4772
+  }
+}

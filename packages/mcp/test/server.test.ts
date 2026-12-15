@@ -70,6 +70,27 @@ describe("drafting", () => {
   });
 });
 
+describe("long contracts", () => {
+  it("returns section titles on request, then clauses with the ones they refer to", async () => {
+    const { call } = await connect("user_pm");
+    const { data: scope } = await call("get_signed_scope", { project_id: "proj_birch", contract: "contents" });
+    expect(scope.contract_clauses).toBeUndefined();
+    expect(scope.contract_contents).toHaveLength(58);
+    expect(scope.contract_contents.at(-1).section).toBe("11.5");
+
+    const { data } = await call("get_contract_clauses", { project_id: "proj_birch", sections: ["6.2", "99.1"] });
+    expect(data.clauses.map((c: { section: string }) => c.section)).toEqual(["2.3", "6.2", "7.1"]);
+    expect(data.not_found).toEqual(["99.1"]);
+  });
+
+  it("returns a short contract whole, and nothing to another company", async () => {
+    const { call } = await connect("user_pm");
+    expect((await call("get_signed_scope", { project_id: "proj_birch" })).data.contract_clauses).toHaveLength(58);
+    const other = await connect("user_other");
+    expect((await other.call("get_contract_clauses", { project_id: "proj_birch", sections: ["6.2"] })).failed).toBe(true);
+  });
+});
+
 describe("photos", () => {
   const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
   const upload = async () => addSitePhoto(handle.db, await loadActor(handle.db, "user_field", "human"), {
@@ -107,7 +128,7 @@ describe("approval gate", () => {
   it("gives the agent no approve tool", async () => {
     const { client } = await connect("user_owner");
     const names = (await client.listTools()).tools.map((tool) => tool.name);
-    expect(names).toHaveLength(11);
+    expect(names).toHaveLength(12);
     expect(names.filter((name) => /approve|reject|reopen/.test(name))).toEqual([]);
   });
 

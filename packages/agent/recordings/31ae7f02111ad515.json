@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Owner requested one extra receptacle by the window seat",
+        "decision": "not_billable",
+        "explanation": "The signed estimate doesn't include this receptacle (est_birch_v1_6 covers kitchen and baths only). However, Clause 7.5 waives the charge for up to 2 receptacles the Owner adds before rough-in inspection, and the note says that inspection is 'next week.' This uses 1 of the 2 free receptacles. A second one requested before the inspection would also be free."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 11000,
+    "outputTokens": 537,
+    "listCostUsd": 0.08320219999999999,
+    "latencyMs": 5168
+  }
+}

@@ -44,8 +44,8 @@ export async function getSignedEstimate(db: DbLike, orgId: string, projectId: st
 export async function getProjectRecords(db: DbLike, orgId: string, projectId: string) {
   if (!(await getProject(db, orgId, projectId))) return null;
   return {
-    clauses: await db.select().from(contractClauses)
-      .where(eq(contractClauses.projectId, projectId)).orderBy(asc(contractClauses.section)),
+    clauses: (await db.select().from(contractClauses).where(eq(contractClauses.projectId, projectId)))
+      .sort((a, b) => a.section.localeCompare(b.section, "en", { numeric: true })), // 2.1 before 10.1
     tasks: await db.select().from(scheduleTasks)
       .where(eq(scheduleTasks.projectId, projectId)).orderBy(asc(scheduleTasks.startsOn)),
     notes: await db.select().from(siteNotes)

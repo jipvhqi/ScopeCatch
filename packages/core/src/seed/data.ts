@@ -2,6 +2,7 @@
  * Synthetic data. Companies, people, prices and contract terms are invented,
  * and unit costs are illustrative rather than market rates.
  */
+import { BIRCH_CLAUSES } from "./birch-contract.ts";
 import type { costItems, projects, users } from "../db/schema.ts";
 
 type CostItem = typeof costItems.$inferInsert;
@@ -194,6 +195,46 @@ export const PROJECTS: SeedProject[] = [
     notes: [
       ["blackout", "user_pm", "2026-10-29", "Lee asked for blackout lining on all six drapery panels because of the streetlight. Also wants wallpaper on the fireplace wall instead of paint, about 110 sq ft. Lee will supply the paper."],
       ["color", "user_pm", "2026-11-02", "Lee changed the wall color from the warm white to the pale green. Painter has not started."],
+    ],
+  },
+  {
+    project: {
+      id: "proj_birch",
+      orgId: ORG.id,
+      name: "Birch Lane Whole-House Remodel",
+      kind: "remodel",
+      clientName: "Morgan Ellery",
+      markupBps: 2_200,
+      taxBps: 800,
+      returnMarkupOnCredits: false,
+    },
+    signedOn: "2026-07-20",
+    scope: [
+      ["DEMO-BATH", 2, "Primary and hall baths"],
+      ["DEMO-HR", 40, "Kitchen and pantry"],
+      ["PLMB-ROUGH", 2, "Primary and hall baths"],
+      ["PLMB-FIX", 8, "Kitchen and baths"],
+      ["ELEC-CIRC", 4, "Kitchen"],
+      ["ELEC-RECEP", 14, "Kitchen and baths"],
+      ["ELEC-CAN", 18, "Kitchen, pantry and hall"],
+      ["DRYWALL", 2_600, "Remodeled rooms"],
+      ["TILE-PORC", 320, "Kitchen and bath floors"],
+      ["TILE-WALL", 210, "Showers"],
+      ["TILE-LAB", 530, "Kitchen and baths"],
+      ["VANITY-48", 2, "Primary and hall baths"],
+      ["PAINT-INT", 4_800, "Remodeled rooms"],
+    ],
+    clauses: BIRCH_CLAUSES,
+    tasks: [
+      ["demo", "Demolition", "2026-08-10", 8, []],
+      ["rough", "Plumbing and electrical rough-in", "2026-08-20", 15, ["demo"]],
+      ["drywall", "Drywall", "2026-09-14", 12, ["rough"]],
+      ["tile", "Tile", "2026-09-30", 14, ["drywall"]],
+      ["finish", "Paint, fixtures and closeout", "2026-10-20", 20, ["tile"]],
+    ],
+    notes: [
+      ["termites", "user_field", "2026-08-18", "Opened the hall bath wall and the studs are eaten up by termites. Sistered three of them, 5 hours. First small repair we've logged on this job."],
+      ["outlet", "user_pm", "2026-09-11", "Rough-in inspection passed yesterday. Morgan now wants one more outlet by the window seat."],
     ],
   },
 ];

@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence",
+      "1.4 Definitions",
+      "2.1 Scope of work",
+      "2.2 Incidental work",
+      "2.5 Items excluded",
+      "3.1 Contract price",
+      "7.1 Extra work",
+      "7.2 Owner-requested changes",
+      "7.3 Credits",
+      "7.5 Small changes waived",
+      "7.6 Disputed changes",
+      "8.1 Selections",
+      "8.3 Tile patterns",
+      "8.4 Substitutions",
+      "8.5 Tile overage"
+    ]
+  },
+  "usage": {
+    "inputTokens": 1862,
+    "outputTokens": 618,
+    "listCostUsd": 0.0005747999999999999,
+    "latencyMs": 3453
+  }
+}

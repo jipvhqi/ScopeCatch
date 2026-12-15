@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.2 Contract documents: confirms which documents make up the contract, so the right scope and change terms are checked.",
+      "1.3 Order of precedence: needed to know which term controls if documents conflict on billing.",
+      "1.4 Definitions: defines terms such as extra work and scope that the billing rules depend on.",
+      "2.1 Scope of work: the baseline for whether a line item is included in the contract price.",
+      "2.2 Incidental work: may make small related tasks billable or non-billable as included work.",
+      "2.3 Small repairs allowance: may cover minor repairs without a separate charge.",
+      "2.4 Owner-supplied items: determines whether fixtures or materials the owner supplies are billed. Relevant because the pantry can lights may be owner-supplied or removed.",
+      "2.5 Items excluded: the main exception list for work that is not billable under the contract. Relevant to the skipped pantry can lights.",
+      "3.1 Contract price: the base price that any deduction or addition is measured against.",
+      "3.4 Material price increases: may affect the billed amount if material costs changed.",
+      "7.1 Extra work: the rule for charging work beyond the original scope.",
+      "7.2 Owner-requested changes: covers changes the owner asked for, such as skipping the pantry can lights.",
+      "7.3 Credits: determines whether a credit is due for omitted work, such as the two pantry can lights that were dropped before ordering.",
+      "7.4 Emergency work: may allow billing for urgent work outside the normal change process.",
+      "7.5 Small changes waived: may exempt minor changes from billing.",
+      "7.6 Disputed changes: applies if the owner disputes an added or removed charge.",
+      "8.4 Substitutions: may affect billing if fixtures or materials were substituted.",
+      "9.5 Utilities: may affect charges for temporary utilities used during the work."
+    ]
+  },
+  "usage": {
+    "inputTokens": 1918,
+    "outputTokens": 1056,
+    "listCostUsd": 0.0008050000000000002,
+    "latencyMs": 5809
+  }
+}

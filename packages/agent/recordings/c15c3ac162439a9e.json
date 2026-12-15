@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Replaced knob-and-tube wiring feeding kitchen outlets",
+        "decision": "not_billable",
+        "explanation": "Clause 6.6 (Existing wiring) says replacing knob-and-tube wiring found inside opened walls is included for circuits that serve the kitchen. The note says this run feeds the kitchen outlets, so it's covered at no charge."
+      }
+    ],
+    "questions": [],
+    "change_order": null
+  },
+  "usage": {
+    "inputTokens": 9114,
+    "outputTokens": 287,
+    "listCostUsd": 0.0631142,
+    "latencyMs": 2833
+  }
+}

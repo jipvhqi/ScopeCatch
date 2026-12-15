@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence: decides which document controls if the contract conflicts with other documents.",
+      "1.4 Definitions: defines terms like hazardous materials and extra work that the billing rules depend on.",
+      "2.1 Scope of work: defines what the contract covers, so removal or testing of the vinyl floor may or may not be included.",
+      "2.2 Incidental work: may cover testing or minor related tasks that are included without extra charge.",
+      "2.5 Items excluded: may expressly exclude asbestos testing, abatement, or disposal.",
+      "4.2 Completion: may affect whether lab wait time pushes back completion or triggers billing.",
+      "4.4 Owner delays: may cover delays from waiting on lab results, which can change billable time.",
+      "5.2 Inspections: may apply if asbestos results require an inspection or sign-off.",
+      "6.1 Existing conditions: covers conditions found in the existing building, such as the vinyl floor.",
+      "6.2 Hidden damage: may cover damage or conditions discovered during work that were not visible at bid.",
+      "6.3 Hazardous materials: most likely governs asbestos testing, abatement, and who pays for it.",
+      "7.1 Extra work: determines whether asbestos-related work is billable as an extra beyond the contract price.",
+      "7.2 Owner-requested changes: may apply if the owner asks to change the floor work after test results.",
+      "7.4 Emergency work: may apply if asbestos work must start immediately.",
+      "7.6 Disputed changes: sets the process if the owner disputes an asbestos-related charge.",
+      "11.1 Notice: sets the notice required before billing or claiming extra costs."
+    ]
+  },
+  "usage": {
+    "inputTokens": 1861,
+    "outputTokens": 1274,
+    "listCostUsd": 0.0009026,
+    "latencyMs": 6668
+  }
+}

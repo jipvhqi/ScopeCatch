@@ -1,0 +1,32 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence",
+      "1.4 Definitions",
+      "2.1 Scope of work",
+      "2.2 Incidental work",
+      "2.3 Small repairs allowance",
+      "2.5 Items excluded",
+      "3.1 Contract price",
+      "6.1 Existing conditions",
+      "6.2 Hidden damage",
+      "6.5 Plaster walls",
+      "7.1 Extra work",
+      "7.2 Owner-requested changes",
+      "7.3 Credits",
+      "7.5 Small changes waived",
+      "7.6 Disputed changes",
+      "9.4 Protecting finished areas",
+      "10.4 Insurance",
+      "11.1 Notice"
+    ]
+  },
+  "usage": {
+    "inputTokens": 1866,
+    "outputTokens": 573,
+    "listCostUsd": 0.0005531,
+    "latencyMs": 3299
+  }
+}

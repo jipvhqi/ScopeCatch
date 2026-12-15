@@ -1,5 +1,6 @@
 /**
  *   npm run eval                     replay saved model replies, free and offline
+ *   npm run eval -- --new            call the model only where no reply is saved
  *   npm run eval -- --live           call the model again and save its replies
  *   npm run eval -- --live <case>    one case only
  */
@@ -8,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { eq } from "drizzle-orm";
 import { addSitePhoto, draftChangeOrder, loadActor, openDb, resetAndSeed, schema } from "@scopecatch/core";
 import { reviewProject } from "../src/agent.ts";
-import { claudeCli, DEFAULT_MODEL, recording, replay, type Provider } from "../src/gateway.ts";
+import { claudeCli, DEFAULT_MODEL, recording, recordMissing, replay, type Provider } from "../src/gateway.ts";
 import { CASES, type EvalCase } from "./cases.ts";
 import { score } from "./score.ts";
 
@@ -32,7 +33,7 @@ export async function runCase(testCase: EvalCase, provider: Provider, model = DE
       });
     }
     if (existing) await draftChangeOrder(db, actor, projectId, existing);
-    const result = await reviewProject({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model });
+    const result = await reviewProject({ withDb: (work) => work(db), userId: "user_pm", projectId, provider, model, contract: testCase.contract ?? "auto" });
     return { result, problems: score(testCase, result) };
   } finally {
     await close();
@@ -42,12 +43,15 @@ export async function runCase(testCase: EvalCase, provider: Provider, model = DE
 async function main() {
   const args = process.argv.slice(2);
   const live = args.includes("--live");
+  const fillIn = args.includes("--new");
   const only = args.find((arg) => !arg.startsWith("--"));
   const cases = CASES.filter((c) => !only || c.id === only);
   if (cases.length === 0) throw new Error(`No case is called "${only}".`);
   const model = process.env.SCOPECATCH_MODEL ?? DEFAULT_MODEL;
-  const provider = live ? recording(claudeCli, RECORDINGS) : replay(RECORDINGS);
-  console.log(live ? `Live run on ${model}` : `Replaying saved replies from ${model}. No model is being called.`);
+  const provider = live ? recording(claudeCli, RECORDINGS)
+    : fillIn ? recordMissing(claudeCli, RECORDINGS)
+    : replay(RECORDINGS);
+  console.log(live || fillIn ? `${live ? "Live run" : "Filling in missing replies"} on ${model}` : `Replaying saved replies from ${model}. No model is being called.`);
 
   const total = { passed: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0 };
   const queue = [...cases];
@@ -57,14 +61,14 @@ async function main() {
         const { result, problems } = await runCase(next, provider, model);
         const { usage, refusals } = result;
         const corrected = refusals.length ? `, ${refusals.length} corrected` : "";
-        console.log(`${problems.length ? "FAIL" : "pass"}  ${next.id.padEnd(28)} ${(usage.latencyMs / 1000).toFixed(1)}s${corrected}`);
+        console.log(`${problems.length ? "FAIL" : "pass"}  ${next.id.padEnd(40)} ${(usage.latencyMs / 1000).toFixed(1)}s${corrected}`);
         for (const problem of problems) console.log(`        ${problem}`);
         if (problems.length === 0) total.passed++;
         total.inputTokens += usage.inputTokens;
         total.outputTokens += usage.outputTokens;
         total.listCostUsd += usage.listCostUsd;
       } catch (error) {
-        console.log(`FAIL  ${next.id.padEnd(28)} ${(error as Error).message}`);
+        console.log(`FAIL  ${next.id.padEnd(40)} ${(error as Error).message}`);
       }
     }
   }));

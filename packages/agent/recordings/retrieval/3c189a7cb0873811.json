@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence",
+      "1.4 Definitions",
+      "2.1 Scope of work",
+      "2.2 Incidental work",
+      "2.5 Items excluded",
+      "7.1 Extra work",
+      "7.2 Owner-requested changes",
+      "7.3 Credits",
+      "7.5 Small changes waived",
+      "7.6 Disputed changes",
+      "8.1 Selections",
+      "8.2 Paint colors",
+      "8.4 Substitutions",
+      "10.3 Warranty exclusions"
+    ]
+  },
+  "usage": {
+    "inputTokens": 1858,
+    "outputTokens": 538,
+    "listCostUsd": 0.000534,
+    "latencyMs": 3364
+  }
+}

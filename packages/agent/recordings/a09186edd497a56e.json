@@ -1,0 +1,68 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "output": {
+    "photo_observations": [],
+    "findings": [
+      {
+        "record_id": "note_1",
+        "summary": "Emergency replacement of 60 sq ft of water-damaged drywall in the living room ceiling after an existing pipe burst",
+        "decision": "billable",
+        "explanation": "Estimate line est_birch_v1_8 covers drywall only in \"Remodeled rooms\", and the note says the living room is not a room being worked on. Clause 7.4 allows emergency work to prevent immediate property damage without prior approval, billed afterward as a change order. The burst pipe was existing (\"Not one we touched\"), so clause 5.2 (correcting the contractor's own work) does not apply."
+      },
+      {
+        "record_id": "note_1",
+        "summary": "Shutting off the burst pipe, cutting out the wet drywall, any pipe repair, and any repainting of the living room ceiling",
+        "decision": "needs_information",
+        "explanation": "The same emergency under clause 7.4 may cover more than the new drywall, but note_1 gives no hours for the shut-off and tear-out (DEMO-HR). It also does not say whether the pipe was repaired or whether the ceiling was painted. No quantity can be billed until these are recorded."
+      }
+    ],
+    "questions": [
+      "How many labor hours did the crew spend shutting off the burst pipe and cutting out the 60 sq ft of wet drywall in the living room? This is needed to bill selective demolition labor (DEMO-HR).",
+      "Did the crew repair or replace the burst pipe, or did the owner's plumber do it? If the crew did it, what exactly was done? The catalog has no cost code for a pipe repair, so it will need a pricing decision.",
+      "Was the new living room ceiling drywall painted, or will it be? If so, how many square feet (PAINT-INT)? The living room is not in the estimate's paint scope.",
+      "Did the burst pipe add any days to the schedule? The note doesn't say, so no schedule impact has been included."
+    ],
+    "change_order": {
+      "title": "Emergency repair – living room ceiling after burst pipe",
+      "reason": "On November 4, 2026, an existing pipe in the living room ceiling burst overnight. The crew didn't install or work on this pipe, and the living room isn't part of the remodel. To prevent further water damage, the crew shut the water off and immediately cut out and replaced 60 square feet of wet ceiling drywall. Section 7.4 of the contract allows emergency work to prevent property damage without prior approval and bills it afterward as a change order. Section 2.1 limits the contract scope to the signed estimate, which covers drywall only in the remodeled rooms. Any additional labor, pipe repair, or painting will be billed separately once those details are confirmed.",
+      "schedule_impact_days": null,
+      "lines": [
+        {
+          "code": "DRYWALL",
+          "quantity": 60,
+          "unit": "SF",
+          "area": "Living room ceiling",
+          "citations": [
+            {
+              "source": "site_note",
+              "id": "note_1",
+              "quote": "An old pipe in the living room ceiling burst overnight. Not one we touched, and not a room we're working in. Shut it off, then cut out and replaced 60 sq ft of wet drywall right away."
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_birch_7_4",
+              "quote": "Contractor may do work needed to prevent injury or immediate property damage without prior approval and will bill it afterward as a change order."
+            },
+            {
+              "source": "estimate_line",
+              "id": "est_birch_v1_8",
+              "quote": "Remodeled rooms"
+            },
+            {
+              "source": "contract_clause",
+              "id": "clause_birch_2_1",
+              "quote": "Contractor will perform the work listed in the signed estimate. Anything not listed is excluded unless another section includes it."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "usage": {
+    "inputTokens": 11036,
+    "outputTokens": 1632,
+    "listCostUsd": 0.10539020000000002,
+    "latencyMs": 14374
+  }
+}

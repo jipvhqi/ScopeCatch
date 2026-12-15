@@ -28,5 +28,5 @@ it("runs as a real process and shares the database with other processes", async 
   const calls = Array.from({ length: 4 }, () => client.callTool({ name: "list_projects", arguments: {} }));
   const direct = Array.from({ length: 4 }, () => localDb(dataDir)((db) => listProjects(db, "org_alder")));
   for (const result of await Promise.all(calls)) expect(result.isError ?? false).toBe(false);
-  for (const projects of await Promise.all(direct)) expect(projects).toHaveLength(3);
+  for (const projects of await Promise.all(direct)) expect(projects).toHaveLength(4);
 }, 30_000);

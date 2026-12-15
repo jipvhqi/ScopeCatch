@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.2 Contract documents",
+      "1.3 Order of precedence",
+      "1.4 Definitions",
+      "2.1 Scope of work",
+      "2.2 Incidental work",
+      "2.3 Small repairs allowance",
+      "2.5 Items excluded",
+      "7.1 Extra work",
+      "7.3 Credits",
+      "7.5 Small changes waived",
+      "9.3 Daily cleanup"
+    ]
+  },
+  "usage": {
+    "inputTokens": 1850,
+    "outputTokens": 620,
+    "listCostUsd": 0.0005734,
+    "latencyMs": 3324
+  }
+}

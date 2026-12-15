@@ -2,6 +2,7 @@ import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import type { WithDb } from "@scopecatch/core";
 import { createServer } from "@scopecatch/mcp";
 import { DEFAULT_MODEL, generate, type ModelImage, type ModelReply, type Provider } from "./gateway.ts";
+import { selectSections } from "./contract.ts";
 import { reviewSchema, SYSTEM, type Review } from "./prompt.ts";
 
 /** A run stops rather than silently skipping photos beyond this. */
@@ -39,8 +40,10 @@ export async function reviewProject(options: {
   projectId: string;
   provider: Provider;
   model?: string;
+  /** "contents" treats the contract as too long to send whole. Used to test that path. */
+  contract?: "auto" | "contents";
 }): Promise<AgentResult> {
-  const { withDb, userId, projectId, provider, model = DEFAULT_MODEL } = options;
+  const { withDb, userId, projectId, provider, model = DEFAULT_MODEL, contract = "auto" } = options;
   // Goes through MCP like any other client, so it gets the same permissions,
   // checks and audit log, and no private route to the data.
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
@@ -50,13 +53,17 @@ export async function reviewProject(options: {
   await client.connect(clientSide);
 
   try {
-    const { records, images } = await gatherRecords(client, projectId);
     const usage = { inputTokens: 0, outputTokens: 0, listCostUsd: 0, latencyMs: 0 };
+    const metered: Provider = async (request) => {
+      const reply = await provider(request);
+      for (const key of Object.keys(usage) as (keyof typeof usage)[]) usage[key] += reply.usage[key];
+      return reply;
+    };
+    const { records, images } = await gatherRecords(client, projectId, metered, contract);
     const refusals: string[] = [];
     let prompt = records;
     for (;;) {
-      const reply = await generate(provider, { model, effort: "medium", system: SYSTEM, prompt, images }, reviewSchema);
-      for (const key of Object.keys(usage) as (keyof typeof usage)[]) usage[key] += reply.usage[key];
+      const reply = await generate(metered, { model, effort: "medium", system: SYSTEM, prompt, images }, reviewSchema);
       const review = reply.output;
       if (!review.change_order) return { review, changeOrder: null, refusals, usage };
 
@@ -96,13 +103,13 @@ async function gatherPhotos(client: Client, photos: { id: string }[]): Promise<M
   return images;
 }
 
-async function gatherRecords(client: Client, projectId: string) {
+async function gatherRecords(client: Client, projectId: string, provider: Provider, contract: "auto" | "contents") {
   const read = async (name: string, args: Record<string, unknown>) => {
     const { ok, text } = await callTool(client, name, args);
     if (!ok) throw new Error(`${name}: ${text}`);
     return JSON.parse(text);
   };
-  const scope = await read("get_signed_scope", { project_id: projectId });
+  const scope = await read("get_signed_scope", { project_id: projectId, contract });
   const notes = await read("list_site_notes", { project_id: projectId });
   const photos: { id: string }[] = await read("list_site_photos", { project_id: projectId });
   const orders: { id: string }[] = await read("list_change_orders", { project_id: projectId });
@@ -116,6 +123,19 @@ async function gatherRecords(client: Client, projectId: string) {
   const codes = catalog.map(({ internal_unit_cost: _, ...item }) => item);
 
   const section = (tag: string, value: unknown) => `<${tag}>\n${JSON.stringify(value, null, 1)}\n</${tag}>`;
+  const images = await gatherPhotos(client, photos);
+
+  if (scope.contract_contents) {
+    const sections = await selectSections(provider, scope.contract_contents, section("site_notes", notes), images);
+    const { clauses } = await read("get_contract_clauses", { project_id: projectId, sections });
+    const shown = new Set(clauses.map((c: { section: string }) => c.section));
+    scope.contract_clauses = clauses;
+    // Name what was left out, so a missing clause can be noticed instead of assumed away.
+    scope.contract_clauses_not_shown = scope.contract_contents.filter((c: { section: string }) => !shown.has(c.section));
+    scope.contract_clauses_note =
+      "This contract is long, so only the clauses that looked relevant are shown. If one that isn't shown could change a decision, mark that finding needs_information and name the section.";
+    delete scope.contract_contents;
+  }
   const records = [
     section("cost_catalog", codes),
     section("signed_scope", scope),
@@ -124,5 +144,5 @@ async function gatherRecords(client: Client, projectId: string) {
     section("site_photos", photos),
     "Review this project.",
   ].join("\n\n");
-  return { records, images: await gatherPhotos(client, photos) };
+  return { records, images };
 }

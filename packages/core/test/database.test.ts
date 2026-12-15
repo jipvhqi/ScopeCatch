@@ -22,10 +22,10 @@ async function violatedConstraint(query: PromiseLike<unknown>): Promise<string |
 const changeOrder = { id: "co_1", projectId: "proj_maple", number: 1, title: "Subfloor", reason: "Rot" };
 
 describe("seed data", () => {
-  it("loads three project types and can be reset repeatedly", async () => {
+  it("loads every project type and can be reset repeatedly", async () => {
     await resetAndSeed(handle.db);
     const projects = await listProjects(handle.db, "org_alder");
-    expect(projects.map((p) => p.kind).sort()).toEqual(["interior_design", "new_construction", "remodel"]);
+    expect(new Set(projects.map((p) => p.kind))).toEqual(new Set(["interior_design", "new_construction", "remodel"]));
   });
 
   it("prices the signed Maple Street estimate to the hand-checked total", async () => {

@@ -4,7 +4,7 @@
  */
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -130,6 +130,10 @@ export const recording = (provider: Provider, folder: string): Provider => async
   return reply;
 };
 
+/** Uses a saved reply when there is one, and otherwise calls the model and saves its reply. */
+export const recordMissing = (provider: Provider, folder: string): Provider => async (request) =>
+  existsSync(join(folder, `${keyOf(request)}.json`)) ? replay(folder)(request) : recording(provider, folder)(request);
+
 /** Answers only from saved replies. Never calls a model. */
 export const replay = (folder: string): Provider => async (request) => {
   const file = join(folder, `${keyOf(request)}.json`);
@@ -137,6 +141,6 @@ export const replay = (folder: string): Provider => async (request) => {
     return JSON.parse(readFileSync(file, "utf8")) as ModelReply;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    throw new Error("No recording matches this request. The prompt, records or model changed; run again with --live.");
+    throw new Error("No recording matches this request. The prompt, records or model changed; run again with --new or --live.");
   }
 };

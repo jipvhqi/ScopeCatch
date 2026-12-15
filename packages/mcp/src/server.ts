@@ -40,6 +40,12 @@ const toDraft = (input: z.infer<z.ZodObject<typeof draftFields>>): ChangeOrderDr
   lines: input.lines,
 });
 
+/**
+ * Contracts up to this size are returned whole, since leaving a clause out can
+ * turn into a wrong bill. 40,000 characters is roughly 10,000 tokens.
+ */
+const WHOLE_CONTRACT_LIMIT = 40_000;
+
 const READ = { readOnlyHint: true, openWorldHint: false };
 const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
 
@@ -78,14 +84,19 @@ export function createServer(withDb: WithDb, userId: string): McpServer {
     })))));
 
   server.registerTool("get_signed_scope", {
-    description: "Get what the client agreed to: signed estimate lines, contract clauses and the schedule.",
-    inputSchema: z.object({ project_id: projectId }),
+    description: "Get what the client agreed to: signed estimate lines, the contract and the schedule. A long contract comes back as contract_contents, a list of section titles; read the sections you need with get_contract_clauses.",
+    inputSchema: z.object({
+      project_id: projectId,
+      contract: z.enum(["auto", "contents"]).default("auto").describe("Use contents to get only section titles, whatever the length"),
+    }),
     annotations: READ,
-  }, ({ project_id }) => run(async (db, actor) => {
+  }, ({ project_id, contract }) => run(async (db, actor) => {
     const project = await getProject(db, actor.orgId, project_id);
     const records = await getProjectRecords(db, actor.orgId, project_id);
     if (!project || !records) throw new RefusedError(`Project "${project_id}" was not found.`);
     const estimate = await getSignedEstimate(db, actor.orgId, project_id);
+    const length = records.clauses.reduce((sum, c) => sum + c.title.length + c.body.length, 0);
+    const whole = contract === "auto" && length <= WHOLE_CONTRACT_LIMIT;
     return json({
       project: project.name,
       signed_on: estimate?.signedOn ?? null,
@@ -94,8 +105,32 @@ export function createServer(withDb: WithDb, userId: string): McpServer {
         id: l.id, description: l.description, area: l.area,
         quantity: l.quantityMilli / 1000, unit: l.unit, price: dollars(l.priceCents),
       })) ?? [],
-      contract_clauses: records.clauses.map(({ id, section, title, body }) => ({ id, section, title, body })),
+      ...(whole
+        ? { contract_clauses: records.clauses.map(({ id, section, title, body }) => ({ id, section, title, body })) }
+        : { contract_contents: records.clauses.map(({ section, title }) => ({ section, title })) }),
       schedule: records.tasks.map((t) => ({ id: t.id, name: t.name, starts_on: t.startsOn, work_days: t.workDays })),
+    });
+  }));
+
+  server.registerTool("get_contract_clauses", {
+    description: "Read contract clauses by section number. Clauses they refer to are included too.",
+    inputSchema: z.object({
+      project_id: projectId,
+      sections: z.array(z.string()).min(1).max(60).describe("Section numbers from contract_contents, such as 6.2"),
+    }),
+    annotations: READ,
+  }, ({ project_id, sections }) => run(async (db, actor) => {
+    const records = await getProjectRecords(db, actor.orgId, project_id);
+    if (!records) throw new RefusedError(`Project "${project_id}" was not found.`);
+    const wanted = new Set(sections);
+    for (const clause of records.clauses) {
+      if (!sections.includes(clause.section)) continue;
+      for (const [, referenced] of clause.body.matchAll(/\bSection (\d+\.\d+)/g)) wanted.add(referenced!);
+    }
+    const found = records.clauses.filter((c) => wanted.has(c.section));
+    return json({
+      clauses: found.map(({ id, section, title, body }) => ({ id, section, title, body })),
+      not_found: sections.filter((section) => !found.some((c) => c.section === section)),
     });
   }));
 

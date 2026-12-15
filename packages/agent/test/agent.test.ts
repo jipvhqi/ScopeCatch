@@ -3,6 +3,7 @@ import { listAudit, listChangeOrders, openDb, resetAndSeed, type WithDb } from "
 import { CASES } from "../evals/cases.ts";
 import { score } from "../evals/score.ts";
 import { reviewProject, type AgentResult } from "../src/agent.ts";
+import { selectSections } from "../src/contract.ts";
 import type { ModelRequest, Provider } from "../src/gateway.ts";
 
 let handle: Awaited<ReturnType<typeof openDb>>;
@@ -79,6 +80,26 @@ describe("agent", () => {
     await run(provider); // the second run also includes an existing change order
     expect(requests[1]?.prompt).toContain("co_maple_1");
     for (const { prompt } of requests) expect(prompt).not.toMatch(/internal|markup/i);
+  });
+});
+
+describe("long contracts", () => {
+  const contents = [{ section: "2.1", title: "Scope" }, { section: "6.2", title: "Hidden damage" }];
+  const pick = (sections: string[]) => selectSections(scripted({ sections }).provider, contents, "note");
+
+  it("keeps only real section numbers, and reads everything if none are left", async () => {
+    expect(await pick(["6.2 Hidden damage", "99.9"])).toEqual(["6.2"]);
+    expect(await pick(["none"])).toEqual(["2.1", "6.2"]);
+  });
+
+  it("gives the model the chosen clauses and the titles of the rest", async () => {
+    const { provider, requests } = scripted({ sections: ["6.2"] }, reviewWith(null));
+    await reviewProject({ withDb, userId: "user_pm", projectId: "proj_birch", provider, contract: "contents" });
+    const prompt = requests[1]!.prompt;
+    expect(prompt).toContain("Decay, insect damage"); // 6.2, chosen
+    expect(prompt).toContain("up to 8 hours"); // 2.3, referenced by 6.2
+    expect(prompt).not.toContain("knob-and-tube"); // 6.6, left out
+    expect(prompt).toContain("Existing wiring"); // but its title is listed
   });
 });
 

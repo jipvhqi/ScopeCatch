@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node src/cli.ts",
     "eval": "node evals/run.ts",
+    "eval:contract": "node evals/retrieval/run.ts",
     "test": "vitest run",
     "typecheck": "tsc -p ."
   },

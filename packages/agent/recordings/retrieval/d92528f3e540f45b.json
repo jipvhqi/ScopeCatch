@@ -1,0 +1,30 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "output": {
+    "sections": [
+      "1.3 Order of precedence: determines which document controls if terms conflict.",
+      "1.4 Definitions: defines terms like 'hidden damage' and 'extra work' used in the billing rules.",
+      "2.1 Scope of work: the general rule for what is included in the contract price.",
+      "2.2 Incidental work: may cover cutting out wet drywall or related cleanup as included work.",
+      "2.3 Small repairs allowance: may cover minor repairs without extra charge.",
+      "2.5 Items excluded: may exclude water mitigation, drywall replacement, or pipe repair.",
+      "3.1 Contract price: the base price and what it covers.",
+      "6.2 Hidden damage: likely governs water damage found behind walls or ceilings after demolition.",
+      "6.3 Hazardous materials: wet drywall or pipe materials could raise mold or asbestos issues.",
+      "6.1 Existing conditions: may affect who pays for concealed problems found during work.",
+      "7.1 Extra work: governs billing for work beyond the original scope.",
+      "7.4 Emergency work: directly covers urgent work like shutting off water and immediate demolition.",
+      "7.5 Small changes waived: may waive charges for minor additional work.",
+      "7.6 Disputed changes: applies if the owner or contractor disagrees on whether work is billable.",
+      "9.5 Utilities: covers shutting off water and related utility responsibilities.",
+      "10.4 Insurance: may affect whether the owner's insurance covers the water damage and who bears the cost."
+    ]
+  },
+  "usage": {
+    "inputTokens": 1872,
+    "outputTokens": 866,
+    "listCostUsd": 0.0007008,
+    "latencyMs": 5070
+  }
+}

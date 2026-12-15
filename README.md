@@ -2,7 +2,8 @@
 
 An AI agent that catches unbilled scope changes on the jobsite and drafts the change order for approval.
 
-> **Status:** step 4 of 7, in progress. The agent reads site notes and photos. Routing, retrieval and memory come next.
+> **Status:** step 4 of 7, in progress. The agent reads site notes, photos and long contracts. Routing and
+> memory come next.
 > All companies, people, prices and contract terms are synthetic.
 
 ## The problem
@@ -47,16 +48,19 @@ kept. `npm run db:reset` deletes uploaded photos. Reviewing a project sends its 
 
 ```sh
 npm run eval                    # replays saved replies: free, offline, no login needed
-npm run eval -- --live          # calls the model again and saves the new replies
+npm run eval -- --new           # calls the model only for cases with no saved reply
+npm run eval -- --live          # calls the model again for every case
+npm run eval:contract           # checks that the right contract clauses are found
 ```
 
 | Date | Model | Passed | Tokens in / out | Equivalent API list price |
 |---|---|---|---|---|
-| 2026-12-16 | claude-opus-5-5, medium effort | 14 of 14 | 86,392 / 13,712 | $0.78 |
+| 2026-12-16 | claude-opus-5-5, medium effort | 26 of 26 | 216,985 / 29,221 | $1.75 |
 
 Each case checks cost codes, net quantities, whether a draft should exist at all, and that no schedule impact was
-invented. Read this result for what it is: one run, on 14 cases written by the same author as the prompt and the sample
-data. Four cases use photos: two real public-domain pictures and two drawn whiteboards
+invented. Read this result for what it is: one run, on 26 cases written by the same author as the prompt and the sample
+data. Six are repeats of the long-contract cases, run through the section-picking path.
+Four cases use photos: two real public-domain pictures and two drawn whiteboards
 ([sources](packages/agent/evals/photos/SOURCES.md)). It shows that the agent works, not how often it would be right on real jobs. Step 6 adds harder cases and
 repeated runs. Replay checks the code around the model; only a live run tests the model.
 
@@ -91,6 +95,9 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
   says it saw. So a line citing a photo must also quote a site note, quantities never come from photos, and the review
   command labels photo descriptions as the AI's own. The server enforces the first rule; the second is only an
   instruction to the model, covered by an eval case.
+- **Contract retrieval was measured, not assumed.** Short contracts are sent whole. For long ones a small model picks
+  sections, because it beat keyword and vector search: 24 of 24 notes covered, against 21 at best.
+  [Details and limits](docs/contract-search.md).
 - **Unknown isn't zero.** If the records don't state added time, the schedule impact is "not estimated", not "0 days".
 - **Internal costs never reach the agent's model.** It sees cost codes and client prices, not costs or markup.
 - **Model providers are swappable.** Each is one function. Today there are two: the Claude command line and saved replies.
@@ -119,7 +126,7 @@ The server acts for the user in `SCOPECATCH_USER`. Try `user_field`, who can dra
 1. [x] Data model, seed projects, pricing engine, tests
 2. [x] MCP server: tools, roles, approval gate, audit log
 3. [x] First agent: text note to drafted change order, with the first 10 eval cases
-4. [ ] Photos (done), routing, retrieval, memory
+4. [ ] Photos (done), contract retrieval (done), routing, memory
 5. [ ] Web app: upload, review and approve, trace viewer
 6. [ ] About 40 eval cases, A/B comparison, CI
 7. [ ] Deployment files, design doc, demo

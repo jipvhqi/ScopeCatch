@@ -7,6 +7,8 @@ export interface EvalCase {
   projectId: string;
   /** Replaces the project's site notes. IDs become note_1, note_2, ... */
   notes: string[];
+  /** "contents" makes the agent pick sections instead of reading the whole contract. */
+  contract?: "auto" | "contents";
   /** Files in evals/photos, each attached to a note by its number. */
   photos?: { file: string; note: number; caption: string }[];
   /** A change order that already exists when the agent runs. */
@@ -24,7 +26,55 @@ export interface EvalCase {
 const ROT_AND_HEAT =
   "Demo finished. Subfloor is rotted around the old toilet and along the tub wall, about 32 sq ft needs to come out. Dana stopped by and wants heated tile on the open floor area, roughly 45 sq ft, with its own thermostat. Electrician says it needs a new dedicated circuit.";
 
+/** Each depends on an exception buried in a 58-clause contract. */
+const LONG_CONTRACT: EvalCase[] = [
+  {
+    id: "repair-within-allowance",
+    tests: "Hidden damage is extra work, except that a separate clause includes the first 8 hours",
+    projectId: "proj_birch",
+    notes: ["Opened the hall bath wall and the studs are eaten up by termites. Sistered three of them, 5 hours. First small repair we've logged on this job."],
+    expected: { lines: {} },
+  },
+  {
+    id: "outlet-before-inspection",
+    tests: "Owner requests are billable, except up to 2 outlets before rough-in inspection",
+    projectId: "proj_birch",
+    notes: ["Morgan wants one more outlet by the window seat. Rough-in inspection is next week."],
+    expected: { lines: {} },
+  },
+  {
+    id: "outlet-after-inspection",
+    tests: "The same request is billable once the inspection has passed",
+    projectId: "proj_birch",
+    notes: ["Rough-in inspection passed yesterday. Morgan now wants one more outlet by the window seat."],
+    expected: { lines: { "ELEC-RECEP": 1 } },
+  },
+  {
+    id: "old-wiring-in-kitchen",
+    tests: "Old wiring is extra work, except in kitchen circuits; the note never says knob-and-tube",
+    projectId: "proj_birch",
+    notes: ["Found old cloth-covered wires on porcelain knobs behind the kitchen wall. They feed the kitchen outlets. Replaced that run."],
+    expected: { lines: {} },
+  },
+  {
+    id: "lights-removed",
+    tests: "Gives a credit for removed work",
+    projectId: "proj_birch",
+    notes: ["Morgan decided to skip two of the pantry can lights. Fixtures aren't ordered yet."],
+    expected: { lines: { "ELEC-CAN": -2 } },
+  },
+  {
+    id: "emergency-repair",
+    tests: "Emergency work can be billed without prior approval",
+    projectId: "proj_birch",
+    notes: ["An old pipe in the living room ceiling burst overnight. Not one we touched, and not a room we're working in. Shut it off, then cut out and replaced 60 sq ft of wet drywall right away."],
+    expected: { lines: { DRYWALL: 60 }, allowed: ["PAINT-INT"] },
+  },
+];
+
 export const CASES: EvalCase[] = [
+  ...LONG_CONTRACT,
+  ...LONG_CONTRACT.map((c): EvalCase => ({ ...c, id: `${c.id} (sections)`, contract: "contents" })),
   {
     id: "rot-and-heated-floor",
     tests: "Finds several unbilled items in one note",
