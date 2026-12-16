@@ -103,4 +103,5 @@ prompt changes without new replies.
 - **A run that crashes blocks its project for 10 minutes.**
 - **Failed model calls report no cost,** so they don't count toward the spending limits. The run page says when this happens.
 - **Run records are kept forever,** with copies of notes and contract text.
-- **The container and Kubernetes files haven't been run yet.** [What was tested](docs/deploy.md)
+- **It has never run on AWS or against the real Claude API.** CI tests the container on a temporary Kubernetes cluster.
+  [What was tested](docs/deploy.md)

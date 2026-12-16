@@ -3,9 +3,9 @@
 This is a private demo setup for one user. **The app has no login, so don't give it a public address.** Anyone who can open it
 can approve change orders.
 
-> **What has been tested:** the Dockerfile's install, build and start steps, run in a clean folder on a Mac. The image
-> itself, the Kubernetes files and the AWS files have not been run. CI builds the image and tests the Kubernetes files on a
-> throwaway cluster once the repository is on GitHub. The API provider has only been tested against a stand-in server.
+> **What has been tested:** on every push, CI builds the image, runs it on a temporary Kubernetes cluster, loads the demo data,
+> and checks that the data survives a restart. No model is called there. The AWS files have never been used to create a
+> cluster, and the API provider has only been tested against a stand-in server.
 
 A server has no Claude login, so it needs an API key and is billed for use. The daily limit is $5 at list prices. The
 saved evals were recorded through the command line, so check the API first, with `ANTHROPIC_API_KEY` set. This calls the model for all 40 cases, and
