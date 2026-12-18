@@ -9,7 +9,7 @@ is out of scope, and drafts a change order. A person approves every one.
 > A portfolio project, not a product. All companies, people, prices and contract terms are synthetic. It has no login, so it runs
 > on your own computer or a private server only.
 
-**Read more:** [design](docs/design.md) · [choosing the model](docs/ab-test.md) · [contract search](docs/contract-search.md) ·
+**Read more:** [design](docs/design.md) · [decision records](docs/adr/README.md) · [choosing the model](docs/ab-test.md) · [contract search](docs/contract-search.md) ·
 [past jobs](docs/project-memory.md) · [deployment](docs/deploy.md) · [demo script](docs/demo-script.md)
 
 ## Run it

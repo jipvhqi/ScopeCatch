@@ -40,6 +40,8 @@ flowchart LR
 
 ## Main decisions
 
+Each of these also has a short [decision record](adr/README.md) with the alternatives that were considered.
+
 ### The model judges, and code does the rest
 
 - **The steps are fixed.** They never vary, so letting the model pick its own tool calls would add cost and ways to fail.
