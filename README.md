@@ -17,9 +17,9 @@ is out of scope, and drafts a change order. A person approves every one.
 A 100-second screen recording with no sound: one agent run on the Maple Street sample project, the review screen, approval,
 and the eval replay.
 
-<video src="https://github.com/user-attachments/assets/2e6b6ee7-5ad1-48e2-bdc6-d0cb0f64771a" controls muted width="100%"></video>
+https://github.com/user-attachments/assets/2e6b6ee7-5ad1-48e2-bdc6-d0cb0f64771a
 
-If no player appears above, [open the video](ScopeCatch_Demo.mp4) (10 MB).
+If no player appears above, [open the video file](ScopeCatch_Demo.mp4) (10 MB).
 
 ## Run it
 
