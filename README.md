@@ -12,6 +12,9 @@ is out of scope, and drafts a change order. A person approves every one.
 **Read more:** [design](docs/design.md) · [decision records](docs/adr/README.md) · [choosing the model](docs/ab-test.md) · [contract search](docs/contract-search.md) ·
 [past jobs](docs/project-memory.md) · [deployment](docs/deploy.md) · [demo script](docs/demo-script.md)
 
+**Watch:** [demo video](ScopeCatch_Demo.mov), a 100-second screen recording with no sound (51 MB download). It shows one
+agent run on the Maple Street sample project, the review screen, approval, and the eval replay.
+
 ## Run it
 
 Requires Node 24 or later. No Docker or database server needed.
