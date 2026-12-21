@@ -11,3 +11,4 @@ packages/agent/evals
 packages/agent/recordings
 packages/*/test
 *.mov
+*.mp4
